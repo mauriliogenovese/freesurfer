@@ -2,3 +2,4 @@
 # mac-apple-silicon-* run the Rosetta and the native arm64 fspython on the same
 # arm64 runner; arm64 runners are scarce.
 mac-x86_64-rosetta
+mac-x86_64-rosetta-macos-26

@@ -49,5 +49,13 @@
   "label": "linux-x86_64",
   "pattern": "linux-(ubuntu22|rocky9)_x86_64.*tar.gz",
   "fsarch": "linux_x86_64"
+ },
+ {
+  "variant": "mac-x86_64-rosetta-macos-26",
+  "runner": "macos-26",
+  "rosetta": true,
+  "label": "mac-x86_64-rosetta",
+  "pattern": "darwin_x86_64",
+  "fsarch": "darwin_x86_64"
  }
 ]
