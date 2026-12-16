@@ -1,2 +1,4 @@
 # Variants run on push (one per line; see matrix.json). workflow_dispatch can override.
-mac-x86_64-rosetta
+# mac-apple-silicon runs the Rosetta and the native arm64 fspython on the same
+# arm64 runner, which are scarce.
+mac-apple-silicon

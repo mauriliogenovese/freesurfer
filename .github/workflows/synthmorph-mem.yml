@@ -66,44 +66,59 @@ jobs:
         if: matrix.rosetta
         run: sudo softwareupdate --install-rosetta --agree-to-license || true
 
-      # Trimmed FreeSurfer tree (fspython + synthmorph weights). The x86_64
-      # macOS variants share it. On a miss, run.sh downloads the package.
+      # Trimmed FreeSurfer tree (fspython + synthmorph weights), one per
+      # package. On a miss, run.sh downloads the package.
       - name: Cache FreeSurfer subset
         uses: actions/cache@v4
         with:
-          path: ${{ runner.temp }}/fs
+          path: ${{ runner.temp }}/fs-${{ matrix.fsarch }}
           key: fs-subset-${{ env.FS_VERSION }}-${{ matrix.fsarch }}-v1
 
-      - name: Measure
+      - name: Cache FreeSurfer subset (second package)
+        if: matrix.label2
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/fs-${{ matrix.fsarch2 }}
+          key: fs-subset-${{ env.FS_VERSION }}-${{ matrix.fsarch2 }}-v1
+
+      - name: Measure ${{ matrix.label }}
         run: |
           df -h .
-          bash .github/synthmorph-mem/run.sh "${{ matrix.variant }}" "$FS_DIST/$FS_VERSION" \
-            '${{ matrix.pattern }}' "$RUNNER_TEMP/fs" "out/${{ matrix.variant }}" "$MODELS"
+          bash .github/synthmorph-mem/run.sh "${{ matrix.label }}" "$FS_DIST/$FS_VERSION" \
+            '${{ matrix.pattern }}' "$RUNNER_TEMP/fs-${{ matrix.fsarch }}" "out/${{ matrix.label }}" "$MODELS"
+
+      - name: Measure ${{ matrix.label2 }}
+        if: matrix.label2 && !cancelled()
+        run: |
+          df -h .
+          bash .github/synthmorph-mem/run.sh "${{ matrix.label2 }}" "$FS_DIST/$FS_VERSION" \
+            '${{ matrix.pattern2 }}' "$RUNNER_TEMP/fs-${{ matrix.fsarch2 }}" "out/${{ matrix.label2 }}" "$MODELS"
 
       - name: Summary
         if: always()
         run: |
-          {
-            echo "### ${{ matrix.variant }}"
-            echo '```'
-            cat out/${{ matrix.variant }}/result.csv 2>/dev/null || echo "no result"
-            cat out/${{ matrix.variant }}/tf-info.txt 2>/dev/null | head -12
-            echo '```'
-          } >>"$GITHUB_STEP_SUMMARY"
+          for d in out/*/; do
+            {
+              echo "### $(basename $d)"
+              echo '```'
+              cat $d/result.csv 2>/dev/null || echo "no result"
+              grep -E '^(machine|tensorflow|physical|keras)' $d/tf-info.txt 2>/dev/null
+              echo '```'
+            } >>"$GITHUB_STEP_SUMMARY"
+          done
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ${{ matrix.variant }}
-          path: out/${{ matrix.variant }}
+          path: out
 
       - name: Commit results to branch
         if: always()
         run: |
-          dest=ci-results/synthmorph-mem/run-${{ github.run_id }}-${{ github.run_attempt }}/${{ matrix.variant }}
+          dest=ci-results/synthmorph-mem/run-${{ github.run_id }}-${{ github.run_attempt }}
           mkdir -p "$dest"
-          cp -r out/${{ matrix.variant }}/. "$dest/" 2>/dev/null || true
-          rm -f "$dest/index.html"
+          cp -r out/. "$dest/" 2>/dev/null || true
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add ci-results
