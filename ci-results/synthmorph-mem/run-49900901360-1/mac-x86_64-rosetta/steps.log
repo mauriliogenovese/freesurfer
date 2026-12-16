@@ -1,0 +1,12 @@
+freesurfer-macOS-darwin_x86_64-8.1.0.pkg
+[20:57:29] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.1.0/freesurfer-macOS-darwin_x86_64-8.1.0.pkg
+-rw-r--r--  1 runner  staff  11057205369 Dec 16 20:59 /Users/runner/work/_temp/fswork/fs.pkg
+[20:59:52] expanding pkg
+[21:02:27] installed tree /Users/runner/work/_temp/fswork/pkg/freesurfer.pkg/Payload/freesurfer/8.1.0, copying subset to /Users/runner/work/_temp/fs-darwin_x86_64
+[21:03:23] subset ready
+[21:06:40] running mri_synthmorph -m rigid
+[21:07:28] -m rigid: exit code 134 after 48s
+[21:07:28] running mri_synthmorph -m affine
+[21:07:34] -m affine: exit code 134 after 6s
+[21:07:34] running mri_synthmorph -m joint
+[21:07:39] -m joint: exit code 134 after 5s

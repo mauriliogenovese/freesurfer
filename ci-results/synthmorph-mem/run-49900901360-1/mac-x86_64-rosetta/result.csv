@@ -1,0 +1,4 @@
+variant,model,exit,seconds,maxrss_mb,peak_footprint_mb,sampled_max_rss_mb,py_machine,tensorflow,devices
+mac-x86_64-rosetta,rigid,134,48,159,61,142,,,""
+mac-x86_64-rosetta,affine,134,6,156,58,133,,,""
+mac-x86_64-rosetta,joint,134,5,156,58,142,,,""

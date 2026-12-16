@@ -1,0 +1,18 @@
+The TensorFlow library was compiled to use AVX instructions, but these aren't available on your machine.
+time: command terminated abnormally
+        3.88 real         3.36 user         0.47 sys
+           164020224  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               83228  page reclaims
+                   8  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   3  voluntary context switches
+                4834  involuntary context switches
+            61546560  peak memory footprint

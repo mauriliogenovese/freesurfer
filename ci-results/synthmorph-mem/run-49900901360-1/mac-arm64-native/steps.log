@@ -1,0 +1,12 @@
+freesurfer-macOS-darwin_arm64-8.1.0.pkg
+[21:07:40] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.1.0/freesurfer-macOS-darwin_arm64-8.1.0.pkg
+-rw-r--r--  1 runner  staff  10906021765 Dec 16 21:10 /Users/runner/work/_temp/fswork/fs.pkg
+[21:10:18] expanding pkg
+[21:13:01] installed tree /Users/runner/work/_temp/fswork/pkg/freesurfer.pkg/Payload/freesurfer/8.1.0, copying subset to /Users/runner/work/_temp/fs-darwin_arm64
+[21:14:12] subset ready
+[21:14:27] running mri_synthmorph -m rigid
+[21:15:51] -m rigid: exit code 0 after 84s
+[21:15:51] running mri_synthmorph -m affine
+[21:16:49] -m affine: exit code 0 after 58s
+[21:16:49] running mri_synthmorph -m joint
+[21:22:09] -m joint: exit code 1 after 320s
