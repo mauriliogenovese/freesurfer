@@ -10,13 +10,22 @@ on:
       fs_version:
         description: FreeSurfer version
         default: '8.1.0'
+      models:
+        description: synthmorph models to run, in order
+        default: 'rigid affine joint'
   push:
     branches: ['claude/focused-mendel-kbw0mt']
     paths: ['.github/workflows/synthmorph-mem.yml', '.github/synthmorph-mem/**']
 
+# A newer push supersedes older runs (frees the scarce arm64 runners).
+concurrency:
+  group: synthmorph-mem-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   FS_VERSION: ${{ inputs.fs_version || '8.1.0' }}
   FS_DIST: https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer
+  MODELS: ${{ inputs.models || 'rigid affine joint' }}
 
 jobs:
   measure:
@@ -32,16 +41,20 @@ jobs:
           - variant: mac-arm64-native        # Apple Silicon, arm64 fspython
             runner: macos-15
             pattern: 'darwin_arm64'
+            fsarch: darwin_arm64
           - variant: mac-x86_64-rosetta      # Apple Silicon, Intel fspython via Rosetta 2
             runner: macos-15
             pattern: 'darwin_x86_64'
+            fsarch: darwin_x86_64
             rosetta: true
           - variant: mac-x86_64-intel        # native Intel Mac
             runner: macos-15-intel
             pattern: 'darwin_x86_64'
+            fsarch: darwin_x86_64
           - variant: linux-x86_64            # Linux reference
             runner: ubuntu-latest
             pattern: 'linux-(ubuntu22|rocky9)_x86_64.*tar.gz'
+            fsarch: linux_x86_64
     steps:
       - uses: actions/checkout@v4
 
@@ -49,11 +62,19 @@ jobs:
         if: matrix.rosetta
         run: sudo softwareupdate --install-rosetta --agree-to-license || true
 
+      # Trimmed FreeSurfer tree (fspython + synthmorph weights). The x86_64
+      # macOS variants share it. On a miss, run.sh downloads the package.
+      - name: Cache FreeSurfer subset
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/fs
+          key: fs-subset-${{ env.FS_VERSION }}-${{ matrix.fsarch }}-v1
+
       - name: Measure
         run: |
           df -h .
           bash .github/synthmorph-mem/run.sh "${{ matrix.variant }}" "$FS_DIST/$FS_VERSION" \
-            '${{ matrix.pattern }}' "out/${{ matrix.variant }}"
+            '${{ matrix.pattern }}' "$RUNNER_TEMP/fs" "out/${{ matrix.variant }}" "$MODELS"
 
       - name: Summary
         if: always()
