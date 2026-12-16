@@ -1,0 +1,4 @@
+freesurfer-macOS-darwin_x86_64-8.1.0.pkg
+[08:27:03] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.1.0/freesurfer-macOS-darwin_x86_64-8.1.0.pkg
+-rw-r--r--  1 runner  staff  11057205369 Dec 16 08:32 /Users/runner/work/_temp/fswork/fs.pkg
+[08:32:54] expanding pkg
