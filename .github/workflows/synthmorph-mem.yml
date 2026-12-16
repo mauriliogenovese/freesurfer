@@ -1,0 +1,114 @@
+name: synthmorph memory
+
+# Compare mri_synthmorph memory usage across platforms using the fspython of
+# official FreeSurfer packages. Results are committed to ci-results/ on the
+# triggering branch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      fs_version:
+        description: FreeSurfer version
+        default: '8.1.0'
+  push:
+    branches: ['claude/focused-mendel-kbw0mt']
+    paths: ['.github/workflows/synthmorph-mem.yml', '.github/synthmorph-mem/**']
+
+concurrency:
+  group: synthmorph-mem-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FS_VERSION: ${{ inputs.fs_version || '8.1.0' }}
+  FS_DIST: https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer
+
+jobs:
+  measure:
+    name: ${{ matrix.variant }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: mac-arm64-native        # Apple Silicon, arm64 fspython
+            runner: macos-15
+            pkg: freesurfer-macOS-darwin_arm64-VER.pkg
+          - variant: mac-x86_64-rosetta      # Apple Silicon, Intel fspython via Rosetta 2
+            runner: macos-15
+            pkg: freesurfer-macOS-darwin_x86_64-VER.pkg
+            rosetta: true
+          - variant: mac-x86_64-intel        # native Intel Mac
+            runner: macos-15-intel
+            pkg: freesurfer-macOS-darwin_x86_64-VER.pkg
+          - variant: linux-x86_64            # Linux reference
+            runner: ubuntu-latest
+            pkg: freesurfer-linux-ubuntu22_amd64-VER.tar.gz
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+
+      - name: Install Rosetta 2
+        if: matrix.rosetta
+        run: sudo softwareupdate --install-rosetta --agree-to-license || true
+
+      - name: Measure
+        run: |
+          pkg="${{ matrix.pkg }}"
+          url="$FS_DIST/$FS_VERSION/${pkg//VER/$FS_VERSION}"
+          bash .github/synthmorph-mem/run.sh "${{ matrix.variant }}" "$url" "out/${{ matrix.variant }}"
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### ${{ matrix.variant }}"
+            echo '```'
+            cat out/${{ matrix.variant }}/result.csv 2>/dev/null || echo "no result"
+            cat out/${{ matrix.variant }}/tf-info.txt 2>/dev/null | head -12
+            echo '```'
+          } >>"$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.variant }}
+          path: out/${{ matrix.variant }}
+
+  collect:
+    needs: measure
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Commit results
+        run: |
+          dest=ci-results/synthmorph-mem/run-${{ github.run_id }}-${{ github.run_attempt }}
+          mkdir -p "$dest"
+          cp -r artifacts/* "$dest/" || true
+          {
+            echo "FreeSurfer $FS_VERSION, commit ${{ github.sha }}, run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            first=1
+            for f in "$dest"/*/result.csv; do
+              [ -f "$f" ] || continue
+              if [ $first = 1 ]; then head -1 "$f"; first=0; fi
+              tail -n +2 "$f"
+            done
+          } >"$dest/summary.csv"
+          cat "$dest/summary.csv" | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add ci-results
+          git commit -m "synthmorph memory results run ${{ github.run_id }}" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
