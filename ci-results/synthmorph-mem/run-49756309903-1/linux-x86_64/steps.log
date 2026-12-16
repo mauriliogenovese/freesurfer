@@ -1,0 +1,10 @@
+freesurfer-linux-rocky9_x86_64-8.1.0.tar.gz
+[08:44:41] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.1.0/freesurfer-linux-rocky9_x86_64-8.1.0.tar.gz
+[08:48:26] installed tree /home/runner/work/_temp/fswork/freesurfer, copying subset to /home/runner/work/_temp/fs
+[08:49:13] subset ready
+[08:49:22] running mri_synthmorph -m rigid
+[08:49:50] -m rigid: exit code 0 after 28s
+[08:49:50] running mri_synthmorph -m affine
+[08:50:15] -m affine: exit code 0 after 25s
+[08:50:15] running mri_synthmorph -m joint
+[08:57:46] -m joint: exit code 0 after 451s

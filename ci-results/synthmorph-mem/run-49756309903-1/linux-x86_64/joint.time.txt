@@ -1,0 +1,23 @@
+	Command being timed: "/home/runner/work/_temp/fs/bin/mri_synthmorph register -m joint -o /home/runner/work/_temp/fswork/out_joint.mgz /home/runner/work/_temp/fs/subjects/fsaverage/mri/T1.mgz /home/runner/work/_temp/fs/average/mni305.cor.mgz"
+	User time (seconds): 1464.51
+	System time (seconds): 14.52
+	Percent of CPU this job got: 327%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:31.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15266468
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 125135
+	Minor (reclaiming a frame) page faults: 5211613
+	Voluntary context switches: 150983
+	Involuntary context switches: 283953
+	Swaps: 0
+	File system inputs: 3151120
+	File system outputs: 52680
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
