@@ -1,0 +1,5 @@
+freesurfer-linux-rocky9_x86_64-8.1.0.tar.gz
+[08:27:30] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.1.0/freesurfer-linux-rocky9_x86_64-8.1.0.tar.gz
+[08:30:46] FREESURFER_HOME=/home/runner/work/_temp/fswork/freesurfer
+[08:30:49] running mri_synthmorph joint
+[08:38:00] exit code 0 after 431s
