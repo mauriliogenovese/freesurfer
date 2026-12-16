@@ -1,7 +1,7 @@
 name: synthmorph memory
 
 # Compare mri_synthmorph memory usage across platforms using the fspython of
-# official FreeSurfer packages. Results are committed to ci-results/ on the
+# official FreeSurfer packages. Each job commits its results to ci-results/ on the
 # triggering branch.
 
 on:
@@ -26,7 +26,9 @@ jobs:
   measure:
     name: ${{ matrix.variant }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 90
+    timeout-minutes: 120
+    permissions:
+      contents: write
     strategy:
       fail-fast: false
       matrix:
@@ -46,8 +48,6 @@ jobs:
             pattern: 'linux-ubuntu22_(x86_64|amd64)'
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: .github
 
       - name: Install Rosetta 2
         if: matrix.rosetta
@@ -76,39 +76,15 @@ jobs:
           name: ${{ matrix.variant }}
           path: out/${{ matrix.variant }}
 
-  collect:
-    needs: measure
-    if: always()
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
-
-      - uses: actions/download-artifact@v4
-        with:
-          path: artifacts
-
-      - name: Commit results
+      - name: Commit results to branch
+        if: always()
         run: |
-          dest=ci-results/synthmorph-mem/run-${{ github.run_id }}-${{ github.run_attempt }}
+          dest=ci-results/synthmorph-mem/run-${{ github.run_id }}-${{ github.run_attempt }}/${{ matrix.variant }}
           mkdir -p "$dest"
-          cp -r artifacts/* "$dest/" || true
-          {
-            echo "FreeSurfer $FS_VERSION, commit ${{ github.sha }}, run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            echo
-            first=1
-            for f in "$dest"/*/result.csv; do
-              [ -f "$f" ] || continue
-              if [ $first = 1 ]; then head -1 "$f"; first=0; fi
-              tail -n +2 "$f"
-            done
-          } >"$dest/summary.csv"
-          cat "$dest/summary.csv" | tee -a "$GITHUB_STEP_SUMMARY"
+          cp -r out/${{ matrix.variant }}/. "$dest/" 2>/dev/null || true
+          rm -f "$dest/index.html"
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add ci-results
-          git commit -m "synthmorph memory results run ${{ github.run_id }}" || exit 0
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          git commit -qm "synthmorph-mem results: ${{ matrix.variant }} (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 10 + 5)); done
