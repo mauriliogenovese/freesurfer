@@ -1,13 +1,53 @@
 [
-  {"variant": "mac-apple-silicon", "runner": "macos-15", "rosetta": true,
-   "label": "mac-x86_64-rosetta", "pattern": "darwin_x86_64", "fsarch": "darwin_x86_64",
-   "label2": "mac-arm64-native", "pattern2": "darwin_arm64", "fsarch2": "darwin_arm64"},
-  {"variant": "mac-arm64-native", "runner": "macos-15",
-   "label": "mac-arm64-native", "pattern": "darwin_arm64", "fsarch": "darwin_arm64"},
-  {"variant": "mac-x86_64-rosetta", "runner": "macos-15", "rosetta": true,
-   "label": "mac-x86_64-rosetta", "pattern": "darwin_x86_64", "fsarch": "darwin_x86_64"},
-  {"variant": "mac-x86_64-intel", "runner": "macos-15-intel",
-   "label": "mac-x86_64-intel", "pattern": "darwin_x86_64", "fsarch": "darwin_x86_64"},
-  {"variant": "linux-x86_64", "runner": "ubuntu-latest",
-   "label": "linux-x86_64", "pattern": "linux-(ubuntu22|rocky9)_x86_64.*tar.gz", "fsarch": "linux_x86_64"}
+ {
+  "variant": "mac-apple-silicon-macos-15",
+  "runner": "macos-15",
+  "rosetta": true,
+  "label": "mac-x86_64-rosetta",
+  "pattern": "darwin_x86_64",
+  "fsarch": "darwin_x86_64",
+  "label2": "mac-arm64-native",
+  "pattern2": "darwin_arm64",
+  "fsarch2": "darwin_arm64"
+ },
+ {
+  "variant": "mac-apple-silicon-macos-26",
+  "runner": "macos-26",
+  "rosetta": true,
+  "label": "mac-x86_64-rosetta",
+  "pattern": "darwin_x86_64",
+  "fsarch": "darwin_x86_64",
+  "label2": "mac-arm64-native",
+  "pattern2": "darwin_arm64",
+  "fsarch2": "darwin_arm64"
+ },
+ {
+  "variant": "mac-arm64-native",
+  "runner": "macos-15",
+  "label": "mac-arm64-native",
+  "pattern": "darwin_arm64",
+  "fsarch": "darwin_arm64"
+ },
+ {
+  "variant": "mac-x86_64-rosetta",
+  "runner": "macos-15",
+  "rosetta": true,
+  "label": "mac-x86_64-rosetta",
+  "pattern": "darwin_x86_64",
+  "fsarch": "darwin_x86_64"
+ },
+ {
+  "variant": "mac-x86_64-intel",
+  "runner": "macos-15-intel",
+  "label": "mac-x86_64-intel",
+  "pattern": "darwin_x86_64",
+  "fsarch": "darwin_x86_64"
+ },
+ {
+  "variant": "linux-x86_64",
+  "runner": "ubuntu-latest",
+  "label": "linux-x86_64",
+  "pattern": "linux-(ubuntu22|rocky9)_x86_64.*tar.gz",
+  "fsarch": "linux_x86_64"
+ }
 ]
