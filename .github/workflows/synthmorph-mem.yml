@@ -33,17 +33,17 @@ jobs:
         include:
           - variant: mac-arm64-native        # Apple Silicon, arm64 fspython
             runner: macos-15
-            pkg: freesurfer-macOS-darwin_arm64-VER.pkg
+            pattern: 'darwin_arm64'
           - variant: mac-x86_64-rosetta      # Apple Silicon, Intel fspython via Rosetta 2
             runner: macos-15
-            pkg: freesurfer-macOS-darwin_x86_64-VER.pkg
+            pattern: 'darwin_x86_64'
             rosetta: true
           - variant: mac-x86_64-intel        # native Intel Mac
             runner: macos-15-intel
-            pkg: freesurfer-macOS-darwin_x86_64-VER.pkg
+            pattern: 'darwin_x86_64'
           - variant: linux-x86_64            # Linux reference
             runner: ubuntu-latest
-            pkg: freesurfer-linux-ubuntu22_amd64-VER.tar.gz
+            pattern: 'linux-ubuntu22_(x86_64|amd64)'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,9 +55,9 @@ jobs:
 
       - name: Measure
         run: |
-          pkg="${{ matrix.pkg }}"
-          url="$FS_DIST/$FS_VERSION/${pkg//VER/$FS_VERSION}"
-          bash .github/synthmorph-mem/run.sh "${{ matrix.variant }}" "$url" "out/${{ matrix.variant }}"
+          df -h .
+          bash .github/synthmorph-mem/run.sh "${{ matrix.variant }}" "$FS_DIST/$FS_VERSION" \
+            '${{ matrix.pattern }}' "out/${{ matrix.variant }}"
 
       - name: Summary
         if: always()

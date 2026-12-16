@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 # Measure mri_synthmorph memory usage with an official FreeSurfer fspython.
 #
-# Usage: run.sh <variant> <package-url> <outdir>
+# Usage: run.sh <variant> <dist-dir-url> <file-regex> <outdir>
 #   variant: label for the run (e.g. mac-arm64-native)
-#   package-url: official FreeSurfer .pkg (macOS) or .tar.gz (Linux)
+#   dist-dir-url: FreeSurfer distribution directory (e.g. .../freesurfer/8.1.0)
+#   file-regex: regex selecting the package file name for this platform
 #   outdir: where logs and results are written
 set -uo pipefail
 
 variant=$1
-url=$2
-out=$(mkdir -p "$3" && cd "$3" && pwd)
+base=$2
+pattern=$3
+out=$(mkdir -p "$4" && cd "$4" && pwd)
 work=${RUNNER_TEMP:-/tmp}/fswork
 mkdir -p "$work"
 os=$(uname -s)
@@ -19,7 +21,7 @@ log() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$out/steps.log"; }
 # ---------------------------------------------------------------- host info
 {
     echo "variant: $variant"
-    echo "url: $url"
+    echo "base: $base pattern: $pattern"
     echo "uname: $(uname -a)"
     if [ "$os" = Darwin ]; then
         sw_vers
@@ -39,25 +41,35 @@ log() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$out/steps.log"; }
 cat "$out/host.txt"
 
 # ---------------------------------------------------------------- install
+# Pick the package from the server index: prefer a tarball (partial extraction
+# saves disk space), fall back to a .pkg on macOS.
+curl -fsSL --retry 5 "$base/" -o "$out/index.html" || log "cannot fetch index $base/"
+names=$(grep -oE 'href="[^"]+"' "$out/index.html" | sed 's/href="//; s/"$//' | grep -E "$pattern" | sort -u)
+echo "$names" | tee -a "$out/steps.log"
+file=$(echo "$names" | grep -E '\.tar\.gz$' | head -1)
+[ -z "$file" ] && [ "$os" = Darwin ] && file=$(echo "$names" | grep -E '\.pkg$' | head -1)
+[ -n "$file" ] || { log "no package matching '$pattern' in $base/"; exit 1; }
+url=$base/$file
+echo "url: $url" >>"$out/host.txt"
 log "downloading $url"
-if [ "$os" = Darwin ]; then
+
+members=('*/SetUpFreeSurfer.sh' '*/FreeSurferEnv.sh' '*/bin/fspython' '*/bin/mri_synthmorph'
+         '*/python/*' '*/models/synthmorph*' '*/average/mni305.cor.mgz'
+         '*/subjects/fsaverage/mri/T1.mgz' '*/build-stamp.txt')
+if [[ $file == *.tar.gz ]]; then
+    # GNU tar needs --wildcards; bsdtar (macOS) matches patterns by default.
+    tarw=; [ "$os" = Darwin ] || tarw=--wildcards
+    curl -fL --retry 5 --retry-delay 10 "$url" | tar -xzf - -C "$work" $tarw "${members[@]}" \
+        || log "curl/tar exit code non-zero (missing members are tolerated)"
+else
     pkg=$work/fs.pkg
     curl -fL --retry 5 --retry-delay 10 -o "$pkg" "$url" || { log "download failed"; exit 1; }
     ls -l "$pkg" | tee -a "$out/steps.log"
     log "expanding pkg"
     pkgutil --expand-full "$pkg" "$work/pkg" || { log "pkgutil failed"; exit 1; }
     rm -f "$pkg"
-    setup=$(find "$work/pkg" -name SetUpFreeSurfer.sh -path '*Payload*' | head -1)
-else
-    # Extract only what synthmorph needs to save disk space.
-    curl -fL --retry 5 --retry-delay 10 "$url" | tar -xz -C "$work" --wildcards \
-        'freesurfer/SetUpFreeSurfer.sh' 'freesurfer/FreeSurferEnv.sh' \
-        'freesurfer/bin/fspython' 'freesurfer/bin/mri_synthmorph' \
-        'freesurfer/python/*' 'freesurfer/models/synthmorph*' \
-        'freesurfer/average/mni305.cor.mgz' 'freesurfer/subjects/fsaverage/mri/T1.mgz' \
-        || log "tar exit code non-zero (missing patterns are tolerated)"
-    setup=$work/freesurfer/SetUpFreeSurfer.sh
 fi
+setup=$(find "$work" -name SetUpFreeSurfer.sh -not -path '*/Scripts/*' | head -1)
 [ -f "$setup" ] || { log "SetUpFreeSurfer.sh not found"; exit 1; }
 export FREESURFER_HOME=$(dirname "$setup")
 log "FREESURFER_HOME=$FREESURFER_HOME"
