@@ -1,5 +1,5 @@
 [
-  {"variant": "mac-apple-silicon", "runner": "macos-26", "rosetta": true,
+  {"variant": "mac-apple-silicon", "runner": "macos-15", "rosetta": true,
    "label": "mac-x86_64-rosetta", "pattern": "darwin_x86_64", "fsarch": "darwin_x86_64",
    "label2": "mac-arm64-native", "pattern2": "darwin_arm64", "fsarch2": "darwin_arm64"},
   {"variant": "mac-arm64-native", "runner": "macos-15",
