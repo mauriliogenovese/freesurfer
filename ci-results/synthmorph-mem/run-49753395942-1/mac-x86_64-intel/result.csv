@@ -1,0 +1,2 @@
+variant,exit,seconds,maxrss_mb,peak_footprint_mb,sampled_max_rss_mb,py_machine,tensorflow,devices
+mac-x86_64-intel,0,1639,10162,12275,9548,x86_64,2.13.1,"[(name='/physical_device:CPU:0'; device_type='CPU')]"

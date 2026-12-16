@@ -1,0 +1,14 @@
+2026-12-16 08:47:49.358799: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+python 3.8.13 (default, Apr 21 2022, 12:55:06) 
+[Clang 12.0.0 (clang-1200.0.32.29)]
+machine x86_64
+proc_translated 
+TF_USE_LEGACY_KERAS None
+numpy 1.24.3
+tensorflow 2.13.1
+keras (tf.keras) ?
+keras pkg 2.13.1
+physical devices [PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+build info {'is_cuda_build': False, 'is_rocm_build': False, 'is_tensorrt_build': False}
+tensorflow-metal not installed

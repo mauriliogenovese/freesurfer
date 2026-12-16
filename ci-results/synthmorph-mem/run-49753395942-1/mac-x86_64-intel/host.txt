@@ -1,0 +1,43 @@
+variant: mac-x86_64-intel
+base: https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.1.0 pattern: darwin_x86_64
+uname: Darwin iad01-dz251-a4577a5c-c8b1-437d-8da0-b02c19105f39-DA774182CD91.local 24.6.0 Darwin Kernel Version 24.6.0: Sun Oct 11 23:36:58 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_X86_64 x86_64
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+cpu: Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+hw.memsize: 15032385536
+hw.ncpu: 4
+hw.optional.arm64: 
+rosetta installed: no
+swap: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Graphics/Displays:
+
+    Apple Paravirtualized Graphics Device:
+
+      Chipset Model: Apple Paravirtualized Graphics Device
+      Type: GPU
+      VRAM (Total): 64 MB
+      Vendor: Apple (0x106b)
+      Device ID: 0xeeee
+      Revision ID: 0x0000
+      Metal Support: Metal 2
+      Displays:
+        Display:
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          UI Looks like: 1920 x 1080 @ 30.00Hz
+          Framebuffer Depth: 24-Bit Color (ARGB8888)
+          Main Display: Yes
+          Mirror: Off
+          Online: Yes
+          Connection Type: Internal
+
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk1s1   325Gi   207Gi   103Gi    67%    2.3M  1.1G    0%   /System/Volumes/Data
+url: https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.1.0/freesurfer-macOS-darwin_x86_64-8.1.0.pkg
+freesurfer-macOS-darwin_x86_64-8.1.0-20250718-f30dfed
+-rwxr-xr-x  1 runner  staff    51455312 Jul 18  2025 synthmorph.affine.2.h5
+-rwxr-xr-x  1 runner  staff  3508630424 Jul 18  2025 synthmorph.deform.3.h5
+-rwxr-xr-x  1 runner  staff    51656152 Jul 18  2025 synthmorph.rigid.1.h5
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk1s1   325Gi   225Gi    85Gi    73%    2.3M  893M    0%   /System/Volumes/Data
+/Users/runner/work/_temp/fswork/pkg/freesurfer.pkg/Payload/freesurfer/8.1.0/python/bin/python3: Mach-O 64-bit executable x86_64
