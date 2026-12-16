@@ -1,0 +1,26 @@
+variant: mac-arm64-native
+base: https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.1.0 pattern: darwin_arm64
+uname: Darwin sjc20-bb660-954d7081-eac8-4b3a-a24d-c6532cbafa9b-0E2D962BBED1.local 24.6.0 Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE arm64
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+cpu: Apple M1 (Virtual)
+hw.memsize: 7516192768
+hw.ncpu: 3
+hw.optional.arm64: 1
+rosetta (oahd running): yes
+swap: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk2s5   320Gi   259Gi    43Gi    86%    2.3M  450M    0%   /System/Volumes/Data
+FREESURFER_HOME=/Users/runner/work/_temp/fs
+freesurfer-macOS-darwin_arm64-8.1.0-20250718-f30dfed
+total 7054200
+-rwxr-xr-x  1 runner  staff    51455312 Dec 16 08:59 synthmorph.affine.2.h5
+-rwxr-xr-x  1 runner  staff  3508630424 Dec 16 08:59 synthmorph.deform.3.h5
+-rwxr-xr-x  1 runner  staff    51656152 Dec 16 08:59 synthmorph.rigid.1.h5
+6.5G	/Users/runner/work/_temp/fs
+3.1G	/Users/runner/work/_temp/fs/python
+3.4G	/Users/runner/work/_temp/fs/models
+/Users/runner/work/_temp/fs/python/bin/python3: Mach-O 64-bit executable arm64
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk2s5   320Gi   266Gi    36Gi    89%    2.3M  379M    1%   /System/Volumes/Data

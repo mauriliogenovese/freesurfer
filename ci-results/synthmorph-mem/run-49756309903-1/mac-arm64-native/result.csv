@@ -1,0 +1,4 @@
+variant,model,exit,seconds,maxrss_mb,peak_footprint_mb,sampled_max_rss_mb,py_machine,tensorflow,devices
+mac-arm64-native,rigid,0,136,2386,9060,2386,arm64,2.13.0,"[(name='/physical_device:CPU:0'; device_type='CPU'); (name='/physical_device:GPU:0'; device_type='GPU')]"
+mac-arm64-native,affine,0,104,3030,9056,3014,arm64,2.13.0,"[(name='/physical_device:CPU:0'; device_type='CPU'); (name='/physical_device:GPU:0'; device_type='GPU')]"
+mac-arm64-native,joint,1,455,2893,17432,2892,arm64,2.13.0,"[(name='/physical_device:CPU:0'; device_type='CPU'); (name='/physical_device:GPU:0'; device_type='GPU')]"
