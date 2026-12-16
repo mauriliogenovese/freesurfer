@@ -14,10 +14,6 @@ on:
     branches: ['claude/focused-mendel-kbw0mt']
     paths: ['.github/workflows/synthmorph-mem.yml', '.github/synthmorph-mem/**']
 
-concurrency:
-  group: synthmorph-mem-${{ github.ref }}
-  cancel-in-progress: true
-
 env:
   FS_VERSION: ${{ inputs.fs_version || '8.1.0' }}
   FS_DIST: https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer
@@ -45,7 +41,7 @@ jobs:
             pattern: 'darwin_x86_64'
           - variant: linux-x86_64            # Linux reference
             runner: ubuntu-latest
-            pattern: 'linux-ubuntu22_(x86_64|amd64)'
+            pattern: 'linux-(ubuntu22|rocky9)_x86_64.*tar.gz'
     steps:
       - uses: actions/checkout@v4
 
