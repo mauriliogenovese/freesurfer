@@ -35,6 +35,9 @@ log() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$out/steps.log"; }
         echo "hw.ncpu: $(sysctl -n hw.ncpu)"
         echo "hw.optional.arm64: $(sysctl -n hw.optional.arm64 2>/dev/null)"
         echo "rosetta (oahd running): $(/usr/bin/pgrep -q oahd && echo yes || echo no)"
+        echo "ROSETTA_ADVERTISE_AVX=${ROSETTA_ADVERTISE_AVX:-}"
+        echo "avx native: $(sysctl -n hw.optional.avx1_0 2>/dev/null) avx2: $(sysctl -n hw.optional.avx2_0 2>/dev/null)"
+        echo "avx x86_64: $(arch -x86_64 /usr/sbin/sysctl -n hw.optional.avx1_0 2>&1) avx2: $(arch -x86_64 /usr/sbin/sysctl -n hw.optional.avx2_0 2>&1)"
         echo "swap: $(sysctl -n vm.swapusage)"
         system_profiler SPDisplaysDataType 2>/dev/null
     else

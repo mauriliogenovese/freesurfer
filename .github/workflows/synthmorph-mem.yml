@@ -82,6 +82,9 @@ jobs:
           key: fs-subset-${{ env.FS_VERSION }}-${{ matrix.fsarch2 }}-v1
 
       - name: Measure ${{ matrix.label }}
+        env:
+          # Rosetta 2 hides AVX unless asked; the x86_64 TensorFlow requires it.
+          ROSETTA_ADVERTISE_AVX: ${{ matrix.rosetta && '1' || '' }}
         run: |
           df -h .
           bash .github/synthmorph-mem/run.sh "${{ matrix.label }}" "$FS_DIST/$FS_VERSION" \
@@ -102,7 +105,7 @@ jobs:
               echo "### $(basename $d)"
               echo '```'
               cat $d/result.csv 2>/dev/null || echo "no result"
-              grep -E '^(machine|tensorflow|physical|keras)' $d/tf-info.txt 2>/dev/null
+              grep -E '^(machine|tensorflow|physical|keras)' $d/tf-info.txt 2>/dev/null || true
               echo '```'
             } >>"$GITHUB_STEP_SUMMARY"
           done
