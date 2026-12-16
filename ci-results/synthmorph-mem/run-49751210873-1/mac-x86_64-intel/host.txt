@@ -1,0 +1,35 @@
+variant: mac-x86_64-intel
+url: https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.1.0/freesurfer-macOS-darwin_x86_64-8.1.0.pkg
+uname: Darwin sjc20-av646-8e85aa40-40cb-49a9-b157-15b0817b6c3c-0A7C3BCFDBE8.local 24.6.0 Darwin Kernel Version 24.6.0: Sun Oct 11 23:36:58 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_X86_64 x86_64
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+cpu: Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+hw.memsize: 15032385536
+hw.ncpu: 4
+hw.optional.arm64: 
+rosetta installed: no
+swap: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Graphics/Displays:
+
+    Apple Paravirtualized Graphics Device:
+
+      Chipset Model: Apple Paravirtualized Graphics Device
+      Type: GPU
+      VRAM (Total): 64 MB
+      Vendor: Apple (0x106b)
+      Device ID: 0xeeee
+      Revision ID: 0x0000
+      Metal Support: Metal 2
+      Displays:
+        Display:
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+          UI Looks like: 1920 x 1080 @ 30.00Hz
+          Framebuffer Depth: 24-Bit Color (ARGB8888)
+          Main Display: Yes
+          Mirror: Off
+          Online: Yes
+          Connection Type: Internal
+
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk1s1   325Gi   206Gi   104Gi    67%    2.3M  1.1G    0%   /System/Volumes/Data
