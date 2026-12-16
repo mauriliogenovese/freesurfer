@@ -1,0 +1,2 @@
+# Variants run on push (one per line; see matrix.json). workflow_dispatch can override.
+mac-x86_64-rosetta

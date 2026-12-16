@@ -13,6 +13,9 @@ on:
       models:
         description: synthmorph models to run, in order
         default: 'rigid affine joint'
+      variants:
+        description: space-separated variants (empty = .github/synthmorph-mem/variants.txt)
+        default: ''
   push:
     branches: ['claude/focused-mendel-kbw0mt']
     paths: ['.github/workflows/synthmorph-mem.yml', '.github/synthmorph-mem/**']
@@ -28,7 +31,25 @@ env:
   MODELS: ${{ inputs.models || 'rigid affine joint' }}
 
 jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - id: m
+        env:
+          VARIANTS: ${{ inputs.variants }}
+        run: |
+          d=.github/synthmorph-mem
+          sel=${VARIANTS:-$(grep -v '^#' $d/variants.txt)}
+          m=$(jq -c --arg sel "$sel" '[.[] | select(.variant as $v | $sel | split("\\s+"; null) | index($v))]' $d/matrix.json)
+          echo "matrix=$m" | tee -a "$GITHUB_OUTPUT"
+
   measure:
+    needs: setup
     name: ${{ matrix.variant }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 120
@@ -37,24 +58,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - variant: mac-arm64-native        # Apple Silicon, arm64 fspython
-            runner: macos-15
-            pattern: 'darwin_arm64'
-            fsarch: darwin_arm64
-          - variant: mac-x86_64-rosetta      # Apple Silicon, Intel fspython via Rosetta 2
-            runner: macos-15
-            pattern: 'darwin_x86_64'
-            fsarch: darwin_x86_64
-            rosetta: true
-          - variant: mac-x86_64-intel        # native Intel Mac
-            runner: macos-15-intel
-            pattern: 'darwin_x86_64'
-            fsarch: darwin_x86_64
-          - variant: linux-x86_64            # Linux reference
-            runner: ubuntu-latest
-            pattern: 'linux-(ubuntu22|rocky9)_x86_64.*tar.gz'
-            fsarch: linux_x86_64
+        include: ${{ fromJSON(needs.setup.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
 

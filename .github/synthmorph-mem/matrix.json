@@ -1,0 +1,6 @@
+[
+  {"variant": "mac-arm64-native", "runner": "macos-15", "pattern": "darwin_arm64", "fsarch": "darwin_arm64"},
+  {"variant": "mac-x86_64-rosetta", "runner": "macos-15", "pattern": "darwin_x86_64", "fsarch": "darwin_x86_64", "rosetta": true},
+  {"variant": "mac-x86_64-intel", "runner": "macos-15-intel", "pattern": "darwin_x86_64", "fsarch": "darwin_x86_64"},
+  {"variant": "linux-x86_64", "runner": "ubuntu-latest", "pattern": "linux-(ubuntu22|rocky9)_x86_64.*tar.gz", "fsarch": "linux_x86_64"}
+]
