@@ -1,0 +1,19 @@
+# synthmorph memory: feasibility runs (FreeSurfer 8.1.0)
+
+Workflow: `.github/workflows/synthmorph-mem.yml`, script `.github/synthmorph-mem/run.sh`.
+Input: `subjects/fsaverage/mri/T1.mgz` -> `average/mni305.cor.mgz`, default threads.
+Memory: macOS `/usr/bin/time -l` (max RSS, peak memory footprint), Linux `/usr/bin/time -v`.
+
+| variant (runner, RAM) | fspython | rigid | affine | joint | raw data |
+|---|---|---|---|---|---|
+| linux-x86_64 (ubuntu, 16 GB) | py3.8, TF 2.13.1, CPU | RSS 9.3 GB, 28 s | RSS 9.3 GB, 25 s | RSS 14.9 GB, 451 s, ok | run-49756309903-1/linux-x86_64 |
+| mac-x86_64-intel (i7-8700B, 14 GB) | py3.8, TF 2.13.1, CPU | footprint 4.5 GB (RSS 4.9), 89 s | footprint 4.5 GB, 66 s | footprint 12.3 GB (RSS 10.5), 1472 s, ok | run-49756309903-1/mac-x86_64-intel |
+| mac-arm64-native (M1 virtual, 7 GB) | py3.8, tensorflow-macos 2.13.0 + **tensorflow-metal 1.0.1**, CPU+**GPU** | footprint **9.5 GB** (RSS 2.4), 136 s | footprint **9.5 GB** (RSS 3.0), 104 s | footprint **>=18.3 GB**, 455 s, **OOM on GPU** | run-49756309903-1/mac-arm64-native |
+| mac-x86_64-rosetta | - | not run: macOS arm64 runners not acquired (capacity) | | | |
+
+Notes
+- The official darwin_arm64 fspython ships `tensorflow-metal==1.0.1`; TF places the model on the Metal GPU
+  even on the virtualized M1 runner. Most of that memory is not in RSS, only in the peak footprint.
+- Joint on arm64 fails with `ResourceExhaustedError: OOM when allocating tensor with
+  shape[1,128,128,128,512] ... on device:GPU:0 by allocator Simple allocator` in `concatenate_4`.
+- Rigid/affine on arm64 use ~2x the memory of Intel macOS (9.5 vs 4.5 GB footprint).
