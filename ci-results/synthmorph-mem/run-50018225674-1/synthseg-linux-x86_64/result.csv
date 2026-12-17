@@ -1,0 +1,3 @@
+variant,case,exit,seconds,maxrss_mb,peak_footprint_mb,sampled_max_rss_mb,cpu_pct_mean,cpu_pct_max,threads_max,py_machine,tensorflow,devices
+synthseg-linux-x86_64,default,0,309,15124,NA,15120,53,141,16,x86_64,2.13.1,"[(name='/physical_device:CPU:0'; device_type='CPU')]"
+synthseg-linux-x86_64,parc_robust,0,591,15192,NA,15158,47,121,16,x86_64,2.13.1,"[(name='/physical_device:CPU:0'; device_type='CPU')]"

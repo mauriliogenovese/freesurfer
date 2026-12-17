@@ -1,0 +1,10 @@
+[09:15:43] using cached FreeSurfer tree /home/runner/work/_temp/fs-linux_x86_64
+[09:15:46] tool: synthseg command: /home/runner/work/_temp/fs-linux_x86_64/bin/mri_synthseg 
+SGX_AESM_ADDR=1
+SM_HIDE_GPU=0
+SM_TOOL=synthseg
+TF_MKL_ALLOC_MAX_BYTES=68719476736
+[09:15:46] running mri_synthseg case default: --i /home/runner/work/_temp/fs-linux_x86_64/subjects/fsaverage/mri/T1.mgz --o /home/runner/work/_temp/fswork/seg_default.mgz 
+[09:20:55] case default: exit code 0 after 309s
+[09:20:55] running mri_synthseg case parc_robust: --i /home/runner/work/_temp/fs-linux_x86_64/subjects/fsaverage/mri/T1.mgz --o /home/runner/work/_temp/fswork/seg_parc_robust.mgz --parc --robust 
+[09:30:46] case parc_robust: exit code 0 after 591s

@@ -1,0 +1,16 @@
+2026-12-17 09:15:44.606674: I tensorflow/core/util/port.cc:110] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-17 09:15:44.608565: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-17 09:15:44.644715: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-17 09:15:44.645174: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-17 09:15:45.222093: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+python 3.8.13 (default, Apr 21 2022, 14:55:37)  [GCC 8.3.1 20190311 (Red Hat 8.3.1-3)]
+machine x86_64
+proc_translated 
+TF_USE_LEGACY_KERAS None
+numpy 1.24.3
+tensorflow 2.13.1
+keras 2.13.1
+physical devices [PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+tensorflow-metal not installed
+build info {'cpu_compiler': '/usr/lib/llvm-16/bin/clang', 'cuda_compute_capabilities': ['sm_35', 'sm_50', 'sm_60', 'sm_70', 'sm_75', 'compute_80'], 'cuda_version': '11.8', 'cudnn_version': '8', 'is_cuda_build': True, 'is_rocm_build': False, 'is_tensorrt_build': True}
