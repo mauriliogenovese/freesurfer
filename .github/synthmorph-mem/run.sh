@@ -8,9 +8,12 @@
 #   fs-dir: where the trimmed FreeSurfer tree lives (reused if present, e.g.
 #           restored from the Actions cache)
 #   outdir: where logs and results are written
-#   models: space-separated synthmorph models to run (default: rigid affine joint)
+#   models: space-separated cases to run. For synthmorph (default tool) these
+#           are models (default: rigid affine joint); for SM_TOOL=synthseg they
+#           are option sets: default, cpu, parc_robust, parc_robust_cpu.
 #
-# Environment: SM_HIDE_GPU=1 hides GPUs (e.g. Metal) from TensorFlow before
+# Environment: SM_TOOL=synthmorph|synthseg selects the tool (default synthmorph).
+# SM_HIDE_GPU=1 hides GPUs (e.g. Metal) from TensorFlow before
 # mri_synthmorph runs, without touching the installed FreeSurfer files.
 # SM_THREADS=N passes -j N and sets the usual thread-count variables of
 # TensorFlow, OpenMP and the BLAS libraries (incl. Apple vecLib/Accelerate).
@@ -21,7 +24,8 @@ base=$2
 pattern=$3
 fsdir=$4
 out=$(mkdir -p "$5" && cd "$5" && pwd)
-models=${6:-rigid affine joint}
+tool=${SM_TOOL:-synthmorph}
+if [ "$tool" = synthseg ]; then models=${6:-default parc_robust}; else models=${6:-rigid affine joint}; fi
 work=${RUNNER_TEMP:-/tmp}/fswork
 mkdir -p "$work"
 os=$(uname -s)
@@ -55,7 +59,8 @@ cat "$out/host.txt"
 
 # ---------------------------------------------------------------- install
 # Files synthmorph needs, relative to FREESURFER_HOME.
-subset=(SetUpFreeSurfer.sh FreeSurferEnv.sh build-stamp.txt bin/fspython bin/mri_synthmorph
+subset=(SetUpFreeSurfer.sh FreeSurferEnv.sh build-stamp.txt FreeSurferColorLUT.txt
+        bin/fspython bin/mri_synthmorph bin/mri_synthseg
         python average/mni305.cor.mgz subjects/fsaverage/mri/T1.mgz)
 
 if [ -f "$fsdir/bin/fspython" ]; then
@@ -73,8 +78,9 @@ else
     log "downloading $url"
 
     if [[ $file == *.tar.gz ]]; then
-        members=('*/SetUpFreeSurfer.sh' '*/FreeSurferEnv.sh' '*/bin/fspython' '*/bin/mri_synthmorph'
-                 '*/python/*' '*/models/synthmorph*' '*/average/mni305.cor.mgz'
+        members=('*/SetUpFreeSurfer.sh' '*/FreeSurferEnv.sh' '*/FreeSurferColorLUT.txt'
+                 '*/bin/fspython' '*/bin/mri_synthmorph' '*/bin/mri_synthseg'
+                 '*/python/*' '*/models/synthmorph*' '*/models/synthseg*' '*/average/mni305.cor.mgz'
                  '*/subjects/fsaverage/mri/T1.mgz' '*/build-stamp.txt')
         # GNU tar needs --wildcards; bsdtar (macOS) matches patterns by default.
         tarw=; [ "$os" = Darwin ] || tarw=--wildcards
@@ -100,7 +106,7 @@ else
         cp -RP "$src/$f" "$fsdir/$f"
     done
     mkdir -p "$fsdir/models"
-    cp -RP "$src"/models/synthmorph* "$fsdir/models/"
+    cp -RP "$src"/models/synthmorph* "$src"/models/synthseg* "$fsdir/models/"
     rm -rf "$work/pkg" "$work/freesurfer"
     log "subset ready"
 fi
@@ -155,12 +161,12 @@ devs=$(grep '^physical devices' "$out/tf-info.txt" | sed 's/^physical devices //
 mov=$FREESURFER_HOME/subjects/fsaverage/mri/T1.mgz
 fix=$FREESURFER_HOME/average/mni305.cor.mgz
 if [ "$os" = Darwin ]; then timecmd=(/usr/bin/time -l); else timecmd=(/usr/bin/time -v); fi
-echo "variant,model,exit,seconds,maxrss_mb,peak_footprint_mb,sampled_max_rss_mb,cpu_pct_mean,cpu_pct_max,threads_max,py_machine,tensorflow,devices" >"$out/result.csv"
+echo "variant,case,exit,seconds,maxrss_mb,peak_footprint_mb,sampled_max_rss_mb,cpu_pct_mean,cpu_pct_max,threads_max,py_machine,tensorflow,devices" >"$out/result.csv"
 cd "$work"
 
 # Command that runs mri_synthmorph: the installed wrapper, or a launcher that
 # hides the GPUs first and then runs the same installed script.
-cmd=("$FREESURFER_HOME/bin/mri_synthmorph")
+cmd=("$FREESURFER_HOME/bin/mri_$tool")
 if [ "${SM_HIDE_GPU:-0}" = 1 ]; then
     cat >"$work/hide_gpu.py" <<'PY'
 import sys, runpy
@@ -170,7 +176,7 @@ print('SM_HIDE_GPU: visible devices', tf.config.get_visible_devices(), file=sys.
 sys.argv = sys.argv[1:]
 runpy.run_path(sys.argv[0], run_name='__main__')
 PY
-    cmd=("$FREESURFER_HOME/bin/fspython" "$work/hide_gpu.py" "$FREESURFER_HOME/python/scripts/mri_synthmorph")
+    cmd=("$FREESURFER_HOME/bin/fspython" "$work/hide_gpu.py" "$FREESURFER_HOME/python/scripts/mri_$tool")
     devs="GPU hidden: $devs"
 fi
 jopt=()
@@ -179,18 +185,30 @@ if [ -n "${SM_THREADS:-}" ]; then
         TF_NUM_INTEROP_THREADS=$SM_THREADS VECLIB_MAXIMUM_THREADS=$SM_THREADS \
         OPENBLAS_NUM_THREADS=$SM_THREADS MKL_NUM_THREADS=$SM_THREADS \
         NUMEXPR_NUM_THREADS=$SM_THREADS
-    jopt=(-j "$SM_THREADS")
+    if [ "$tool" = synthseg ]; then jopt=(--threads "$SM_THREADS"); else jopt=(-j "$SM_THREADS"); fi
     devs="threads=$SM_THREADS; $devs"
 fi
-log "command: ${cmd[*]} register ${jopt[*]:-}"
+log "tool: $tool command: ${cmd[*]} ${jopt[*]:-}"
 env | grep -E 'THREADS|SM_' | sort | tee -a "$out/steps.log"
 
 run_model() {
     local m=$1 p="$out/$1"
-    log "running mri_synthmorph -m $m"
+    local args
+    if [ "$tool" = synthseg ]; then
+        case $m in
+            default) args=() ;;
+            cpu) args=(--cpu) ;;
+            parc_robust) args=(--parc --robust) ;;
+            parc_robust_cpu) args=(--parc --robust --cpu) ;;
+            *) log "unknown synthseg case $m"; return ;;
+        esac
+        args=(--i "$mov" --o "$work/seg_$m.mgz" ${args[@]+"${args[@]}"})
+    else
+        args=(register -m "$m" -o "$work/out_$m.mgz" "$mov" "$fix")
+    fi
+    log "running mri_$tool case $m: ${args[*]} ${jopt[*]:-}"
     local start; start=$(date +%s)
-    "${timecmd[@]}" "${cmd[@]}" register ${jopt[@]+"${jopt[@]}"} -m "$m" \
-        -o "$work/out_$m.mgz" "$mov" "$fix" >"$p.log" 2>"$p.time.txt" &
+    "${timecmd[@]}" "${cmd[@]}" "${args[@]}" ${jopt[@]+"${jopt[@]}"} >"$p.log" 2>"$p.time.txt" &
     local tpid=$! pypid= rss vsz cpu fp swap nth ticks prev= prevt=
 
     # Sample memory of the python process (the wrapper scripts exec into it).
@@ -222,7 +240,7 @@ run_model() {
     done
     wait "$tpid"
     local rc=$? dur=$(( $(date +%s) - start ))
-    log "-m $m: exit code $rc after ${dur}s"
+    log "case $m: exit code $rc after ${dur}s"
     tail -3 "$p.log"
     cat "$p.time.txt"
 

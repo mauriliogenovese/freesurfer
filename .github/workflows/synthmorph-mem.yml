@@ -11,8 +11,8 @@ on:
         description: FreeSurfer version
         default: '8.1.0'
       models:
-        description: synthmorph models to run, in order
-        default: 'rigid affine joint'
+        description: cases to run, overriding matrix.json (empty = per-entry/default)
+        default: ''
       variants:
         description: space-separated variants (empty = .github/synthmorph-mem/variants.txt)
         default: ''
@@ -28,7 +28,6 @@ concurrency:
 env:
   FS_VERSION: ${{ inputs.fs_version || '8.1.0' }}
   FS_DIST: https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer
-  MODELS: ${{ inputs.models || 'rigid affine joint' }}
 
 jobs:
   setup:
@@ -72,31 +71,37 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/fs-${{ matrix.fsarch }}
-          key: fs-subset-${{ env.FS_VERSION }}-${{ matrix.fsarch }}-v1
+          key: fs-subset-${{ env.FS_VERSION }}-${{ matrix.fsarch }}-v2
 
       - name: Cache FreeSurfer subset (second package)
         if: matrix.label2 && matrix.fsarch2 != matrix.fsarch
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/fs-${{ matrix.fsarch2 }}
-          key: fs-subset-${{ env.FS_VERSION }}-${{ matrix.fsarch2 }}-v1
+          key: fs-subset-${{ env.FS_VERSION }}-${{ matrix.fsarch2 }}-v2
 
       - name: Measure ${{ matrix.label }}
         env:
           # Rosetta 2 hides AVX unless asked; the x86_64 TensorFlow requires it.
           ROSETTA_ADVERTISE_AVX: ${{ matrix.rosetta && '1' || '' }}
           SM_HIDE_GPU: ${{ matrix.hide_gpu && '1' || '0' }}
+          SM_TOOL: ${{ matrix.tool || 'synthmorph' }}
+          CASES: ${{ inputs.models || matrix.cases || '' }}
         run: |
           df -h .
           bash .github/synthmorph-mem/run.sh "${{ matrix.label }}" "$FS_DIST/$FS_VERSION" \
-            '${{ matrix.pattern }}' "$RUNNER_TEMP/fs-${{ matrix.fsarch }}" "out/${{ matrix.label }}" "$MODELS"
+            '${{ matrix.pattern }}' "$RUNNER_TEMP/fs-${{ matrix.fsarch }}" "out/${{ matrix.label }}" "$CASES"
 
       - name: Measure ${{ matrix.label2 }}
         if: matrix.label2 && !cancelled()
+        env:
+          SM_HIDE_GPU: ${{ matrix.hide_gpu2 && '1' || '0' }}
+          SM_TOOL: ${{ matrix.tool || 'synthmorph' }}
+          CASES: ${{ inputs.models || matrix.cases2 || '' }}
         run: |
           df -h .
           bash .github/synthmorph-mem/run.sh "${{ matrix.label2 }}" "$FS_DIST/$FS_VERSION" \
-            '${{ matrix.pattern2 }}' "$RUNNER_TEMP/fs-${{ matrix.fsarch2 }}" "out/${{ matrix.label2 }}" "$MODELS"
+            '${{ matrix.pattern2 }}' "$RUNNER_TEMP/fs-${{ matrix.fsarch2 }}" "out/${{ matrix.label2 }}" "$CASES"
 
       - name: Summary
         if: always()

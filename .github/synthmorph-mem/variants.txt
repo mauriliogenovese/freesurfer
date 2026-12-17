@@ -1,4 +1,6 @@
 # Variants run on push (one per line; see matrix.json). workflow_dispatch can override.
-# mac-arm64-gpu-onoff runs the arm64 fspython with the Metal GPU hidden, then
-# as installed, on the same arm64 runner.
-mac-arm64-gpu-onoff
+# synthseg-*: mri_synthseg with Metal as installed, --cpu, and the GPU hidden
+# (arm64), plus Intel macOS and Linux references.
+synthseg-mac-arm64
+synthseg-mac-x86_64-intel
+synthseg-linux-x86_64
