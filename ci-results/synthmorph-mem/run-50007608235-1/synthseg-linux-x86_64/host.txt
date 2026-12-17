@@ -1,0 +1,64 @@
+variant: synthseg-linux-x86_64
+base: https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.1.0 pattern: linux-(ubuntu22|rocky9)_x86_64.*tar.gz
+uname: Linux ip-10-0-132-9 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) 6975P-C
+CPU family:                              6
+Model:                                   173
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                5400.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+Virtualization:                          VT-x
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               96 KiB (2 instances)
+               total        used        free      shared  buff/cache   available
+Mem:           15700        1636       11799          44        2618       14064
+Swap:           3071           0        3071
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   56G   89G  39% /
+FREESURFER_HOME=/home/runner/work/_temp/fs-linux_x86_64
+freesurfer-linux-rocky9_x86_64-8.1.0-20260204-f30dfed
+total 4251800
+-rw-r--r-- 1 runner runner   51455312 Dec 17 08:14 synthmorph.affine.2.h5
+-rw-r--r-- 1 runner runner 3508630424 Dec 17 08:14 synthmorph.deform.3.h5
+-rw-r--r-- 1 runner runner   51656152 Dec 17 08:14 synthmorph.rigid.1.h5
+-rw-r--r-- 1 runner runner   53079056 Dec 17 08:14 synthseg_1.0.h5
+-rw-r--r-- 1 runner runner   53079152 Dec 17 08:14 synthseg_2.0.h5
+-rw-r--r-- 1 runner runner        148 Dec 17 08:14 synthseg_denoiser_labels_2.0.npy
+-rw-r--r-- 1 runner runner   53090840 Dec 17 08:14 synthseg_parc_2.0.h5
+-rw-r--r-- 1 runner runner        404 Dec 17 08:14 synthseg_parcellation_labels.npy
+-rw-r--r-- 1 runner runner       8684 Dec 17 08:14 synthseg_parcellation_names.npy
+-rw-r--r-- 1 runner runner  159121352 Dec 17 08:14 synthseg_photo_both_1.0.h5
+-rw-r--r-- 1 runner runner  159114824 Dec 17 08:14 synthseg_photo_single_1.0.h5
+-rw-r--r-- 1 runner runner   49878004 Dec 17 08:14 synthseg_qc_2.0.h5
+-rw-r--r-- 1 runner runner        344 Dec 17 08:14 synthseg_qc_labels.npy
+-rw-r--r-- 1 runner runner        348 Dec 17 08:14 synthseg_qc_labels_2.0.npy
+-rw-r--r-- 1 runner runner       4448 Dec 17 08:14 synthseg_qc_names.npy
+-rw-r--r-- 1 runner runner       4528 Dec 17 08:14 synthseg_qc_names_2.0.npy
+-rw-r--r-- 1 runner runner  214606800 Dec 17 08:14 synthseg_robust_2.0.h5
+-rw-r--r-- 1 runner runner        344 Dec 17 08:14 synthseg_segmentation_labels.npy
+-rw-r--r-- 1 runner runner        348 Dec 17 08:14 synthseg_segmentation_labels_2.0.npy
+-rw-r--r-- 1 runner runner        376 Dec 17 08:14 synthseg_segmentation_labels_photo_both_1.0.npy
+-rw-r--r-- 1 runner runner        296 Dec 17 08:14 synthseg_segmentation_labels_photo_single_1.0.npy
+-rw-r--r-- 1 runner runner       7040 Dec 17 08:14 synthseg_segmentation_names.npy
+-rw-r--r-- 1 runner runner       7168 Dec 17 08:14 synthseg_segmentation_names_2.0.npy
+-rw-r--r-- 1 runner runner       4864 Dec 17 08:14 synthseg_segmentation_names_photo_both_1.0.npy
+-rw-r--r-- 1 runner runner       2816 Dec 17 08:14 synthseg_segmentation_names_photo_single_1.0.npy
+-rw-r--r-- 1 runner runner        344 Dec 17 08:14 synthseg_topological_classes.npy
+-rw-r--r-- 1 runner runner        348 Dec 17 08:14 synthseg_topological_classes_2.0.npy
+-rw-r--r-- 1 runner runner        376 Dec 17 08:14 synthseg_topological_classes_photo_both_1.0.npy
+-rw-r--r-- 1 runner runner        296 Dec 17 08:14 synthseg_topological_classes_photo_single_1.0.npy
+7.6G	/home/runner/work/_temp/fs-linux_x86_64
+/home/runner/work/_temp/fs-linux_x86_64/python/bin/python3: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, BuildID[sha1]=e539b0e73f6bac8002196ea2d81128248bd78186, with debug_info, not stripped
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   64G   81G  45% /
