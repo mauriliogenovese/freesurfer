@@ -1,0 +1,18 @@
+SynthSeg-robust 2.0
+using 1 thread
+addctab  True
+predicting 1/1
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 1266s 1266s/step
+
+segmentation  saved in:    /Users/runner/work/_temp/fswork/seg_parc_robust.mgz
+
+#@# mri_synthseg vmpeak  None
+
+If you use this tool in a publication, please cite:
+SynthSeg: Segmentation of brain MRI scans of any contrast and resolution without retraining
+B. Billot, D.N. Greve, O. Puonti, A. Thielscher, K. Van Leemput, B. Fischl, A.V. Dalca, J.E. Iglesias
+Medical Image Analysis, 2023.
+
+Robust machine learning segmentation for large-scale analysis of heterogeneous clinical brain MRI datasets
+B. Billot, C. Magdamo, Y. Cheng, S.E. Arnold, S. Das, J.E. Iglesias
+PNAS, 2023.
