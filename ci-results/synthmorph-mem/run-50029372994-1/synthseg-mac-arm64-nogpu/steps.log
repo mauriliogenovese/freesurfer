@@ -1,0 +1,8 @@
+[10:50:21] using cached FreeSurfer tree /Users/runner/work/_temp/fs-darwin_arm64
+[10:50:27] tool: synthseg command: /Users/runner/work/_temp/fs-darwin_arm64/bin/fspython /Users/runner/work/_temp/fswork/hide_gpu.py /Users/runner/work/_temp/fs-darwin_arm64/python/scripts/mri_synthseg 
+SM_HIDE_GPU=1
+SM_TOOL=synthseg
+[10:50:27] running mri_synthseg case default: --i /Users/runner/work/_temp/fs-darwin_arm64/subjects/fsaverage/mri/T1.mgz --o /Users/runner/work/_temp/fswork/seg_default.mgz 
+[11:01:14] case default: exit code 0 after 647s
+[11:01:14] running mri_synthseg case parc_robust: --i /Users/runner/work/_temp/fs-darwin_arm64/subjects/fsaverage/mri/T1.mgz --o /Users/runner/work/_temp/fswork/seg_parc_robust.mgz --parc --robust 
+[11:31:32] case parc_robust: exit code 0 after 1818s

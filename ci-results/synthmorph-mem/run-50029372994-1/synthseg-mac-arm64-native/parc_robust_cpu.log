@@ -1,0 +1,128 @@
+SynthSeg-robust 2.0
+using CPU, hiding all CUDA_VISIBLE_DEVICES
+using 1 thread
+addctab  True
+predicting 1/1
+
+the following problem occurred with image /Users/runner/work/_temp/fs-darwin_arm64/subjects/fsaverage/mri/T1.mgz :
+Traceback (most recent call last):
+  File "/Users/runner/work/_temp/fs-darwin_arm64/python/scripts/mri_synthseg", line 339, in predict
+    post_patch_segmentation, post_patch_parcellation = net.predict(image)
+  File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 70, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/tensorflow/python/eager/execute.py", line 53, in quick_execute
+    tensors = pywrap_tfe.TFE_Py_Execute(ctx._handle, device_name, op_name,
+tensorflow.python.framework.errors_impl.ResourceExhaustedError: Graph execution error:
+
+Detected at node 'model_3/unet_merge_8/concat' defined at (most recent call last):
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/scripts/mri_synthseg", line 2715, in <module>
+      main()
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/scripts/mri_synthseg", line 177, in main
+      predict(
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/scripts/mri_synthseg", line 339, in predict
+      post_patch_segmentation, post_patch_parcellation = net.predict(image)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2554, in predict
+      tmp_batch_outputs = self.predict_function(iterator)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2341, in predict_function
+      return step_function(self, iterator)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2327, in step_function
+      outputs = model.distribute_strategy.run(run_step, args=(data,))
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2315, in run_step
+      outputs = model.predict_step(data)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2283, in predict_step
+      return self(x, training=False)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 569, in __call__
+      return super().__call__(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/base_layer.py", line 1150, in __call__
+      outputs = call_fn(inputs, *args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 96, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/functional.py", line 512, in call
+      return self._run_internal_graph(inputs, training=training, mask=mask)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/functional.py", line 669, in _run_internal_graph
+      outputs = node.layer(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/base_layer.py", line 1150, in __call__
+      outputs = call_fn(inputs, *args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 96, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/layers/merging/base_merge.py", line 196, in call
+      return self._merge_function(inputs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/layers/merging/concatenate.py", line 134, in _merge_function
+      return backend.concatenate(inputs, axis=self.axis)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/backend.py", line 3582, in concatenate
+      return tf.concat([to_dense(x) for x in tensors], axis)
+Node: 'model_3/unet_merge_8/concat'
+Detected at node 'model_3/unet_merge_8/concat' defined at (most recent call last):
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/scripts/mri_synthseg", line 2715, in <module>
+      main()
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/scripts/mri_synthseg", line 177, in main
+      predict(
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/scripts/mri_synthseg", line 339, in predict
+      post_patch_segmentation, post_patch_parcellation = net.predict(image)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2554, in predict
+      tmp_batch_outputs = self.predict_function(iterator)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2341, in predict_function
+      return step_function(self, iterator)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2327, in step_function
+      outputs = model.distribute_strategy.run(run_step, args=(data,))
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2315, in run_step
+      outputs = model.predict_step(data)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2283, in predict_step
+      return self(x, training=False)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 569, in __call__
+      return super().__call__(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/base_layer.py", line 1150, in __call__
+      outputs = call_fn(inputs, *args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 96, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/functional.py", line 512, in call
+      return self._run_internal_graph(inputs, training=training, mask=mask)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/functional.py", line 669, in _run_internal_graph
+      outputs = node.layer(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/base_layer.py", line 1150, in __call__
+      outputs = call_fn(inputs, *args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 96, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/layers/merging/base_merge.py", line 196, in call
+      return self._merge_function(inputs)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/layers/merging/concatenate.py", line 134, in _merge_function
+      return backend.concatenate(inputs, axis=self.axis)
+    File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/backend.py", line 3582, in concatenate
+      return tf.concat([to_dense(x) for x in tensors], axis)
+Node: 'model_3/unet_merge_8/concat'
+2 root error(s) found.
+  (0) RESOURCE_EXHAUSTED:  OOM when allocating tensor with shape[1,256,256,256,72] and type float on /job:localhost/replica:0/task:0/device:GPU:0 by allocator Simple allocator
+	 [[{{node model_3/unet_merge_8/concat}}]]
+Hint: If you want to see a list of allocated tensors when OOM happens, add report_tensor_allocations_upon_oom to RunOptions for current allocation info. This isn't available when running in Eager mode.
+
+	 [[model_3/gaussian_blur/ExpandDims_28/_680]]
+Hint: If you want to see a list of allocated tensors when OOM happens, add report_tensor_allocations_upon_oom to RunOptions for current allocation info. This isn't available when running in Eager mode.
+
+  (1) RESOURCE_EXHAUSTED:  OOM when allocating tensor with shape[1,256,256,256,72] and type float on /job:localhost/replica:0/task:0/device:GPU:0 by allocator Simple allocator
+	 [[{{node model_3/unet_merge_8/concat}}]]
+Hint: If you want to see a list of allocated tensors when OOM happens, add report_tensor_allocations_upon_oom to RunOptions for current allocation info. This isn't available when running in Eager mode.
+
+0 successful operations.
+0 derived errors ignored. [Op:__inference_predict_function_9800]
+
+resuming program execution
+
+
+ERROR: some problems occured for the following inputs (see corresponding errors above):
+/Users/runner/work/_temp/fs-darwin_arm64/subjects/fsaverage/mri/T1.mgz

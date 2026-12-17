@@ -1,0 +1,17 @@
+freesurfer-macOS-darwin_arm64-8.1.0.pkg
+[10:26:13] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.1.0/freesurfer-macOS-darwin_arm64-8.1.0.pkg
+-rw-r--r--  1 runner  staff  10906021765 Dec 17 10:29 /Users/runner/work/_temp/fswork/fs.pkg
+[10:29:38] expanding pkg
+[10:32:44] installed tree /Users/runner/work/_temp/fswork/pkg/freesurfer.pkg/Payload/freesurfer/8.1.0, copying subset to /Users/runner/work/_temp/fs-darwin_arm64
+[10:33:56] subset ready
+[10:34:14] tool: synthseg command: /Users/runner/work/_temp/fs-darwin_arm64/bin/mri_synthseg 
+SM_HIDE_GPU=0
+SM_TOOL=synthseg
+[10:34:14] running mri_synthseg case default: --i /Users/runner/work/_temp/fs-darwin_arm64/subjects/fsaverage/mri/T1.mgz --o /Users/runner/work/_temp/fswork/seg_default.mgz 
+[10:39:16] case default: exit code 1 after 302s
+[10:39:16] running mri_synthseg case cpu: --i /Users/runner/work/_temp/fs-darwin_arm64/subjects/fsaverage/mri/T1.mgz --o /Users/runner/work/_temp/fswork/seg_cpu.mgz --cpu 
+[10:44:07] case cpu: exit code 1 after 291s
+[10:44:07] running mri_synthseg case parc_robust: --i /Users/runner/work/_temp/fs-darwin_arm64/subjects/fsaverage/mri/T1.mgz --o /Users/runner/work/_temp/fswork/seg_parc_robust.mgz --parc --robust 
+[10:47:22] case parc_robust: exit code 1 after 195s
+[10:47:22] running mri_synthseg case parc_robust_cpu: --i /Users/runner/work/_temp/fs-darwin_arm64/subjects/fsaverage/mri/T1.mgz --o /Users/runner/work/_temp/fswork/seg_parc_robust_cpu.mgz --parc --robust --cpu 
+[10:50:16] case parc_robust_cpu: exit code 1 after 174s

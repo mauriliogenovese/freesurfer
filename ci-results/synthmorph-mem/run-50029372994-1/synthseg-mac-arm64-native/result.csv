@@ -1,0 +1,5 @@
+variant,case,exit,seconds,maxrss_mb,peak_footprint_mb,sampled_max_rss_mb,cpu_pct_mean,cpu_pct_max,threads_max,py_machine,tensorflow,devices
+synthseg-mac-arm64-native,default,1,302,3290,11324,3237,89,154,23,arm64,2.13.0,"[(name='/physical_device:CPU:0'; device_type='CPU'); (name='/physical_device:GPU:0'; device_type='GPU')]"
+synthseg-mac-arm64-native,cpu,1,291,3485,11021,3485,87,142,24,arm64,2.13.0,"[(name='/physical_device:CPU:0'; device_type='CPU'); (name='/physical_device:GPU:0'; device_type='GPU')]"
+synthseg-mac-arm64-native,parc_robust,1,195,3199,9296,3199,75,110,23,arm64,2.13.0,"[(name='/physical_device:CPU:0'; device_type='CPU'); (name='/physical_device:GPU:0'; device_type='GPU')]"
+synthseg-mac-arm64-native,parc_robust_cpu,1,174,3191,9746,3191,80,124,23,arm64,2.13.0,"[(name='/physical_device:CPU:0'; device_type='CPU'); (name='/physical_device:GPU:0'; device_type='GPU')]"
