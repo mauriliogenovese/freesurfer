@@ -1,7 +1,8 @@
 # Variants run on push (one per line; see matrix.json). workflow_dispatch can override.
-# synthstrip-*: mri_synthstrip (PyTorch) on all platforms; on arm64 also with the
-# torch device forced to Metal (MPS). arm64 requested on two labels (scarce runners).
-synthstrip-linux-x86_64
-synthstrip-mac-x86_64-intel
-synthstrip-mac-arm64
-synthstrip-mac-arm64-macos-26
+# probe-*: single Conv3d forward (time, peak memory) with the fspython torch, with
+# channels_last_3d and with oneDNN disabled; on arm64 also MPS and the latest torch
+# from PyPI (plus a full mri_synthstrip run with it, CPU and MPS).
+probe-linux-x86_64
+probe-mac-x86_64-intel
+probe-mac-arm64
+probe-mac-arm64-macos-26

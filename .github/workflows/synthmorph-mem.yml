@@ -110,6 +110,12 @@ jobs:
           bash .github/synthmorph-mem/run.sh "${{ matrix.label2 }}" "$FS_DIST/$FS_VERSION" \
             '${{ matrix.pattern2 }}' "$RUNNER_TEMP/fs-${{ matrix.fsarch2 }}" "out/${{ matrix.label2 }}" "$CASES"
 
+      - name: Probe torch Conv3d
+        if: matrix.probe && !cancelled()
+        env:
+          PROBE_NEW_TORCH: ${{ matrix.new_torch && '1' || '0' }}
+        run: bash .github/synthmorph-mem/probe.sh "$RUNNER_TEMP/fs-${{ matrix.fsarch }}" "out/${{ matrix.label }}-probe"
+
       - name: Summary
         if: always()
         run: |
@@ -117,7 +123,7 @@ jobs:
             {
               echo "### $(basename $d)"
               echo '```'
-              cat $d/result.csv 2>/dev/null || echo "no result"
+              cat $d/result.csv $d/conv3d.csv $d/summary.txt 2>/dev/null || echo "no result"
               grep -E '^(machine|tensorflow|physical|keras)' $d/tf-info.txt 2>/dev/null || true
               echo '```'
             } >>"$GITHUB_STEP_SUMMARY"

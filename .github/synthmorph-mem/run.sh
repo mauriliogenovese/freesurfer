@@ -316,6 +316,7 @@ run_model() {
     echo "$variant,$m,$rc,$dur,$maxrss_mb,$peakfp_mb,$samp,$cpust,$mach,$tfver,\"$devs\"" >>"$out/result.csv"
 }
 
+[ "$models" = none ] && models=  # only prepare the tree (e.g. for probe.sh)
 for m in $models; do
     run_model "$m"
 done
