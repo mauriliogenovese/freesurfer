@@ -20,11 +20,6 @@ on:
     branches: ['claude/focused-mendel-kbw0mt']
     paths: ['.github/workflows/synthmorph-mem.yml', '.github/synthmorph-mem/**']
 
-# A newer push supersedes older runs (frees the scarce arm64 runners).
-concurrency:
-  group: synthmorph-mem-${{ github.ref }}
-  cancel-in-progress: true
-
 env:
   FS_VERSION: ${{ inputs.fs_version || '8.1.0' }}
   FS_DIST: https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer
@@ -60,6 +55,14 @@ jobs:
         include: ${{ fromJSON(needs.setup.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
+
+      # The Linux runner has 16 GB RAM and 3 GB swap; macOS grows swap on demand.
+      - name: Add swap (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo fallocate -l 24G /swapfile.extra && sudo chmod 600 /swapfile.extra
+          sudo mkswap /swapfile.extra && sudo swapon /swapfile.extra
+          free -m
 
       - name: Install Rosetta 2
         if: matrix.rosetta

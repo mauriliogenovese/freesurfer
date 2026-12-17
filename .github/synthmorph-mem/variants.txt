@@ -2,5 +2,4 @@
 # synthseg-*: mri_synthseg with Metal as installed, --cpu, and the GPU hidden
 # (arm64), plus Intel macOS and Linux references.
 synthseg-mac-arm64
-synthseg-mac-x86_64-intel
 synthseg-linux-x86_64
