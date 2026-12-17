@@ -21,3 +21,18 @@ Notes
 - Under Rosetta the official x86_64 TensorFlow aborts at import: "The TensorFlow library was compiled to
   use AVX instructions, but these aren't available on your machine." `ROSETTA_ADVERTISE_AVX=1` did not help
   on the virtualized M1 runner (`hw.optional.avx1_0` stays 0 for x86_64 processes).
+
+## Metal GPU on/off (same arm64 runner, same official fspython) - run-49994159805-1
+
+`mac-arm64-nogpu` runs the installed `mri_synthmorph` through a launcher that calls
+`tf.config.set_visible_devices([], 'GPU')` first (visible devices: CPU:0 only).
+
+| model | GPU hidden (CPU) | as installed (Metal GPU) | Intel macOS (CPU), for reference |
+|---|---|---|---|
+| rigid | footprint 4.6 GB, 45 s | footprint 9.1 GB, 55 s | 4.5 GB |
+| affine | footprint 4.6 GB, 41 s | footprint 9.1 GB, 48 s | 4.5 GB |
+| joint | footprint 12.3 GB, 2797 s, **ok** (7 GB RAM, swapping) | footprint >=17.3 GB, **OOM on GPU** | 12.3 GB, ok |
+
+Conclusion: with the Metal GPU hidden, the arm64 fspython uses the same memory as on Intel macOS.
+The extra memory (about 2x for rigid/affine, OOM for joint) comes from running on the Metal device
+via `tensorflow-metal` 1.0.1.

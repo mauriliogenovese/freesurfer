@@ -12,6 +12,8 @@
 #
 # Environment: SM_HIDE_GPU=1 hides GPUs (e.g. Metal) from TensorFlow before
 # mri_synthmorph runs, without touching the installed FreeSurfer files.
+# SM_THREADS=N passes -j N and sets the usual thread-count variables of
+# TensorFlow, OpenMP and the BLAS libraries (incl. Apple vecLib/Accelerate).
 set -uo pipefail
 
 variant=$1
@@ -153,7 +155,7 @@ devs=$(grep '^physical devices' "$out/tf-info.txt" | sed 's/^physical devices //
 mov=$FREESURFER_HOME/subjects/fsaverage/mri/T1.mgz
 fix=$FREESURFER_HOME/average/mni305.cor.mgz
 if [ "$os" = Darwin ]; then timecmd=(/usr/bin/time -l); else timecmd=(/usr/bin/time -v); fi
-echo "variant,model,exit,seconds,maxrss_mb,peak_footprint_mb,sampled_max_rss_mb,py_machine,tensorflow,devices" >"$out/result.csv"
+echo "variant,model,exit,seconds,maxrss_mb,peak_footprint_mb,sampled_max_rss_mb,cpu_pct_mean,cpu_pct_max,threads_max,py_machine,tensorflow,devices" >"$out/result.csv"
 cd "$work"
 
 # Command that runs mri_synthmorph: the installed wrapper, or a launcher that
@@ -171,30 +173,50 @@ PY
     cmd=("$FREESURFER_HOME/bin/fspython" "$work/hide_gpu.py" "$FREESURFER_HOME/python/scripts/mri_synthmorph")
     devs="GPU hidden: $devs"
 fi
-log "command: ${cmd[*]}"
+jopt=()
+if [ -n "${SM_THREADS:-}" ]; then
+    export OMP_NUM_THREADS=$SM_THREADS TF_NUM_INTRAOP_THREADS=$SM_THREADS \
+        TF_NUM_INTEROP_THREADS=$SM_THREADS VECLIB_MAXIMUM_THREADS=$SM_THREADS \
+        OPENBLAS_NUM_THREADS=$SM_THREADS MKL_NUM_THREADS=$SM_THREADS \
+        NUMEXPR_NUM_THREADS=$SM_THREADS
+    jopt=(-j "$SM_THREADS")
+    devs="threads=$SM_THREADS; $devs"
+fi
+log "command: ${cmd[*]} register ${jopt[*]:-}"
+env | grep -E 'THREADS|SM_' | sort | tee -a "$out/steps.log"
 
 run_model() {
     local m=$1 p="$out/$1"
     log "running mri_synthmorph -m $m"
     local start; start=$(date +%s)
-    "${timecmd[@]}" "${cmd[@]}" register -m "$m" \
+    "${timecmd[@]}" "${cmd[@]}" register ${jopt[@]+"${jopt[@]}"} -m "$m" \
         -o "$work/out_$m.mgz" "$mov" "$fix" >"$p.log" 2>"$p.time.txt" &
-    local tpid=$! pypid= rss vsz fp swap
+    local tpid=$! pypid= rss vsz cpu fp swap nth ticks prev= prevt=
 
     # Sample memory of the python process (the wrapper scripts exec into it).
-    echo "t_s,pid,rss_kb,vsz_kb,footprint,swap_used" >"$p.samples.csv"
+    echo "t_s,pid,rss_kb,vsz_kb,cpu_pct,threads,footprint,swap_used" >"$p.samples.csv"
     while kill -0 "$tpid" 2>/dev/null; do
         [ -z "$pypid" ] && pypid=$(pgrep -P "$tpid" | head -1)
         if [ -n "$pypid" ] && kill -0 "$pypid" 2>/dev/null; then
-            read -r rss vsz < <(ps -o rss=,vsz= -p "$pypid")
+            read -r rss vsz cpu < <(ps -o rss=,vsz=,%cpu= -p "$pypid")
             if [ "$os" = Darwin ]; then
+                nth=$(( $(ps -M -p "$pypid" 2>/dev/null | wc -l) - 1 ))
                 fp=$(top -l 1 -pid "$pypid" -stats mem 2>/dev/null | tail -1 | tr -d ' ')
                 swap=$(sysctl -n vm.swapusage | awk '{print $6}')
             else
+                # Linux ps %cpu is a lifetime average: use the utime+stime delta.
+                ticks=$(awk '{print $14+$15}' /proc/$pypid/stat 2>/dev/null)
+                now=$(date +%s.%N)
+                if [ -n "$prev" ] && [ -n "$ticks" ]; then
+                    cpu=$(awk -v a="$ticks" -v b="$prev" -v t="$now" -v u="$prevt" -v hz="$(getconf CLK_TCK)" \
+                        'BEGIN{printf "%.0f", (a-b)/hz/(t-u)*100}')
+                fi
+                prev=$ticks prevt=$now
+                nth=$(awk '/^Threads:/{print $2}' /proc/$pypid/status 2>/dev/null)
                 fp=NA
                 swap=$(awk '/SwapTotal/{t=$2}/SwapFree/{f=$2}END{print (t-f)"K"}' /proc/meminfo)
             fi
-            echo "$(( $(date +%s) - start )),$pypid,${rss:-0},${vsz:-0},$fp,$swap" >>"$p.samples.csv"
+            echo "$(( $(date +%s) - start )),$pypid,${rss:-0},${vsz:-0},${cpu:-0},${nth:-0},$fp,$swap" >>"$p.samples.csv"
         fi
         sleep 1
     done
@@ -215,8 +237,9 @@ run_model() {
         maxrss_mb=$(( ${kb:-0} / 1024 ))
         peakfp_mb=NA
     fi
-    local samp; samp=$(awk -F, 'NR>1 && $3>m{m=$3}END{print int(m/1024)}' "$p.samples.csv")
-    echo "$variant,$m,$rc,$dur,$maxrss_mb,$peakfp_mb,$samp,$mach,$tfver,\"$devs\"" >>"$out/result.csv"
+    local samp cpust; samp=$(awk -F, 'NR>1 && $3>m{m=$3}END{print int(m/1024)}' "$p.samples.csv")
+    cpust=$(awk -F, 'NR>1 && $3>0{s+=$5; n++; if($5>c)c=$5; if($6>t)t=$6}END{printf "%.0f,%.0f,%d", (n?s/n:0), c, t}' "$p.samples.csv")
+    echo "$variant,$m,$rc,$dur,$maxrss_mb,$peakfp_mb,$samp,$cpust,$mach,$tfver,\"$devs\"" >>"$out/result.csv"
 }
 
 for m in $models; do
