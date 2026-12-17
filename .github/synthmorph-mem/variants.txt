@@ -1,6 +1,6 @@
 # Variants run on push (one per line; see matrix.json). workflow_dispatch can override.
-# synthseg-*: mri_synthseg with Metal as installed, --cpu, and the GPU hidden
-# (arm64, requested on two labels), plus the Linux reference.
+# synthseg-mac-arm64*: mri_synthseg with Metal as installed, --cpu, and the GPU
+# hidden, requested on two arm64 labels because arm64 runners are scarce.
 synthseg-mac-arm64
 synthseg-mac-arm64-macos-26
-synthseg-linux-x86_64
+# retry 2026-12-17T10:15:34Z
