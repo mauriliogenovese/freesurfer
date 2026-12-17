@@ -89,10 +89,10 @@ Peak: footprint on macOS, max RSS on Linux.
 
 | platform, torch | oneDNN | 128^3, 16->16 | same, channels_last_3d | same, oneDNN off | 160^3, 16->16 | same, oneDNN off | vol2col 128^3 / 160^3 |
 |---|---|---|---|---|---|---|---|
-| Linux x86_64, fspython 2.1.2 | yes | 0.6 GB, 0.2 s | 0.47 GB | **3.9 GB**, 1.7 s | 0.96 GB, 0.4 s | **7.5 GB**, 3.4 s | 3.4 / 6.6 GB |
-| Intel macOS, fspython 2.1.2 | yes | 0.53 GB, 1.9 s | 0.40 GB | **3.9 GB**, 16 s | 0.9 GB, 1.5 s | **7.4 GB**, 26 s | 3.4 / 6.6 GB |
-| **arm64, fspython 2.1.2** | **no** | **3.9 GB**, 18 s | 3.9 GB | 3.9 GB | **7.4 GB**, 101 s | 7.4 GB | 3.4 / 6.6 GB |
-| **arm64, torch 2.15.0 (PyPI)** | **no** | **3.9 GB**, 19 s | 3.9 GB | 3.9 GB | **7.4 GB**, 59 s | 7.4 GB | 3.4 / 6.6 GB |
+| Linux x86_64, fspython 2.1.2 | yes | 0.6 GB, 0.2 s | 0.47 GB | **3.9 GB**, 1.7 s | 0.96 GB, 0.4 s | **7.5 GB**, 3.4 s | 3.5 / 6.75 GB |
+| Intel macOS, fspython 2.1.2 | yes | 0.53 GB, 1.9 s | 0.40 GB | **3.9 GB**, 16 s | 0.9 GB, 1.5 s | **7.4 GB**, 26 s | 3.5 / 6.75 GB |
+| **arm64, fspython 2.1.2** | **no** | **3.9 GB**, 18 s | 3.9 GB | 3.9 GB | **7.4 GB**, 101 s | 7.4 GB | 3.5 / 6.75 GB |
+| **arm64, torch 2.15.0 (PyPI)** | **no** | **3.9 GB**, 19 s | 3.9 GB | 3.9 GB | **7.4 GB**, 59 s | 7.4 GB | 3.5 / 6.75 GB |
 
 (raw data: run-50074999257-1/probe-{linux,mac}-x86_64*-probe, run-50074999257-3/probe-mac-arm64-probe)
 
