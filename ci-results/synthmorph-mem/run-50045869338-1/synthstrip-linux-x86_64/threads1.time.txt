@@ -1,0 +1,23 @@
+	Command being timed: "/home/runner/work/_temp/fs-linux_x86_64/bin/mri_synthstrip -i /home/runner/work/_temp/fs-linux_x86_64/subjects/fsaverage/mri/T1.mgz -o /home/runner/work/_temp/fswork/strip_threads1.mgz -m /home/runner/work/_temp/fswork/mask_threads1.mgz -t 1"
+	User time (seconds): 33.06
+	System time (seconds): 14.48
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:46.64
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7853300
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 8417300
+	Voluntary context switches: 56
+	Involuntary context switches: 737
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 3072
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

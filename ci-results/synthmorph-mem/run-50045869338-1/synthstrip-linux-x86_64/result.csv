@@ -1,0 +1,13 @@
+variant,case,exit,seconds,maxrss_mb,peak_footprint_mb,sampled_max_rss_mb,cpu_pct_mean,cpu_pct_max,threads_max,py_machine,tensorflow,devices
+synthstrip-linux-x86_64,default,0,27,7669,NA,7550,183,200,8,x86_64,torch 2.1.2+cpu
+threads
+cuda
+mps,"[(name='/physical_device:CPU:0'; device_type='CPU')]"
+synthstrip-linux-x86_64,nocsf,0,28,7664,NA,7600,174,200,8,x86_64,torch 2.1.2+cpu
+threads
+cuda
+mps,"[(name='/physical_device:CPU:0'; device_type='CPU')]"
+synthstrip-linux-x86_64,threads1,0,47,7669,NA,7655,99,160,7,x86_64,torch 2.1.2+cpu
+threads
+cuda
+mps,"[(name='/physical_device:CPU:0'; device_type='CPU')]"
