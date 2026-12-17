@@ -118,3 +118,37 @@ Possible fixes for mri_synthstrip on arm64 CPU (not implemented)
    (7 levels) needs big overlaps and may change results at tile borders; less attractive than 1.
 3. Other runtimes with an efficient arm64 3D conv (ONNX Runtime, Core ML, newer torch MPS on real
    hardware): bigger change, not tested.
+
+### Fix: slab-wise conv3d in mri_synthstrip - run-50153301281
+
+`mri_synthstrip` (commit 366c84e236) now runs each 3x3x3 conv in slabs along depth with a 1-voxel halo
+(`conv3d_slabs`, vol2col buffer capped at ~1 GiB) when on CPU without oneDNN; otherwise the code path is
+unchanged. Test: `.github/synthmorph-mem/slab_test.sh` (+ `slab_layer_test.py`, `slab_compare.py`); the
+original script is the version at 39b0a2e794. Input: fsaverage T1 (256^3) and the same T1 with everything
+outside a centered 170^3 box zeroed (conformed to 192^3, the minimum).
+
+Identity
+- Linux (torch 2.1.2, MKL), single conv layer, 75 cases: **bitwise identical** with 2 and 1 threads.
+- Linux, whole model at 192^3, oneDNN off, `-t 1`: original vs slabs **bitwise identical** (SDT, mask,
+  stripped image).
+- Linux 256^3 with oneDNN: patched == original bitwise (same code path). Slab path (oneDNN off) vs
+  original with oneDNN: mask and stripped image identical, SDT max |diff| 1.3e-5.
+- arm64 (torch 2.1.2, Accelerate), single conv layer: 25/75 cases differ by <= 1.9e-6 (float rounding),
+  with 3 and with 1 thread: Accelerate's GEMM rounding depends on the matrix width. Locally (MKL, 4
+  threads) the original itself differs by 2-4e-6 just by changing the thread count or oneDNN on/off.
+- **arm64 256^3 mask (slabs) vs Linux original (oneDNN): identical, 0 voxels differ.** 192^3 box input:
+  arm64 slabs vs Linux original (oneDNN off, `-t 1`): 1 voxel of ~6M differs (Dice 1.000000). The arm64
+  original could not be compared: it did not finish in 45 min at 192^3 (`-t 1`, 7 GB runner, swapping).
+
+Time and memory (peak: footprint on macOS, max RSS on Linux)
+
+| platform, case | original | slabs |
+|---|---|---|
+| Linux, 256^3, oneDNN (normal x86) | 25 s, 7.6 GB | same code: 25 s, 7.6 GB |
+| Linux, 256^3, oneDNN off | not run (~45 GB) | 113 s, 6.6 GB |
+| Linux, 192^3, oneDNN off, `-t 1` | 766 s, RSS 15.1 GB + swap | **70 s, 3.1 GB** |
+| **arm64, 256^3** | **44-46 GB, killed after 16-28 min** | **436 s, footprint 6.4 GB, ok** |
+| arm64, 192^3 | `-t 1`: not finished in 45 min | 130 s (3 threads) / 231 s (`-t 1`), 2.9 GB |
+| Intel macOS, 256^3 (reference, oneDNN) | 59 s, 7.4 GB | unchanged |
+
+Raw data: run-50153301281-1/slabtest-linux-x86_64, run-50153301281-3/slabtest-mac-arm64-macos-26.
