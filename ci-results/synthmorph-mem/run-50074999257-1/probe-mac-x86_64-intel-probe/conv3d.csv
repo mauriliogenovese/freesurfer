@@ -1,0 +1,8 @@
+label,torch,device,size,cin,cout,flags,status,seconds,base_rss_mb,peak_rss_mb,vol2col_mb,peak_footprint_mb
+fspython,2.1.2,cpu,128,16,16,-,ok,1.93,306,563,3456,530
+fspython,2.1.2,cpu,128,16,16,channels_last,ok,0.51,434,435,3456,402
+fspython,2.1.2,cpu,128,16,16,nomkldnn,ok,15.74,306,3891,3456,3858
+fspython,2.1.2,cpu,160,16,16,-,ok,1.54,428,929,6750,896
+fspython,2.1.2,cpu,160,16,16,channels_last,ok,1.32,678,679,6750,646
+fspython,2.1.2,cpu,160,16,16,nomkldnn,ok,26.47,428,7429,6750,7396
+fspython,2.1.2,cpu,256,1,16,-,ok,2.53,242,2291,1728,2258
