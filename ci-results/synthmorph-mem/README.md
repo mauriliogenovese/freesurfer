@@ -9,7 +9,8 @@ Memory: macOS `/usr/bin/time -l` (max RSS, peak memory footprint), Linux `/usr/b
 | linux-x86_64 (ubuntu, 16 GB) | py3.8, TF 2.13.1, CPU | RSS 9.3 GB, 28 s | RSS 9.3 GB, 25 s | RSS 14.9 GB, 451 s, ok | run-49756309903-1/linux-x86_64 |
 | mac-x86_64-intel (i7-8700B, 14 GB) | py3.8, TF 2.13.1, CPU | footprint 4.5 GB (RSS 4.9), 89 s | footprint 4.5 GB, 66 s | footprint 12.3 GB (RSS 10.5), 1472 s, ok | run-49756309903-1/mac-x86_64-intel |
 | mac-arm64-native (M1 virtual, 7 GB) | py3.8, tensorflow-macos 2.13.0 + **tensorflow-metal 1.0.1**, CPU+**GPU** | footprint **9.5 GB** (RSS 2.4), 136 s | footprint **9.5 GB** (RSS 3.0), 104 s | footprint **>=18.3 GB**, 455 s, **OOM on GPU** | run-49756309903-1/mac-arm64-native |
-| mac-x86_64-rosetta | - | not run: macOS arm64 runners not acquired (capacity) | | | |
+| mac-arm64-native, 2nd run (M1 virtual, 7 GB) | same | footprint 9.1 GB (RSS 2.5), 84 s | footprint 9.1 GB (RSS 3.2), 58 s | footprint >=17.3 GB, 320 s, **OOM on GPU** | run-49900901360-1/mac-arm64-native |
+| mac-x86_64-rosetta (M1 virtual, 7 GB) | x86_64 fspython, TF 2.13.1 | **abort at TF import: no AVX** | same | same | run-49900901360-1, run-49991426776-1 |
 
 Notes
 - The official darwin_arm64 fspython ships `tensorflow-metal==1.0.1`; TF places the model on the Metal GPU
@@ -17,3 +18,6 @@ Notes
 - Joint on arm64 fails with `ResourceExhaustedError: OOM when allocating tensor with
   shape[1,128,128,128,512] ... on device:GPU:0 by allocator Simple allocator` in `concatenate_4`.
 - Rigid/affine on arm64 use ~2x the memory of Intel macOS (9.5 vs 4.5 GB footprint).
+- Under Rosetta the official x86_64 TensorFlow aborts at import: "The TensorFlow library was compiled to
+  use AVX instructions, but these aren't available on your machine." `ROSETTA_ADVERTISE_AVX=1` did not help
+  on the virtualized M1 runner (`hw.optional.avx1_0` stays 0 for x86_64 processes).
