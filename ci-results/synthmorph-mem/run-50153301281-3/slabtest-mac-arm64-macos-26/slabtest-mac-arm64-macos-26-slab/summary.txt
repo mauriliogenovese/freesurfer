@@ -1,0 +1,15 @@
+torch 2.1.2 mkldnn available False
+[21:35:52] layer test
+RESULT layer test, 3 threads: 25 of 75 NOT bitwise equal
+RESULT layer test, 1 threads: 25 of 75 NOT bitwise equal
+[21:42:21] run full_patched
+full_patched,0,436,6426,4115
+[21:49:37] run small_patched
+small_patched,0,130,2864,3567
+[21:51:47] run small_patched_t1
+small_patched_t1,0,231,2863,3571
+[21:55:38] run small_orig_t1
+small_orig_t1,142,2700,NA,NA
+[22:40:39] COMPARE small_orig_t1 vs small_patched_t1 sdt: missing output
+[22:40:39] COMPARE small_orig_t1 vs small_patched_t1 mask: missing output
+[22:40:39] COMPARE small_orig_t1 vs small_patched_t1 strip: missing output
