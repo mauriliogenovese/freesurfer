@@ -1,0 +1,4 @@
+variant,model,exit,seconds,maxrss_mb,peak_footprint_mb,sampled_max_rss_mb,py_machine,tensorflow,devices
+mac-arm64-nogpu,rigid,0,45,3797,4619,3736,arm64,2.13.0,"GPU hidden: [(name='/physical_device:CPU:0'; device_type='CPU'); (name='/physical_device:GPU:0'; device_type='GPU')]"
+mac-arm64-nogpu,affine,0,41,3739,4624,3435,arm64,2.13.0,"GPU hidden: [(name='/physical_device:CPU:0'; device_type='CPU'); (name='/physical_device:GPU:0'; device_type='GPU')]"
+mac-arm64-nogpu,joint,0,2797,5269,12323,5240,arm64,2.13.0,"GPU hidden: [(name='/physical_device:CPU:0'; device_type='CPU'); (name='/physical_device:GPU:0'; device_type='GPU')]"

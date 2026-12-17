@@ -1,0 +1,17 @@
+SM_HIDE_GPU: visible devices [PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')]
+       43.95 real        61.32 user         9.32 sys
+          3982295040  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             2188396  page reclaims
+                1972  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3025  voluntary context switches
+               51197  involuntary context switches
+          4843845376  peak memory footprint

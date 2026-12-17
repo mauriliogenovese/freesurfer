@@ -1,0 +1,8 @@
+[07:35:19] using cached FreeSurfer tree /Users/runner/work/_temp/fs-darwin_arm64
+[07:35:25] command: /Users/runner/work/_temp/fs-darwin_arm64/bin/mri_synthmorph
+[07:35:25] running mri_synthmorph -m rigid
+[07:36:20] -m rigid: exit code 0 after 55s
+[07:36:20] running mri_synthmorph -m affine
+[07:37:08] -m affine: exit code 0 after 48s
+[07:37:08] running mri_synthmorph -m joint
+[07:40:26] -m joint: exit code 1 after 198s
