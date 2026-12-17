@@ -116,6 +116,10 @@ jobs:
           PROBE_NEW_TORCH: ${{ matrix.new_torch && '1' || '0' }}
         run: bash .github/synthmorph-mem/probe.sh "$RUNNER_TEMP/fs-${{ matrix.fsarch }}" "out/${{ matrix.label }}-probe"
 
+      - name: Slab conv test (mri_synthstrip)
+        if: matrix.slabtest && !cancelled()
+        run: bash .github/synthmorph-mem/slab_test.sh "$RUNNER_TEMP/fs-${{ matrix.fsarch }}" "out/${{ matrix.label }}-slab"
+
       - name: Summary
         if: always()
         run: |
@@ -123,7 +127,7 @@ jobs:
             {
               echo "### $(basename $d)"
               echo '```'
-              cat $d/result.csv $d/conv3d.csv $d/summary.txt 2>/dev/null || echo "no result"
+              cat $d/result.csv $d/conv3d.csv $d/runs.csv $d/summary.txt 2>/dev/null || echo "no result"
               grep -E '^(machine|tensorflow|physical|keras)' $d/tf-info.txt 2>/dev/null || true
               echo '```'
             } >>"$GITHUB_STEP_SUMMARY"

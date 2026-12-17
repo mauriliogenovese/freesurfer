@@ -1,8 +1,6 @@
 # Variants run on push (one per line; see matrix.json). workflow_dispatch can override.
-# probe-*: single Conv3d forward (time, peak memory) with the fspython torch, with
-# channels_last_3d and with oneDNN disabled; on arm64 also MPS and the latest torch
-# from PyPI (plus a full mri_synthstrip run with it, CPU and MPS).
-probe-linux-x86_64
-probe-mac-x86_64-intel
-probe-mac-arm64
-probe-mac-arm64-macos-26
+# slabtest-*: mri_synthstrip with slab-wise conv3d vs the original script (bitwise
+# layer test, whole model at 192^3 single-thread, 256^3 memory/time and masks).
+slabtest-linux-x86_64
+slabtest-mac-arm64
+slabtest-mac-arm64-macos-26

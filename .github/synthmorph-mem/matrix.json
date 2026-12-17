@@ -1,5 +1,35 @@
 [
  {
+  "variant": "slabtest-linux-x86_64",
+  "runner": "ubuntu-latest",
+  "tool": "synthstrip",
+  "label": "slabtest-linux-x86_64",
+  "pattern": "linux-(ubuntu22|rocky9)_x86_64.*tar.gz",
+  "fsarch": "linux_x86_64",
+  "cases": "none",
+  "slabtest": true
+ },
+ {
+  "variant": "slabtest-mac-arm64",
+  "runner": "macos-15",
+  "tool": "synthstrip",
+  "label": "slabtest-mac-arm64",
+  "pattern": "darwin_arm64",
+  "fsarch": "darwin_arm64",
+  "cases": "none",
+  "slabtest": true
+ },
+ {
+  "variant": "slabtest-mac-arm64-macos-26",
+  "runner": "macos-26",
+  "tool": "synthstrip",
+  "label": "slabtest-mac-arm64-macos-26",
+  "pattern": "darwin_arm64",
+  "fsarch": "darwin_arm64",
+  "cases": "none",
+  "slabtest": true
+ },
+ {
   "variant": "probe-mac-arm64",
   "runner": "macos-15",
   "tool": "synthstrip",
