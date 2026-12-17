@@ -74,20 +74,21 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/fs-${{ matrix.fsarch }}
-          key: fs-subset-${{ env.FS_VERSION }}-${{ matrix.fsarch }}-v2
+          key: fs-subset-${{ env.FS_VERSION }}-${{ matrix.fsarch }}-v3
 
       - name: Cache FreeSurfer subset (second package)
         if: matrix.label2 && matrix.fsarch2 != matrix.fsarch
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/fs-${{ matrix.fsarch2 }}
-          key: fs-subset-${{ env.FS_VERSION }}-${{ matrix.fsarch2 }}-v2
+          key: fs-subset-${{ env.FS_VERSION }}-${{ matrix.fsarch2 }}-v3
 
       - name: Measure ${{ matrix.label }}
         env:
           # Rosetta 2 hides AVX unless asked; the x86_64 TensorFlow requires it.
           ROSETTA_ADVERTISE_AVX: ${{ matrix.rosetta && '1' || '' }}
           SM_HIDE_GPU: ${{ matrix.hide_gpu && '1' || '0' }}
+          SM_TORCH_MPS: ${{ matrix.torch_mps && '1' || '0' }}
           SM_TOOL: ${{ matrix.tool || 'synthmorph' }}
           CASES: ${{ inputs.models || matrix.cases || '' }}
           # TF's oneDNN CPU allocator caps itself at physical RAM unless raised.
@@ -101,6 +102,7 @@ jobs:
         if: matrix.label2 && !cancelled()
         env:
           SM_HIDE_GPU: ${{ matrix.hide_gpu2 && '1' || '0' }}
+          SM_TORCH_MPS: ${{ matrix.torch_mps2 && '1' || '0' }}
           SM_TOOL: ${{ matrix.tool || 'synthmorph' }}
           CASES: ${{ inputs.models || matrix.cases2 || '' }}
         run: |

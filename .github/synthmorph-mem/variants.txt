@@ -1,6 +1,7 @@
 # Variants run on push (one per line; see matrix.json). workflow_dispatch can override.
-# synthseg-mac-arm64*: mri_synthseg with Metal as installed, --cpu, and the GPU
-# hidden, requested on two arm64 labels because arm64 runners are scarce.
-synthseg-mac-arm64
-synthseg-mac-arm64-macos-26
-# retry 2026-12-17T10:15:34Z
+# synthstrip-*: mri_synthstrip (PyTorch) on all platforms; on arm64 also with the
+# torch device forced to Metal (MPS). arm64 requested on two labels (scarce runners).
+synthstrip-linux-x86_64
+synthstrip-mac-x86_64-intel
+synthstrip-mac-arm64
+synthstrip-mac-arm64-macos-26

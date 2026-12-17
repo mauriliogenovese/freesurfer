@@ -1,5 +1,51 @@
 [
  {
+  "variant": "synthstrip-mac-arm64",
+  "runner": "macos-15",
+  "tool": "synthstrip",
+  "label": "synthstrip-mac-arm64-native",
+  "pattern": "darwin_arm64",
+  "fsarch": "darwin_arm64",
+  "cases": "default nocsf threads1",
+  "label2": "synthstrip-mac-arm64-mps",
+  "pattern2": "darwin_arm64",
+  "fsarch2": "darwin_arm64",
+  "torch_mps2": true,
+  "cases2": "default nocsf"
+ },
+ {
+  "variant": "synthstrip-mac-arm64-macos-26",
+  "runner": "macos-26",
+  "tool": "synthstrip",
+  "label": "synthstrip-mac-arm64-native",
+  "pattern": "darwin_arm64",
+  "fsarch": "darwin_arm64",
+  "cases": "default nocsf threads1",
+  "label2": "synthstrip-mac-arm64-mps",
+  "pattern2": "darwin_arm64",
+  "fsarch2": "darwin_arm64",
+  "torch_mps2": true,
+  "cases2": "default nocsf"
+ },
+ {
+  "variant": "synthstrip-mac-x86_64-intel",
+  "runner": "macos-15-intel",
+  "tool": "synthstrip",
+  "label": "synthstrip-mac-x86_64-intel",
+  "pattern": "darwin_x86_64",
+  "fsarch": "darwin_x86_64",
+  "cases": "default nocsf threads1"
+ },
+ {
+  "variant": "synthstrip-linux-x86_64",
+  "runner": "ubuntu-latest",
+  "tool": "synthstrip",
+  "label": "synthstrip-linux-x86_64",
+  "pattern": "linux-(ubuntu22|rocky9)_x86_64.*tar.gz",
+  "fsarch": "linux_x86_64",
+  "cases": "default nocsf threads1"
+ },
+ {
   "variant": "synthseg-mac-arm64",
   "runner": "macos-15",
   "tool": "synthseg",

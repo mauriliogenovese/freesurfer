@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Measure mri_synthmorph memory usage with an official FreeSurfer fspython.
+# Measure mri_synthmorph / mri_synthseg / mri_synthstrip memory usage with an official FreeSurfer fspython.
 #
 # Usage: run.sh <variant> <dist-dir-url> <file-regex> <fs-dir> <outdir> [models]
 #   variant: label for the run (e.g. mac-arm64-native)
@@ -10,9 +10,12 @@
 #   outdir: where logs and results are written
 #   models: space-separated cases to run. For synthmorph (default tool) these
 #           are models (default: rigid affine joint); for SM_TOOL=synthseg they
-#           are option sets: default, cpu, parc_robust, parc_robust_cpu.
+#           are option sets: default, cpu, parc_robust, parc_robust_cpu; for
+#           SM_TOOL=synthstrip: default, nocsf, threads1.
 #
-# Environment: SM_TOOL=synthmorph|synthseg selects the tool (default synthmorph).
+# Environment: SM_TOOL=synthmorph|synthseg|synthstrip selects the tool (default synthmorph).
+# SM_TORCH_MPS=1 (synthstrip, PyTorch) runs the installed script with its CPU
+# device replaced by Apple's Metal (MPS) device, without touching FreeSurfer files.
 # SM_HIDE_GPU=1 hides GPUs (e.g. Metal) from TensorFlow before
 # mri_synthmorph runs, without touching the installed FreeSurfer files.
 # SM_THREADS=N passes -j N and sets the usual thread-count variables of
@@ -26,7 +29,11 @@ fsdir=$4
 out=$(mkdir -p "$5" && cd "$5" && pwd)
 [ -z "${TF_MKL_ALLOC_MAX_BYTES:-}" ] && unset TF_MKL_ALLOC_MAX_BYTES
 tool=${SM_TOOL:-synthmorph}
-if [ "$tool" = synthseg ]; then models=${6:-default parc_robust}; else models=${6:-rigid affine joint}; fi
+case $tool in
+    synthseg) models=${6:-default parc_robust} ;;
+    synthstrip) models=${6:-default nocsf threads1} ;;
+    *) models=${6:-rigid affine joint} ;;
+esac
 work=${RUNNER_TEMP:-/tmp}/fswork
 mkdir -p "$work"
 os=$(uname -s)
@@ -61,7 +68,7 @@ cat "$out/host.txt"
 # ---------------------------------------------------------------- install
 # Files synthmorph needs, relative to FREESURFER_HOME.
 subset=(SetUpFreeSurfer.sh FreeSurferEnv.sh build-stamp.txt FreeSurferColorLUT.txt
-        bin/fspython bin/mri_synthmorph bin/mri_synthseg
+        bin/fspython bin/mri_synthmorph bin/mri_synthseg bin/mri_synthstrip
         python average/mni305.cor.mgz subjects/fsaverage/mri/T1.mgz)
 
 if [ -f "$fsdir/bin/fspython" ]; then
@@ -80,8 +87,8 @@ else
 
     if [[ $file == *.tar.gz ]]; then
         members=('*/SetUpFreeSurfer.sh' '*/FreeSurferEnv.sh' '*/FreeSurferColorLUT.txt'
-                 '*/bin/fspython' '*/bin/mri_synthmorph' '*/bin/mri_synthseg'
-                 '*/python/*' '*/models/synthmorph*' '*/models/synthseg*' '*/average/mni305.cor.mgz'
+                 '*/bin/fspython' '*/bin/mri_synthmorph' '*/bin/mri_synthseg' '*/bin/mri_synthstrip'
+                 '*/python/*' '*/models/synthmorph*' '*/models/synthseg*' '*/models/synthstrip*' '*/average/mni305.cor.mgz'
                  '*/subjects/fsaverage/mri/T1.mgz' '*/build-stamp.txt')
         # GNU tar needs --wildcards; bsdtar (macOS) matches patterns by default.
         tarw=; [ "$os" = Darwin ] || tarw=--wildcards
@@ -107,7 +114,7 @@ else
         cp -RP "$src/$f" "$fsdir/$f"
     done
     mkdir -p "$fsdir/models"
-    cp -RP "$src"/models/synthmorph* "$src"/models/synthseg* "$fsdir/models/"
+    cp -RP "$src"/models/synthmorph* "$src"/models/synthseg* "$src"/models/synthstrip* "$fsdir/models/"
     rm -rf "$work/pkg" "$work/freesurfer"
     log "subset ready"
 fi
@@ -151,10 +158,21 @@ try:
 except Exception:
     print('tensorflow-metal not installed')
 print('build info', dict(tf.sysconfig.get_build_info()))
+try:
+    import torch
+    print('torch', torch.__version__)
+    print('torch threads', torch.get_num_threads())
+    print('torch cuda', torch.cuda.is_available())
+    mps = getattr(torch.backends, 'mps', None)
+    print('torch mps built', mps.is_built() if mps else 'n/a', 'available', mps.is_available() if mps else 'n/a')
+except Exception as e:
+    print('torch n/a', e)
 EOF
 cat "$out/tf-info.txt"
 
 tfver=$(awk '/^tensorflow /{print $2}' "$out/tf-info.txt")
+[ "$tool" = synthstrip ] && tfver="torch $(awk '/^torch /{print $2}' "$out/tf-info.txt")"
+[ "$tool" = synthstrip ] && devs=$(grep '^torch mps' "$out/tf-info.txt" | tr ',' ';')
 mach=$(awk '/^machine /{print $2}' "$out/tf-info.txt")
 devs=$(grep '^physical devices' "$out/tf-info.txt" | sed 's/^physical devices //; s/PhysicalDevice//g; s/,/;/g')
 
@@ -180,13 +198,40 @@ PY
     cmd=("$FREESURFER_HOME/bin/fspython" "$work/hide_gpu.py" "$FREESURFER_HOME/python/scripts/mri_$tool")
     devs="GPU hidden: $devs"
 fi
+if [ "${SM_TORCH_MPS:-0}" = 1 ]; then
+    # Run the installed synthstrip code with device 'cpu' replaced by 'mps'.
+    cat >"$work/torch_mps.py" <<'PY'
+import sys, importlib.util
+script = sys.argv[1]
+try:
+    src = open(script).read()
+except OSError:
+    src = ''
+if "torch.device('cpu')" not in src:
+    # Installed wrapper: the code lives in fspylegacy.synthstrip.
+    script = importlib.util.find_spec('fspylegacy.synthstrip').origin
+    src = open(script).read()
+assert "torch.device('cpu')" in src, script
+src = src.replace("torch.device('cpu')", "torch.device('mps')").replace("device_name = 'CPU'", "device_name = 'MPS'")
+print('SM_TORCH_MPS: running', script, 'on mps', file=sys.stderr)
+sys.argv = sys.argv[1:]
+g = {'__name__': '__main__', '__file__': script}
+exec(compile(src, script, 'exec'), g)
+PY
+    cmd=("$FREESURFER_HOME/bin/fspython" "$work/torch_mps.py" "$FREESURFER_HOME/python/scripts/mri_$tool")
+    devs="torch on MPS: $devs"
+fi
 jopt=()
 if [ -n "${SM_THREADS:-}" ]; then
     export OMP_NUM_THREADS=$SM_THREADS TF_NUM_INTRAOP_THREADS=$SM_THREADS \
         TF_NUM_INTEROP_THREADS=$SM_THREADS VECLIB_MAXIMUM_THREADS=$SM_THREADS \
         OPENBLAS_NUM_THREADS=$SM_THREADS MKL_NUM_THREADS=$SM_THREADS \
         NUMEXPR_NUM_THREADS=$SM_THREADS
-    if [ "$tool" = synthseg ]; then jopt=(--threads "$SM_THREADS"); else jopt=(-j "$SM_THREADS"); fi
+    case $tool in
+        synthseg) jopt=(--threads "$SM_THREADS") ;;
+        synthstrip) jopt=(-t "$SM_THREADS") ;;
+        *) jopt=(-j "$SM_THREADS") ;;
+    esac
     devs="threads=$SM_THREADS; $devs"
 fi
 log "tool: $tool command: ${cmd[*]} ${jopt[*]:-}"
@@ -204,6 +249,14 @@ run_model() {
             *) log "unknown synthseg case $m"; return ;;
         esac
         args=(--i "$mov" --o "$work/seg_$m.mgz" ${args[@]+"${args[@]}"})
+    elif [ "$tool" = synthstrip ]; then
+        case $m in
+            default) args=() ;;
+            nocsf) args=(--no-csf) ;;
+            threads1) args=(-t 1) ;;
+            *) log "unknown synthstrip case $m"; return ;;
+        esac
+        args=(-i "$mov" -o "$work/strip_$m.mgz" -m "$work/mask_$m.mgz" ${args[@]+"${args[@]}"})
     else
         args=(register -m "$m" -o "$work/out_$m.mgz" "$mov" "$fix")
     fi
