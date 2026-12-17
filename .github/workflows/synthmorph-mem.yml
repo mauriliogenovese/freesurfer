@@ -138,7 +138,8 @@ jobs:
       - name: Commit results to branch
         if: always()
         run: |
-          dest=ci-results/synthmorph-mem/run-${{ github.run_id }}-${{ github.run_attempt }}
+          # One directory per variant: two variants may share a label (same job on two runners).
+          dest=ci-results/synthmorph-mem/run-${{ github.run_id }}-${{ github.run_attempt }}/${{ matrix.variant }}
           mkdir -p "$dest"
           cp -r out/. "$dest/" 2>/dev/null || true
           git config user.name github-actions
