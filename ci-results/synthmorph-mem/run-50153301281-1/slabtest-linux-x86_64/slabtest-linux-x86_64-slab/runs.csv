@@ -1,0 +1,6 @@
+case,exit,seconds,peak_footprint_mb,maxrss_mb
+small_orig_nomkldnn_t1,0,766,NA,15133
+small_patched_nomkldnn_t1,0,70,NA,3065
+full_orig,0,25,NA,7592
+full_patched,0,25,NA,7592
+full_patched_nomkldnn,0,113,NA,6599

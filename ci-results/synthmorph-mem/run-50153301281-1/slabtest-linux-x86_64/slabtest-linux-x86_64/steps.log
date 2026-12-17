@@ -1,0 +1,6 @@
+[20:45:19] using cached FreeSurfer tree /home/runner/work/_temp/fs-linux_x86_64
+[20:45:23] tool: synthstrip command: /home/runner/work/_temp/fs-linux_x86_64/bin/mri_synthstrip 
+SGX_AESM_ADDR=1
+SM_HIDE_GPU=0
+SM_TOOL=synthstrip
+SM_TORCH_MPS=0

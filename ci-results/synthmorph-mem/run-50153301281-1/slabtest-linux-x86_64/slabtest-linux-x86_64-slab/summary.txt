@@ -1,0 +1,23 @@
+torch 2.1.2+cpu mkldnn available True
+[20:45:24] layer test
+RESULT layer test, 2 threads: all bitwise equal
+RESULT layer test, 1 threads: all bitwise equal
+[20:46:45] run small_orig_nomkldnn_t1
+small_orig_nomkldnn_t1,0,766,NA,15133
+[20:59:31] run small_patched_nomkldnn_t1
+small_patched_nomkldnn_t1,0,70,NA,3065
+COMPARE small_orig_nomkldnn_t1 vs small_patched_nomkldnn_t1 sdt: identical=True max_abs_diff=0 voxels_differing=0
+COMPARE small_orig_nomkldnn_t1 vs small_patched_nomkldnn_t1 mask: identical=True max_abs_diff=0 voxels_differing=0 dice=1.000000
+COMPARE small_orig_nomkldnn_t1 vs small_patched_nomkldnn_t1 strip: identical=True max_abs_diff=0 voxels_differing=0
+[21:00:46] run full_orig
+full_orig,0,25,NA,7592
+[21:01:11] run full_patched
+full_patched,0,25,NA,7592
+[21:01:36] run full_patched_nomkldnn
+full_patched_nomkldnn,0,113,NA,6599
+COMPARE full_orig vs full_patched sdt: identical=True max_abs_diff=0 voxels_differing=0
+COMPARE full_orig vs full_patched mask: identical=True max_abs_diff=0 voxels_differing=0 dice=1.000000
+COMPARE full_orig vs full_patched strip: identical=True max_abs_diff=0 voxels_differing=0
+COMPARE full_orig vs full_patched_nomkldnn sdt: identical=False max_abs_diff=1.28746e-05 voxels_differing=14496881
+COMPARE full_orig vs full_patched_nomkldnn mask: identical=True max_abs_diff=0 voxels_differing=0 dice=1.000000
+COMPARE full_orig vs full_patched_nomkldnn strip: identical=True max_abs_diff=0 voxels_differing=0

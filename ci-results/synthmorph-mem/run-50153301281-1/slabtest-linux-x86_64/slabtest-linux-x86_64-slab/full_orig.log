@@ -1,0 +1,18 @@
+Configuring model on the CPU
+Running SynthStrip model version 1
+Input image read from: /home/runner/work/_temp/fs-linux_x86_64/subjects/fsaverage/mri/T1.mgz
+Processing frame (of 1): 1 done
+Set background to: 0
+Masked image saved to: /home/runner/work/_temp/slabwork/full_orig.strip.mgz
+Binary brain mask saved to: /home/runner/work/freesurfer/freesurfer/out/slabtest-linux-x86_64-slab/full_orig.mask.mgz
+Distance transform saved to: /home/runner/work/_temp/slabwork/full_orig.sdt.mgz
+
+If you use SynthStrip in your analysis, please cite:
+----------------------------------------------------
+SynthStrip: Skull-Stripping for Any Brain Image
+A Hoopes, JS Mora, AV Dalca, B Fischl, M Hoffmann
+NeuroImage 206 (2022), 119474
+https://doi.org/10.1016/j.neuroimage.2022.119474
+
+Website: https://synthstrip.io
+
