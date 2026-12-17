@@ -1,0 +1,14 @@
+python 3.8.13 | packaged by conda-forge | (default, Mar 25 2022, 06:05:16)  [Clang 12.0.1 ]
+machine arm64
+proc_translated 0
+TF_USE_LEGACY_KERAS None
+numpy 1.24.4
+tensorflow 2.13.0
+keras 2.13.1
+physical devices [PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU'), PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+tensorflow-metal 1.0.1
+build info {'is_cuda_build': False, 'is_rocm_build': False, 'is_tensorrt_build': False}
+torch 2.1.2
+torch threads 3
+torch cuda False
+torch mps built True available True

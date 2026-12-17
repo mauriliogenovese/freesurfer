@@ -1,0 +1,9 @@
+[13:24:51] using cached FreeSurfer tree /Users/runner/work/_temp/fs-darwin_arm64
+[13:25:16] tool: synthstrip command: /Users/runner/work/_temp/fs-darwin_arm64/bin/fspython /Users/runner/work/_temp/fswork/torch_mps.py /Users/runner/work/_temp/fs-darwin_arm64/python/scripts/mri_synthstrip 
+SM_HIDE_GPU=0
+SM_TOOL=synthstrip
+SM_TORCH_MPS=1
+[13:25:16] running mri_synthstrip case default: -i /Users/runner/work/_temp/fs-darwin_arm64/subjects/fsaverage/mri/T1.mgz -o /Users/runner/work/_temp/fswork/strip_default.mgz -m /Users/runner/work/_temp/fswork/mask_default.mgz 
+[13:25:29] case default: exit code 1 after 13s
+[13:25:29] running mri_synthstrip case nocsf: -i /Users/runner/work/_temp/fs-darwin_arm64/subjects/fsaverage/mri/T1.mgz -o /Users/runner/work/_temp/fswork/strip_nocsf.mgz -m /Users/runner/work/_temp/fswork/mask_nocsf.mgz --no-csf 
+[13:25:35] case nocsf: exit code 1 after 6s

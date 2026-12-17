@@ -1,0 +1,16 @@
+freesurfer-macOS-darwin_arm64-8.1.0.pkg
+[12:26:32] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.1.0/freesurfer-macOS-darwin_arm64-8.1.0.pkg
+-rw-r--r--  1 runner  staff  10906021765 Dec 17 12:31 /Users/runner/work/_temp/fswork/fs.pkg
+[12:31:23] expanding pkg
+[12:34:02] installed tree /Users/runner/work/_temp/fswork/pkg/freesurfer.pkg/Payload/freesurfer/8.1.0, copying subset to /Users/runner/work/_temp/fs-darwin_arm64
+[12:35:00] subset ready
+[12:35:19] tool: synthstrip command: /Users/runner/work/_temp/fs-darwin_arm64/bin/mri_synthstrip 
+SM_HIDE_GPU=0
+SM_TOOL=synthstrip
+SM_TORCH_MPS=0
+[12:35:19] running mri_synthstrip case default: -i /Users/runner/work/_temp/fs-darwin_arm64/subjects/fsaverage/mri/T1.mgz -o /Users/runner/work/_temp/fswork/strip_default.mgz -m /Users/runner/work/_temp/fswork/mask_default.mgz 
+[12:52:34] case default: exit code 1 after 1035s
+[12:52:34] running mri_synthstrip case nocsf: -i /Users/runner/work/_temp/fs-darwin_arm64/subjects/fsaverage/mri/T1.mgz -o /Users/runner/work/_temp/fswork/strip_nocsf.mgz -m /Users/runner/work/_temp/fswork/mask_nocsf.mgz --no-csf 
+[13:08:19] case nocsf: exit code 1 after 945s
+[13:08:19] running mri_synthstrip case threads1: -i /Users/runner/work/_temp/fs-darwin_arm64/subjects/fsaverage/mri/T1.mgz -o /Users/runner/work/_temp/fswork/strip_threads1.mgz -m /Users/runner/work/_temp/fswork/mask_threads1.mgz -t 1 
+[13:24:41] case threads1: exit code 1 after 982s

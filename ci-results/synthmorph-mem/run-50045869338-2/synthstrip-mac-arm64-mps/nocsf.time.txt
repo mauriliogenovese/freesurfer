@@ -1,0 +1,43 @@
+SM_TORCH_MPS: running /Users/runner/work/_temp/fs-darwin_arm64/python/scripts/mri_synthstrip on mps
+Traceback (most recent call last):
+  File "/Users/runner/work/_temp/fswork/torch_mps.py", line 16, in <module>
+    exec(compile(src, script, 'exec'), g)
+  File "/Users/runner/work/_temp/fs-darwin_arm64/python/scripts/mri_synthstrip", line 286, in <module>
+    sdt = model(inp).squeeze().cpu()
+  File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/runner/work/_temp/fs-darwin_arm64/python/scripts/mri_synthstrip", line 196, in forward
+    x = conv(x)
+  File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/runner/work/_temp/fs-darwin_arm64/python/scripts/mri_synthstrip", line 232, in forward
+    out = self.conv(x)
+  File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/torch/nn/modules/conv.py", line 610, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+  File "/Users/runner/work/_temp/fs-darwin_arm64/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/torch/nn/modules/conv.py", line 605, in _conv_forward
+    return F.conv3d(
+RuntimeError: Conv3D is not supported on MPS
+        6.05 real         3.82 user         1.56 sys
+           449331200  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               38650  page reclaims
+                  11  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  37  voluntary context switches
+                8551  involuntary context switches
+          1732660288  peak memory footprint
