@@ -1,0 +1,17 @@
+Configuring model on the CPU
+Running SynthStrip model version 1
+Excluding CSF from brain boundary
+Input image read from: /Users/runner/work/_temp/fs-darwin_x86_64/subjects/fsaverage/mri/T1.mgz
+Processing frame (of 1): 1 done
+Masked image saved to: /Users/runner/work/_temp/fswork/strip_nocsf.mgz
+Binary brain mask saved to: /Users/runner/work/_temp/fswork/mask_nocsf.mgz
+
+If you use SynthStrip in your analysis, please cite:
+----------------------------------------------------
+SynthStrip: Skull-Stripping for Any Brain Image
+A Hoopes, JS Mora, AV Dalca, B Fischl, M Hoffmann
+NeuroImage 206 (2022), 119474
+https://doi.org/10.1016/j.neuroimage.2022.119474
+
+Website: https://synthstrip.io
+
