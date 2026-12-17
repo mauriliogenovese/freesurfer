@@ -71,9 +71,50 @@ Notes
 - The arm64 CPU runs never finish the first forward pass: the footprint reaches ~29 GB within ~2 min in
   the first full-resolution conv layers (swap grows to ~14 GB on the 7 GB runner), peaks at ~44 GB and
   the process is killed by a signal (`time: command terminated abnormally`).
-- Likely cause (not yet verified): the macOS arm64 PyTorch wheel has no oneDNN/MKLDNN, so `F.conv3d` on
-  CPU falls back to `slow_conv3d`, which unfolds the input (vol2col): 27 x 16 channels x 256^3 x 4 B
-  ~ 29 GB per conv, matching the samples. On x86_64 oneDNN computes the conv without that buffer.
+- Confirmation on macos-26 (same run, job 154301816878; its results commit was lost in a git conflict with
+  the macos-15 job, numbers from the job log): footprint 46.6 GB, killed after 1478-1658 s in all three
+  cases; MPS: `Conv3D is not supported on MPS` after 8-16 s.
+- Cause (confirmed below): the macOS arm64 PyTorch wheels have no oneDNN/MKLDNN, so `F.conv3d` on CPU
+  uses `slow_conv3d`, which unfolds the input (vol2col): 27 x 16 channels x 256^3 x 4 B ~ 29 GB for a
+  single full-resolution conv, matching the samples. On x86_64 oneDNN computes the conv without it.
 - Unlike synthmorph/synthseg this is not a Metal/TF issue: `tensorflow-metal` is not involved and
   `torch.device('cpu')` is honored. MPS is no workaround with torch 2.1.2 (no Conv3D on MPS).
 - Bug in these CSVs: the torch/devices columns are split over several lines (fixed in run.sh at 11b04d9b4e).
+
+### Conv3d probe (one 3x3x3 conv forward pass) - run-50074999257
+
+`.github/synthmorph-mem/probe.sh` + `conv3d_probe.py`: one `Conv3d(cin, cout, 3, padding=1)` on
+`1 x cin x N^3`, each case in its own process. `vol2col` = 27 x cin x N^3 x 4 B (the slow_conv3d buffer).
+Peak: footprint on macOS, max RSS on Linux.
+
+| platform, torch | oneDNN | 128^3, 16->16 | same, channels_last_3d | same, oneDNN off | 160^3, 16->16 | same, oneDNN off | vol2col 128^3 / 160^3 |
+|---|---|---|---|---|---|---|---|
+| Linux x86_64, fspython 2.1.2 | yes | 0.6 GB, 0.2 s | 0.47 GB | **3.9 GB**, 1.7 s | 0.96 GB, 0.4 s | **7.5 GB**, 3.4 s | 3.4 / 6.6 GB |
+| Intel macOS, fspython 2.1.2 | yes | 0.53 GB, 1.9 s | 0.40 GB | **3.9 GB**, 16 s | 0.9 GB, 1.5 s | **7.4 GB**, 26 s | 3.4 / 6.6 GB |
+| **arm64, fspython 2.1.2** | **no** | **3.9 GB**, 18 s | 3.9 GB | 3.9 GB | **7.4 GB**, 101 s | 7.4 GB | 3.4 / 6.6 GB |
+| **arm64, torch 2.15.0 (PyPI)** | **no** | **3.9 GB**, 19 s | 3.9 GB | 3.9 GB | **7.4 GB**, 59 s | 7.4 GB | 3.4 / 6.6 GB |
+
+(raw data: run-50074999257-1/probe-{linux,mac}-x86_64*-probe, run-50074999257-3/probe-mac-arm64-probe)
+
+Findings
+- **Hypothesis confirmed.** `torch.backends.mkldnn.is_available()` is `False` on macOS arm64 (BLAS =
+  Accelerate) for both the fspython torch 2.1.2 and the latest torch 2.15.0, and `True` on both x86_64
+  builds. Without oneDNN the peak of one conv is input + vol2col buffer, on arm64 always and on x86_64 only
+  when oneDNN is disabled; with oneDNN it is about 6-7x smaller (and 8-17x faster).
+- `channels_last_3d` does not avoid the buffer on arm64. **Upgrading torch does not help** (2.15.0 behaves
+  the same).
+- MPS: torch 2.1.2 has no Conv3D on MPS; torch 2.15.0 refuses the runner's paravirtual GPU ("MPS backend is
+  unavailable: no supported Metal GPU was found"), so MPS Conv3D with a newer torch could not be tested on
+  GitHub runners (needs a real Apple Silicon Mac).
+- The full synthstrip run with torch 2.15.0 did not reach inference: surfa 0.6.3 fails with numpy 2.5
+  (`np.fromstring` binary mode removed); not related to the memory issue.
+
+Possible fixes for mri_synthstrip on arm64 CPU (not implemented)
+1. **Slab-wise conv (exact):** wrap the 3x3x3 convs so that on CPU without oneDNN the input is split
+   along one axis into slabs with a 1-voxel halo, convolved and concatenated. Output is identical; the
+   vol2col buffer shrinks by the number of slabs (e.g. 8 slabs: ~29 GB -> ~3.6 GB per conv at 256^3),
+   at some speed cost. Can be done in `mri_synthstrip` alone (`ConvBlock.forward`).
+2. Tiled inference over the whole UNet with overlap: also cuts memory but the large receptive field
+   (7 levels) needs big overlaps and may change results at tile borders; less attractive than 1.
+3. Other runtimes with an efficient arm64 3D conv (ONNX Runtime, Core ML, newer torch MPS on real
+   hardware): bigger change, not tested.

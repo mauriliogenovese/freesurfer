@@ -95,3 +95,13 @@ Per testare il fix: aggiungere a `run.sh` un'opzione che sovrascriva `python/scr
 - **I runner macOS arm64 gratuiti sono scarsi**: molti job sono stati cancellati con "The job was not acquired by Runner of type hosted even after multiple attempts" dopo 15 minuti di coda. Va meglio chiedere lo stesso job su due label (`macos-15` e `macos-26`, già in `matrix.json`) e riprovare più tardi; la sera e la mattina presto è andata meglio. `macos-14` non è più supportata.
 - La cancellazione automatica delle run precedenti (concurrency) è stata **tolta**: un push non cancella più le run in corso. Per non sprecare runner, cancellare a mano le run vecchie dalla UI.
 - I job arm64 hanno 7 GB di RAM: le run CPU di joint/synthseg vanno pesantemente in swap (fino a circa 47 min), quindi `timeout-minutes: 120`.
+
+## Aggiornamento: mri_synthstrip (PyTorch)
+
+Misure in `ci-results/synthmorph-mem/README.md` (sezioni "mri_synthstrip" e "Conv3d probe"); run 50045869338 e 50074999257.
+
+- Synthstrip usa PyTorch e su CPU rispetta `torch.device('cpu')`: **Metal non c'entra**.
+- Linux e Intel macOS: circa 7,5 GB e circa 30-60 s. **Su arm64 non finisce**: footprint 44-46 GB, processo ucciso dopo 16-28 min (confermato su macos-15 e macos-26). MPS: `Conv3D is not supported on MPS` (torch 2.1.2).
+- **Causa confermata**: le wheel PyTorch per macOS arm64 non hanno oneDNN (`mkldnn available False`, sia nel 2.1.2 dell'fspython sia nell'ultimo 2.15.0). `conv3d` su CPU usa quindi `slow_conv3d` con un buffer vol2col da 27·cin·N³·4 B (circa 29 GB per una conv 16→16 a 256³). Su x86 con oneDNN disattivato si riproduce esattamente lo stesso picco. Né `channels_last_3d` né aggiornare torch aiutano.
+- Fix proposto (da fare): in `mri_synthstrip/mri_synthstrip`, quando il device è CPU e `not torch.backends.mkldnn.is_available()`, eseguire ogni conv 3x3x3 a fette lungo un asse con 1 voxel di halo e concatenare. Il risultato è identico e la memoria si divide per il numero di fette. Va verificato in CI su arm64 (memoria e uguaglianza della maschera con x86) e su Linux forzando `torch.backends.mkldnn.enabled = False`.
+- Note pratiche: `probe.sh` / `conv3d_probe.py` misurano una singola conv. I due job arm64 con la stessa label andavano in conflitto al commit dei risultati: corretto in b5314e8f62 (una cartella per variante). Il torch recente da PyPI rifiuta la GPU paravirtuale dei runner, quindi MPS con torch nuovo non è testabile in CI. surfa 0.6.3 non funziona con numpy 2.x.
