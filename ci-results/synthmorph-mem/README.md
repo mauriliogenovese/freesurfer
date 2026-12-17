@@ -53,3 +53,27 @@ Notes
   unrelated to Apple Silicon.
 - On arm64 with the Metal GPU hidden, synthseg uses the same memory as on Intel macOS and completes.
   As installed, and even with `--cpu`, it runs on the Metal GPU and fails with OOM.
+
+## mri_synthstrip (fsaverage T1, PyTorch 2.1.2) - run-50045869338
+
+`mri_synthstrip` uses PyTorch, not TensorFlow; without `-g` it explicitly runs on `torch.device('cpu')`.
+`synthstrip-mac-arm64-mps` runs the installed script with the device replaced by `mps` (launcher
+`SM_TORCH_MPS=1`, FreeSurfer files untouched).
+
+| platform | default | --no-csf | -t 1 | raw data |
+|---|---|---|---|---|
+| Linux x86_64 (CPU, 16 GB) | RSS 7.7 GB, 27 s, ok | RSS 7.7 GB, 28 s, ok | RSS 7.7 GB, 47 s, ok | run-50045869338-1 |
+| Intel macOS (CPU, 14 GB) | footprint 7.4 GB (RSS 8.1), 59 s, ok | 7.4 GB, 53 s, ok | 7.4 GB, 62 s, ok | run-50045869338-1 |
+| **arm64 as installed (CPU)** | footprint **~44 GB**, **killed** after 1034 s | ~44 GB, killed after 944 s | ~44 GB, killed after 980 s | run-50045869338-2 |
+| arm64, torch on MPS | **`RuntimeError: Conv3D is not supported on MPS`** | same | - | run-50045869338-2 |
+
+Notes
+- The arm64 CPU runs never finish the first forward pass: the footprint reaches ~29 GB within ~2 min in
+  the first full-resolution conv layers (swap grows to ~14 GB on the 7 GB runner), peaks at ~44 GB and
+  the process is killed by a signal (`time: command terminated abnormally`).
+- Likely cause (not yet verified): the macOS arm64 PyTorch wheel has no oneDNN/MKLDNN, so `F.conv3d` on
+  CPU falls back to `slow_conv3d`, which unfolds the input (vol2col): 27 x 16 channels x 256^3 x 4 B
+  ~ 29 GB per conv, matching the samples. On x86_64 oneDNN computes the conv without that buffer.
+- Unlike synthmorph/synthseg this is not a Metal/TF issue: `tensorflow-metal` is not involved and
+  `torch.device('cpu')` is honored. MPS is no workaround with torch 2.1.2 (no Conv3D on MPS).
+- Bug in these CSVs: the torch/devices columns are split over several lines (fixed in run.sh at 11b04d9b4e).
