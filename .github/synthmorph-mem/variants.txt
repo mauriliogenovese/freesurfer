@@ -1,6 +1,4 @@
 # Variants run on push (one per line; see matrix.json). workflow_dispatch can override.
-# mac-apple-silicon-* run the Rosetta and the native arm64 fspython on the same
-# arm64 runner; arm64 runners are scarce.
-mac-x86_64-rosetta
-mac-x86_64-rosetta-macos-26
-# retry 2026-12-17T06:22:37Z
+# mac-arm64-gpu-onoff runs the arm64 fspython with the Metal GPU hidden, then
+# as installed, on the same arm64 runner.
+mac-arm64-gpu-onoff

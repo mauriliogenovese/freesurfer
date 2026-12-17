@@ -1,5 +1,16 @@
 [
  {
+  "variant": "mac-arm64-gpu-onoff",
+  "runner": "macos-15",
+  "label": "mac-arm64-nogpu",
+  "pattern": "darwin_arm64",
+  "fsarch": "darwin_arm64",
+  "hide_gpu": true,
+  "label2": "mac-arm64-native",
+  "pattern2": "darwin_arm64",
+  "fsarch2": "darwin_arm64"
+ },
+ {
   "variant": "mac-apple-silicon-macos-15",
   "runner": "macos-15",
   "rosetta": true,

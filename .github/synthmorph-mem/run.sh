@@ -9,6 +9,9 @@
 #           restored from the Actions cache)
 #   outdir: where logs and results are written
 #   models: space-separated synthmorph models to run (default: rigid affine joint)
+#
+# Environment: SM_HIDE_GPU=1 hides GPUs (e.g. Metal) from TensorFlow before
+# mri_synthmorph runs, without touching the installed FreeSurfer files.
 set -uo pipefail
 
 variant=$1
@@ -153,11 +156,28 @@ if [ "$os" = Darwin ]; then timecmd=(/usr/bin/time -l); else timecmd=(/usr/bin/t
 echo "variant,model,exit,seconds,maxrss_mb,peak_footprint_mb,sampled_max_rss_mb,py_machine,tensorflow,devices" >"$out/result.csv"
 cd "$work"
 
+# Command that runs mri_synthmorph: the installed wrapper, or a launcher that
+# hides the GPUs first and then runs the same installed script.
+cmd=("$FREESURFER_HOME/bin/mri_synthmorph")
+if [ "${SM_HIDE_GPU:-0}" = 1 ]; then
+    cat >"$work/hide_gpu.py" <<'PY'
+import sys, runpy
+import tensorflow as tf
+tf.config.set_visible_devices([], 'GPU')
+print('SM_HIDE_GPU: visible devices', tf.config.get_visible_devices(), file=sys.stderr)
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name='__main__')
+PY
+    cmd=("$FREESURFER_HOME/bin/fspython" "$work/hide_gpu.py" "$FREESURFER_HOME/python/scripts/mri_synthmorph")
+    devs="GPU hidden: $devs"
+fi
+log "command: ${cmd[*]}"
+
 run_model() {
     local m=$1 p="$out/$1"
     log "running mri_synthmorph -m $m"
     local start; start=$(date +%s)
-    "${timecmd[@]}" "$FREESURFER_HOME/bin/mri_synthmorph" register -m "$m" \
+    "${timecmd[@]}" "${cmd[@]}" register -m "$m" \
         -o "$work/out_$m.mgz" "$mov" "$fix" >"$p.log" 2>"$p.time.txt" &
     local tpid=$! pypid= rss vsz fp swap
 

@@ -75,7 +75,7 @@ jobs:
           key: fs-subset-${{ env.FS_VERSION }}-${{ matrix.fsarch }}-v1
 
       - name: Cache FreeSurfer subset (second package)
-        if: matrix.label2
+        if: matrix.label2 && matrix.fsarch2 != matrix.fsarch
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/fs-${{ matrix.fsarch2 }}
@@ -85,6 +85,7 @@ jobs:
         env:
           # Rosetta 2 hides AVX unless asked; the x86_64 TensorFlow requires it.
           ROSETTA_ADVERTISE_AVX: ${{ matrix.rosetta && '1' || '' }}
+          SM_HIDE_GPU: ${{ matrix.hide_gpu && '1' || '0' }}
         run: |
           df -h .
           bash .github/synthmorph-mem/run.sh "${{ matrix.label }}" "$FS_DIST/$FS_VERSION" \
