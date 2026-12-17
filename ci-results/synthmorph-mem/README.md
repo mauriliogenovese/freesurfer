@@ -36,3 +36,20 @@ Notes
 Conclusion: with the Metal GPU hidden, the arm64 fspython uses the same memory as on Intel macOS.
 The extra memory (about 2x for rigid/affine, OOM for joint) comes from running on the Metal device
 via `tensorflow-metal` 1.0.1.
+
+## mri_synthseg (fsaverage T1, 256^3, default --threads 1)
+
+| platform / mode | default | --parc --robust | raw data |
+|---|---|---|---|
+| Intel macOS (CPU, 14 GB) | footprint 11.7 GB, ok, 999 s | footprint 13.8 GB, ok, 1446 s | run-50007608235-1 |
+| Linux (CPU, 16 GB), stock | OOM in `mklcpu` allocator at ~14.2 GB RSS | same | run-50007608235-1 |
+| Linux, `TF_MKL_ALLOC_MAX_BYTES=64 GiB` + 24 GB swap | RSS 15.1 GB, ok, 309 s | RSS 15.2 GB, ok, 591 s | run-50018225674-1 |
+| arm64 as installed (Metal) | **OOM on GPU** (`shape[1,256,256,256,72]`, Simple allocator), footprint 11.3 GB | **OOM on GPU**, 9.3 GB | run-50029372994-1 |
+| arm64 with `--cpu` | **OOM on GPU** (same error: `--cpu` only sets CUDA_VISIBLE_DEVICES) | **OOM on GPU** | run-50029372994-1 |
+| arm64 GPU hidden (launcher) | footprint 11.8 GB, **ok**, 647 s | footprint 13.8 GB, **ok**, 1818 s | run-50029372994-1 |
+
+Notes
+- On Linux, TF's oneDNN CPU allocator caps itself at physical RAM, so swap is never used; that OOM is
+  unrelated to Apple Silicon.
+- On arm64 with the Metal GPU hidden, synthseg uses the same memory as on Intel macOS and completes.
+  As installed, and even with `--cpu`, it runs on the Metal GPU and fails with OOM.
