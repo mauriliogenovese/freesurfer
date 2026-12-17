@@ -171,10 +171,12 @@ EOF
 cat "$out/tf-info.txt"
 
 tfver=$(awk '/^tensorflow /{print $2}' "$out/tf-info.txt")
-[ "$tool" = synthstrip ] && tfver="torch $(awk '/^torch /{print $2}' "$out/tf-info.txt")"
-[ "$tool" = synthstrip ] && devs=$(grep '^torch mps' "$out/tf-info.txt" | tr ',' ';')
 mach=$(awk '/^machine /{print $2}' "$out/tf-info.txt")
 devs=$(grep '^physical devices' "$out/tf-info.txt" | sed 's/^physical devices //; s/PhysicalDevice//g; s/,/;/g')
+if [ "$tool" = synthstrip ]; then
+    tfver="torch $(awk '/^torch [0-9]/{print $2}' "$out/tf-info.txt")"
+    devs=$(grep '^torch mps' "$out/tf-info.txt" | tr ',' ';')
+fi
 
 # ---------------------------------------------------------------- runs
 mov=$FREESURFER_HOME/subjects/fsaverage/mri/T1.mgz
