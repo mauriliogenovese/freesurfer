@@ -14,6 +14,20 @@
   "cases2": "default parc_robust"
  },
  {
+  "variant": "synthseg-mac-arm64-macos-26",
+  "runner": "macos-26",
+  "tool": "synthseg",
+  "label": "synthseg-mac-arm64-native",
+  "pattern": "darwin_arm64",
+  "fsarch": "darwin_arm64",
+  "cases": "default cpu parc_robust parc_robust_cpu",
+  "label2": "synthseg-mac-arm64-nogpu",
+  "pattern2": "darwin_arm64",
+  "fsarch2": "darwin_arm64",
+  "hide_gpu2": true,
+  "cases2": "default parc_robust"
+ },
+ {
   "variant": "synthseg-mac-x86_64-intel",
   "runner": "macos-15-intel",
   "tool": "synthseg",
@@ -29,7 +43,8 @@
   "label": "synthseg-linux-x86_64",
   "pattern": "linux-(ubuntu22|rocky9)_x86_64.*tar.gz",
   "fsarch": "linux_x86_64",
-  "cases": "default parc_robust"
+  "cases": "default parc_robust",
+  "mkl_max": "68719476736"
  },
  {
   "variant": "mac-arm64-gpu-onoff",

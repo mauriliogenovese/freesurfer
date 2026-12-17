@@ -24,6 +24,7 @@ base=$2
 pattern=$3
 fsdir=$4
 out=$(mkdir -p "$5" && cd "$5" && pwd)
+[ -z "${TF_MKL_ALLOC_MAX_BYTES:-}" ] && unset TF_MKL_ALLOC_MAX_BYTES
 tool=${SM_TOOL:-synthmorph}
 if [ "$tool" = synthseg ]; then models=${6:-default parc_robust}; else models=${6:-rigid affine joint}; fi
 work=${RUNNER_TEMP:-/tmp}/fswork
@@ -189,7 +190,7 @@ if [ -n "${SM_THREADS:-}" ]; then
     devs="threads=$SM_THREADS; $devs"
 fi
 log "tool: $tool command: ${cmd[*]} ${jopt[*]:-}"
-env | grep -E 'THREADS|SM_' | sort | tee -a "$out/steps.log"
+env | grep -E 'THREADS|SM_|TF_MKL' | sort | tee -a "$out/steps.log"
 
 run_model() {
     local m=$1 p="$out/$1"

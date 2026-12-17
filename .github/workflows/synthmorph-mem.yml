@@ -90,6 +90,8 @@ jobs:
           SM_HIDE_GPU: ${{ matrix.hide_gpu && '1' || '0' }}
           SM_TOOL: ${{ matrix.tool || 'synthmorph' }}
           CASES: ${{ inputs.models || matrix.cases || '' }}
+          # TF's oneDNN CPU allocator caps itself at physical RAM unless raised.
+          TF_MKL_ALLOC_MAX_BYTES: ${{ matrix.mkl_max || '' }}
         run: |
           df -h .
           bash .github/synthmorph-mem/run.sh "${{ matrix.label }}" "$FS_DIST/$FS_VERSION" \
