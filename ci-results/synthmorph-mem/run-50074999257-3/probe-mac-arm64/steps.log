@@ -1,0 +1,5 @@
+[15:05:57] using cached FreeSurfer tree /Users/runner/work/_temp/fs-darwin_arm64
+[15:06:11] tool: synthstrip command: /Users/runner/work/_temp/fs-darwin_arm64/bin/mri_synthstrip 
+SM_HIDE_GPU=0
+SM_TOOL=synthstrip
+SM_TORCH_MPS=0

@@ -1,0 +1,2 @@
+synthstrip newtorch cpu: exit 1, 4 s, footprint 212 MB
+synthstrip newtorch mps: exit 1, 3 s, footprint 184 MB

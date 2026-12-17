@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "/Users/runner/work/freesurfer/freesurfer/mri_synthstrip/mri_synthstrip", line 332, in <module>
+    main()
+  File "/Users/runner/work/freesurfer/freesurfer/mri_synthstrip/mri_synthstrip", line 270, in main
+    image = sf.load_volume(args.image)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/_temp/probework/venv/lib/python3.12/site-packages/surfa/io/framed.py", line 42, in load_volume
+    return load_framed_array(filename=filename, atype=Volume, fmt=fmt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/_temp/probework/venv/lib/python3.12/site-packages/surfa/io/framed.py", line 136, in load_framed_array
+    return iop().load(filename, atype)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/_temp/probework/venv/lib/python3.12/site-packages/surfa/io/framed.py", line 268, in load
+    intent = read_bytes(file, '>i4', 1) >> 8 & 0xffff
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/_temp/probework/venv/lib/python3.12/site-packages/surfa/io/utils.py", line 89, in read_bytes
+    value = np.fromstring(file.read(dtype.itemsize * count), dtype=dtype)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: The binary mode of fromstring is removed, use frombuffer instead
+        3.65 real         2.14 user         0.70 sys
+           289947648  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               29790  page reclaims
+                 815  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 685  voluntary context switches
+                1743  involuntary context switches
+           222775488  peak memory footprint

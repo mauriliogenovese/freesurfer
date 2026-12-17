@@ -1,0 +1,41 @@
+UserWarning: Skipping device Apple Paravirtual device that does not support Metal 2.0 (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/mps/MPSDevice.mm:28.)
+Traceback (most recent call last):
+  File "/Users/runner/work/_temp/probework/torch_mps.py", line 4, in <module>
+    exec(compile(src, sys.argv[0], 'exec'), {'__name__': '__main__', '__file__': sys.argv[0]})
+  File "/Users/runner/work/freesurfer/freesurfer/mri_synthstrip/mri_synthstrip", line 332, in <module>
+    main()
+  File "/Users/runner/work/freesurfer/freesurfer/mri_synthstrip/mri_synthstrip", line 248, in main
+    model.to(device)
+  File "/Users/runner/work/_temp/probework/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1392, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/_temp/probework/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/Users/runner/work/_temp/probework/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/Users/runner/work/_temp/probework/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 1 more time]
+  File "/Users/runner/work/_temp/probework/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/Users/runner/work/_temp/probework/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+           ^^^^^
+RuntimeError: MPS backend is unavailable: no supported Metal GPU was found. This can happen when running inside a virtual machine, sandbox or container without GPU access
+        2.77 real         1.90 user         0.48 sys
+           264994816  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               27932  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                1278  involuntary context switches
+           193038400  peak memory footprint

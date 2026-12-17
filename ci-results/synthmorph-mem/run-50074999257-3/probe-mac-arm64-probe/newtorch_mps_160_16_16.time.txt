@@ -1,0 +1,32 @@
+/Users/runner/work/_temp/probework/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1374: UserWarning: Skipping device Apple Paravirtual device that does not support Metal 2.0 (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/mps/MPSDevice.mm:28.)
+  return t.to(
+Traceback (most recent call last):
+  File "/Users/runner/work/freesurfer/freesurfer/.github/synthmorph-mem/conv3d_probe.py", line 26, in <module>
+    conv, x = conv.to(dev), x.to(dev)
+              ^^^^^^^^^^^^
+  File "/Users/runner/work/_temp/probework/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1392, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/_temp/probework/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/Users/runner/work/_temp/probework/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+           ^^^^^
+RuntimeError: MPS backend is unavailable: no supported Metal GPU was found. This can happen when running inside a virtual machine, sandbox or container without GPU access
+        2.45 real         1.57 user         0.62 sys
+           469270528  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               32537  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                1675  involuntary context switches
+           417336000  peak memory footprint

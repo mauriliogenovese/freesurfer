@@ -1,0 +1,19 @@
+label,torch,device,size,cin,cout,flags,status,seconds,base_rss_mb,peak_rss_mb,vol2col_mb,peak_footprint_mb
+fspython,2.1.2,cpu,128,16,16,-,ok,17.97,315,3757,3456,3854
+fspython,2.1.2,cpu,128,16,16,channels_last,ok,4.59,443,4028,3456,3854
+fspython,2.1.2,cpu,128,16,16,nomkldnn,ok,4.96,315,3900,3456,3854
+fspython,2.1.2,cpu,160,16,16,-,ok,100.63,438,3971,6750,7394
+fspython,2.1.2,cpu,160,16,16,channels_last,ok,97.33,688,5116,6750,7646
+fspython,2.1.2,cpu,160,16,16,nomkldnn,ok,113.47,437,5124,6750,7395
+fspython,2.1.2,cpu,256,1,16,-,ok,4.53,251,3004,1728,2960
+fspython,2.1.2,mps,128,16,16,-,error: RuntimeError: Conv3D is not supported on MPS,0.13,319,328,3456,1304
+fspython,2.1.2,mps,160,16,16,-,error: RuntimeError: Conv3D is not supported on MPS,0.01,441,441,6750,1425
+newtorch,2.15.0,cpu,128,16,16,-,ok,18.73,318,3671,3456,3860
+newtorch,2.15.0,cpu,128,16,16,channels_last,ok,9.45,446,4029,3456,3860
+newtorch,2.15.0,cpu,128,16,16,nomkldnn,ok,2.92,317,3902,3456,3859
+newtorch,2.15.0,cpu,160,16,16,-,ok,59.30,441,4177,6750,7400
+newtorch,2.15.0,cpu,160,16,16,channels_last,ok,104.65,690,5335,6750,7649
+newtorch,2.15.0,cpu,160,16,16,nomkldnn,ok,84.71,440,5199,6750,7400
+newtorch,2.15.0,cpu,256,1,16,-,ok,2.23,254,3007,1728,2964
+newtorch,?,mps,128,16,16,,killed/crashed: RuntimeError: MPS backend is unavailable: no supported Metal GPU was found. This can happen when running inside a virtual machine; sandbox or container without GPU access,,,,,274
+newtorch,?,mps,160,16,16,,killed/crashed: RuntimeError: MPS backend is unavailable: no supported Metal GPU was found. This can happen when running inside a virtual machine; sandbox or container without GPU access,,,,,398
