@@ -1,0 +1,42 @@
+2026-12-18 05:57:56.078743: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-18 05:57:56.118156: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-18 05:57:56.118628: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-18 05:57:56.742260: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+2026-12-18 05:58:02.551513: W tensorflow/tsl/framework/cpu_allocator_impl.cc:83] Allocation of 1610612736 exceeds 10% of free system memory.
+2026-12-18 05:58:05.118456: W tensorflow/tsl/framework/cpu_allocator_impl.cc:83] Allocation of 1610612736 exceeds 10% of free system memory.
+2026-12-18 05:58:10.799824: W tensorflow/tsl/framework/cpu_allocator_impl.cc:83] Allocation of 1610612736 exceeds 10% of free system memory.
+2026-12-18 05:58:31.669291: W tensorflow/tsl/framework/cpu_allocator_impl.cc:83] Allocation of 1610612736 exceeds 10% of free system memory.
+2026-12-18 05:58:32.320267: W tensorflow/tsl/framework/cpu_allocator_impl.cc:83] Allocation of 3221225472 exceeds 10% of free system memory.
+/home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/scripts/mri_synth_surf.py:13: DeprecationWarning: Please use `distance_transform_edt` from the `scipy.ndimage` namespace, the `scipy.ndimage.morphology` namespace is deprecated.
+  from scipy.ndimage.morphology import distance_transform_edt
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/scripts/mri_synth_surf.py", line 849, in <module>
+    main()
+  File "/home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/scripts/mri_synth_surf.py", line 175, in main
+    with open(mri_dir + '/transforms/talairach.xfm', 'w') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/freesurfer/freesurfer/out/tt-tf_a-linux/outputs/synth_surf_cpu/patched/transforms/talairach.xfm'
+Command exited with non-zero status 1
+	Command being timed: "bash -c /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/fspython /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/scripts/mri_synth_surf.py --subject_mri_dir /home/runner/work/freesurfer/freesurfer/out/tt-tf_a-linux/outputs/synth_surf_cpu/patched --input_image /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/orig.mgz --input_synthseg /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/aparc+aseg.mgz --model_file /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/models/synthsurf_v10_230420.h5 --cpu --threads 4 --pad 5"
+	User time (seconds): 218.72
+	System time (seconds): 21.04
+	Percent of CPU this job got: 259%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:32.31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 12182136
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 7710433
+	Voluntary context switches: 4324
+	Involuntary context switches: 33060
+	Swaps: 0
+	File system inputs: 72
+	File system outputs: 1056448
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

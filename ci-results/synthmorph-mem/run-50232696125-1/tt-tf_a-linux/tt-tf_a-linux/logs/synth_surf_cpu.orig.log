@@ -1,0 +1,11 @@
+/home/runner/work/_temp/tt/freesurfer-8.2.0/python
+using CPU, hiding all CUDA_VISIBLE_DEVICES
+Reading image
+Reading SynthSeg segmentation / parcellation
+Resampling and padding image
+Building U-net
+Pushing image through U-net
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 54s 54s/step
+Saving prediction to disk
+Resampling SynthSeg to space of prediction
+Computing Talairach transform
