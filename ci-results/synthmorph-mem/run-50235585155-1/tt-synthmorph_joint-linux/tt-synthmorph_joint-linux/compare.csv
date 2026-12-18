@@ -1,0 +1,6 @@
+case,a,b,file,kind,metric,value
+synthmorph_joint,orig,patched,moved.mgz,image,max_abs,0
+synthmorph_joint,orig,patched,moved.mgz,image,mean_abs,0
+synthmorph_joint,orig,patched,moved.mgz,image,max_rel,0
+synthmorph_joint,orig,patched,moved.mgz,image,corr,1
+synthmorph_joint,orig,patched,moved.mgz,image,identical,True
