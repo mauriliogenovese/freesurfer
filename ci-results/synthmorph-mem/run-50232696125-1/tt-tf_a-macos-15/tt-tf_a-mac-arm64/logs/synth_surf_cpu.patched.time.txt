@@ -1,0 +1,24 @@
+/Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/scripts/mri_synth_surf.py:13: DeprecationWarning: Please use `distance_transform_edt` from the `scipy.ndimage` namespace, the `scipy.ndimage.morphology` namespace is deprecated.
+  from scipy.ndimage.morphology import distance_transform_edt
+Traceback (most recent call last):
+  File "/Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/scripts/mri_synth_surf.py", line 849, in <module>
+    main()
+  File "/Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/scripts/mri_synth_surf.py", line 175, in main
+    with open(mri_dir + '/transforms/talairach.xfm', 'w') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/runner/work/freesurfer/freesurfer/out/tt-tf_a-mac-arm64/outputs/synth_surf_cpu/patched/transforms/talairach.xfm'
+      285.26 real       244.11 user       114.25 sys
+          6144131072  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             6898636  page reclaims
+                3035  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                4678  voluntary context switches
+              216257  involuntary context switches
+         10435272768  peak memory footprint

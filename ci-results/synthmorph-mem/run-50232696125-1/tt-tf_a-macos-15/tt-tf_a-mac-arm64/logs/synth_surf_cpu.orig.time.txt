@@ -1,0 +1,145 @@
+2026-12-18 07:26:02.424009: I metal_plugin/src/device/metal_device.cc:1154] Metal device set to: Apple Paravirtual device
+2026-12-18 07:26:02.424729: I metal_plugin/src/device/metal_device.cc:296] systemMemory: 7.00 GB
+2026-12-18 07:26:02.424847: I metal_plugin/src/device/metal_device.cc:313] maxCacheSize: 2.33 GB
+2026-12-18 07:26:02.426305: I tensorflow/core/common_runtime/pluggable_device/pluggable_device_factory.cc:303] Could not identify NUMA node of platform GPU ID 0, defaulting to 0. Your kernel may not have been built with NUMA support.
+2026-12-18 07:26:02.426587: I tensorflow/core/common_runtime/pluggable_device/pluggable_device_factory.cc:269] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 0 MB memory) -> physical PluggableDevice (device: 0, name: METAL, pci bus id: <undefined>)
+2026-12-18 07:26:05.051111: I tensorflow/core/grappler/optimizers/custom_graph_optimizer_registry.cc:114] Plugin optimizer for device_type GPU is enabled.
+2026-12-18 07:27:21.484851: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 8170369331414098387
+2026-12-18 07:27:21.501453: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 1464520075476587729
+2026-12-18 07:27:21.501511: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 3669724661776922021
+2026-12-18 07:27:21.501563: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 1987928049651419479
+2026-12-18 07:27:21.501581: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 17194623929770282107
+2026-12-18 07:27:21.501594: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 2717928130826582947
+2026-12-18 07:27:21.520178: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 3297898539965510088
+2026-12-18 07:27:21.520287: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 2230245081705783034
+/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_synth_surf.py:13: DeprecationWarning: Please use `distance_transform_edt` from the `scipy.ndimage` namespace, the `scipy.ndimage.morphology` namespace is deprecated.
+  from scipy.ndimage.morphology import distance_transform_edt
+Traceback (most recent call last):
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_synth_surf.py", line 847, in <module>
+    main()
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_synth_surf.py", line 101, in main
+    output = unet_model.predict(S)
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 70, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/tensorflow/python/eager/execute.py", line 53, in quick_execute
+    tensors = pywrap_tfe.TFE_Py_Execute(ctx._handle, device_name, op_name,
+tensorflow.python.framework.errors_impl.ResourceExhaustedError: Graph execution error:
+
+Detected at node 'unet/unet_merge_8/concat' defined at (most recent call last):
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_synth_surf.py", line 847, in <module>
+      main()
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_synth_surf.py", line 101, in main
+      output = unet_model.predict(S)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2554, in predict
+      tmp_batch_outputs = self.predict_function(iterator)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2341, in predict_function
+      return step_function(self, iterator)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2327, in step_function
+      outputs = model.distribute_strategy.run(run_step, args=(data,))
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2315, in run_step
+      outputs = model.predict_step(data)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2283, in predict_step
+      return self(x, training=False)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 569, in __call__
+      return super().__call__(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/base_layer.py", line 1150, in __call__
+      outputs = call_fn(inputs, *args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 96, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/functional.py", line 512, in call
+      return self._run_internal_graph(inputs, training=training, mask=mask)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/functional.py", line 669, in _run_internal_graph
+      outputs = node.layer(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/base_layer.py", line 1150, in __call__
+      outputs = call_fn(inputs, *args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 96, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/layers/merging/base_merge.py", line 196, in call
+      return self._merge_function(inputs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/layers/merging/concatenate.py", line 134, in _merge_function
+      return backend.concatenate(inputs, axis=self.axis)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/backend.py", line 3582, in concatenate
+      return tf.concat([to_dense(x) for x in tensors], axis)
+Node: 'unet/unet_merge_8/concat'
+Detected at node 'unet/unet_merge_8/concat' defined at (most recent call last):
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_synth_surf.py", line 847, in <module>
+      main()
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_synth_surf.py", line 101, in main
+      output = unet_model.predict(S)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2554, in predict
+      tmp_batch_outputs = self.predict_function(iterator)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2341, in predict_function
+      return step_function(self, iterator)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2327, in step_function
+      outputs = model.distribute_strategy.run(run_step, args=(data,))
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2315, in run_step
+      outputs = model.predict_step(data)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 2283, in predict_step
+      return self(x, training=False)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/training.py", line 569, in __call__
+      return super().__call__(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/base_layer.py", line 1150, in __call__
+      outputs = call_fn(inputs, *args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 96, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/functional.py", line 512, in call
+      return self._run_internal_graph(inputs, training=training, mask=mask)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/functional.py", line 669, in _run_internal_graph
+      outputs = node.layer(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/engine/base_layer.py", line 1150, in __call__
+      outputs = call_fn(inputs, *args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 96, in error_handler
+      return fn(*args, **kwargs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/layers/merging/base_merge.py", line 196, in call
+      return self._merge_function(inputs)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/layers/merging/concatenate.py", line 134, in _merge_function
+      return backend.concatenate(inputs, axis=self.axis)
+    File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/backend.py", line 3582, in concatenate
+      return tf.concat([to_dense(x) for x in tensors], axis)
+Node: 'unet/unet_merge_8/concat'
+2 root error(s) found.
+  (0) RESOURCE_EXHAUSTED:  OOM when allocating tensor with shape[1,256,256,256,72] and type float on /job:localhost/replica:0/task:0/device:GPU:0 by allocator Simple allocator
+	 [[{{node unet/unet_merge_8/concat}}]]
+Hint: If you want to see a list of allocated tensors when OOM happens, add report_tensor_allocations_upon_oom to RunOptions for current allocation info. This isn't available when running in Eager mode.
+
+	 [[unet/unet_conv_uparm_8_1/BiasAdd/_140]]
+Hint: If you want to see a list of allocated tensors when OOM happens, add report_tensor_allocations_upon_oom to RunOptions for current allocation info. This isn't available when running in Eager mode.
+
+  (1) RESOURCE_EXHAUSTED:  OOM when allocating tensor with shape[1,256,256,256,72] and type float on /job:localhost/replica:0/task:0/device:GPU:0 by allocator Simple allocator
+	 [[{{node unet/unet_merge_8/concat}}]]
+Hint: If you want to see a list of allocated tensors when OOM happens, add report_tensor_allocations_upon_oom to RunOptions for current allocation info. This isn't available when running in Eager mode.
+
+0 successful operations.
+0 derived errors ignored. [Op:__inference_predict_function_2214]
+      110.87 real       111.10 user        33.54 sys
+          4091658240  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1760725  page reclaims
+                2602  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                6437  voluntary context switches
+              158546  involuntary context switches
+          9881722624  peak memory footprint

@@ -1,0 +1,17 @@
+case,a,b,file,kind,metric,value
+synthseg_cpu,orig,patched,seg.mgz,image,max_abs,60
+synthseg_cpu,orig,patched,seg.mgz,image,mean_abs,3.49304
+synthseg_cpu,orig,patched,seg.mgz,image,max_rel,6e+13
+synthseg_cpu,orig,patched,seg.mgz,image,identical,False
+synthseg_parc_robust_cpu,orig,patched,-,none,no_outputs_in_a,1
+synthsr_cpu,orig,patched,sr.mgz,image,max_abs,174
+synthsr_cpu,orig,patched,sr.mgz,image,mean_abs,64.467
+synthsr_cpu,orig,patched,sr.mgz,image,max_rel,2.07143
+synthsr_cpu,orig,patched,sr.mgz,image,corr,0.0295958
+synthsr_cpu,orig,patched,sr.mgz,image,identical,False
+synthsr_hyperfine_cpu,orig,patched,sr.mgz,image,max_abs,133.373
+synthsr_hyperfine_cpu,orig,patched,sr.mgz,image,mean_abs,29.2783
+synthsr_hyperfine_cpu,orig,patched,sr.mgz,image,max_rel,0.797041
+synthsr_hyperfine_cpu,orig,patched,sr.mgz,image,corr,0.86189
+synthsr_hyperfine_cpu,orig,patched,sr.mgz,image,identical,False
+synth_surf_cpu,orig,patched,-,none,no_outputs_in_a,1

@@ -1,0 +1,12 @@
+group,case,variant,exit,seconds,peak_mem_mb,killed,time_maxrss_mb,time_peak_footprint_mb,machine
+tf_a,synthseg_cpu,orig,0,607,17408,no,5497,16976,arm64
+tf_a,synthseg_cpu,patched,0,1170,11264,no,5034,11794,arm64
+tf_a,synthseg_parc_robust_cpu,orig,137,2702,12288,time,NA,NA,arm64
+tf_a,synthseg_parc_robust_cpu,patched,0,1009,10240,no,5125,10477,arm64
+tf_a,synthsr_cpu,orig,0,285,12288,no,4333,12425,arm64
+tf_a,synthsr_cpu,patched,0,136,7206,no,5582,7398,arm64
+tf_a,synthsr_default,orig,0,213,12288,no,4349,12422,arm64
+tf_a,synthsr_hyperfine_cpu,orig,0,145,12288,no,4279,12509,arm64
+tf_a,synthsr_hyperfine_cpu,patched,0,85,7389,no,5845,7604,arm64
+tf_a,synth_surf_cpu,orig,1,112,9082,no,3902,9423,arm64
+tf_a,synth_surf_cpu,patched,1,287,9411,no,5859,9951,arm64

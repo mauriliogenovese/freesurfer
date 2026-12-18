@@ -1,0 +1,17 @@
+applied dsurffe.patch
+applied mri_easyatlas.patch
+applied mri_easyreg.patch
+applied mri_pglands_seg.patch
+applied mri_sclimbic_seg.patch
+applied mri_segment_hypothalamic_subunits.patch
+applied mri_segment_thalamic_nuclei_dti_cnn.patch
+applied mri_synth_surf.py.patch
+applied mri_synthseg.patch
+applied mri_synthsr_hyperfine.patch
+applied mri_synthsr.patch
+applied mri_synthstrip.patch
+applied mris_estimate_wm.patch
+applied recon-any_inference.patch
+applied registration.py.patch
+applied SuperSynth_inference.patch
+applied WMHSynthSeg_inference.patch

@@ -1,0 +1,14 @@
+using CPU, hiding all CUDA_VISIBLE_DEVICES
+using 3 threads
+predicting 1/1
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 62s 62s/step
+
+prediction  saved in: /Users/runner/work/freesurfer/freesurfer/out/tt-tf_a-mac-arm64/outputs/synthsr_hyperfine_cpu/patched/sr.mgz
+
+If you use this tool in a publication, please cite:
+Quantitative Brain Morphometry of Portable Low-Field-Strength MRI Using 
+Super-Resolution Machine Learning
+JE Iglesias, R Schleicher, S Laguna, B Billot, P Schaefer, B McKaig, JN Goldstein, 
+KN Sheth, MS Rosen, WT Kimberly
+Radiology, 220522 (2022)
+
