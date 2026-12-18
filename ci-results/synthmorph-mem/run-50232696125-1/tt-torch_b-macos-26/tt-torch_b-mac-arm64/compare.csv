@@ -1,0 +1,4 @@
+case,a,b,file,kind,metric,value
+wmh_synthseg,orig,patched,-,none,no_outputs_in_a,1
+recon_any,orig,patched,-,none,no_outputs_in_a,1
+super_synth,orig,patched,-,none,no_outputs_in_a,1
