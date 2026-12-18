@@ -148,7 +148,7 @@
   "fs_version": "8.2.0",
   "tooltest": "torch_b",
   "timeout": 350,
-  "maxmem_gb": "22"
+  "maxmem_gb": "20"
  },
  {
   "variant": "tt-torch_b-macos-15",
