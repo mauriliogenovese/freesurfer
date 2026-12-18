@@ -1,0 +1,26 @@
+/home/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_sclimbic_seg --i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/sclimbic/orig/sclimbic.mgz --conform --threads 4
+Excluding seg [853]
+Using CPU
+Using 4 thread(s)
+Loaded lookup table /home/runner/work/_temp/tt/freesurfer-8.2.0/models/sclimbic.ctab
+Loaded population stats /home/runner/work/_temp/tt/freesurfer-8.2.0/models/sclimbic.volstats.csv
+nb_labels 14
+inshape (160, 160, 160) features 24
+  (None, 160, 160, 160, 1)
+Loading weights from /home/runner/work/_temp/tt/freesurfer-8.2.0/models/sclimbic.fsm+ad.t1.nstd00-50.nstd32-50.h5 -----------------------
+Done loading weights -----------------------
+Loaded model weights /home/runner/work/_temp/tt/freesurfer-8.2.0/models/sclimbic.fsm+ad.t1.nstd00-50.nstd32-50.h5
+
+Segmenting image 1/1
+Loaded input image from /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz
+The input image has resolution ['1.00', '1.00', '1.33'] mm, but 1mm-isotropic input is required.
+However, --conform has been specified, so the volume will be resliced to 1mm iso.
+
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 3s 3s/step
+Wrote segmentation to /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/sclimbic/orig/sclimbic.mgz
+
+If you use this tool in a publication, please cite:
+A Deep Learning Toolbox for Automatic Segmentation of Subcortical Limbic Structures from MRI Images
+Greve, DN, Billot, B, Cordero, D, Hoopes, M. Hoffmann, A, Dalca, A, Fischl, B,  Iglesias, JE, Augustinack, JC
+2021, Neuroimage. 10.1016/j.neuroimage.2021.118610. PMID: 34571161. https://pubmed.ncbi.nlm.nih.gov/34571161.
+done

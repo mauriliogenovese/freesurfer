@@ -1,0 +1,12 @@
+using 4 threads
+Segmenting reference image
+   Reading reference image
+   Setting up segmentation net
+   Inference / segmentation
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 28s 28s/step
+   Postprocessing
+   Saving result
+Segmenting floating image
+   Reading floating image
+   Inference / segmentation
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 62s 62s/step

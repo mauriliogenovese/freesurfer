@@ -1,0 +1,8 @@
+fspython local path #@# ======================================
+fspython PYTHONPATH /home/runner/work/_temp/tt/site/hidegpu:/home/runner/work/_temp/tt/freesurfer-8.2.0/python/packages
+prefix file /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/josa/hidegpu/lh.sphere.reg.prefixed
+output file /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/josa/hidegpu/lh.sphere.reg
+model file .
+Using 4 thread(s)
+parameterizing cortical features ... done
+constructing the network ... LocalParamWithInput: Consider using neuron.layers.LocalParam()

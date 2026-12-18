@@ -1,0 +1,43 @@
+UserWarning: The `indexing` argument to SpatialTransformer no longer exists. If you loaded a model, save it again to be able to load it in the future.
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mris_register_josa", line 145, in <module>
+    main()
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mris_register_josa", line 117, in main
+    model = spm_geom_model(Path(args.model))
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/spheremorph/tf/utils/models.py", line 30, in spm_geom_model
+    model.load_weights(model_weights_file)
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 70, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/h5py/_hl/files.py", line 562, in __init__
+    fid = make_fid(name, mode, userblock_size, fapl, fcpl, swmr=swmr)
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/h5py/_hl/files.py", line 235, in make_fid
+    fid = h5f.open(name, flags, fapl=fapl)
+  File "h5py/_objects.pyx", line 54, in h5py._objects.with_phil.wrapper
+  File "h5py/_objects.pyx", line 55, in h5py._objects.with_phil.wrapper
+  File "h5py/h5f.pyx", line 102, in h5py.h5f.open
+IsADirectoryError: [Errno 21] Unable to synchronously open file (file read failed: time = Fri Dec 18 07:13:54 2026
+, filename = '.', file descriptor = 4, errno = 21, error message = 'Is a directory', buf = 0x7ffe42aaeb68, total read size = 8, bytes this sub-read = 8, bytes actually read = 18446744073709551615, offset = 0)
+Command exited with non-zero status 1
+	Command being timed: "bash -c /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mris_register_josa -h lh -S /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.sulc -C /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.curv -H /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.inflated.H -t /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.sphere -o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/josa/orig/lh.sphere.reg -T 4"
+	User time (seconds): 5.61
+	System time (seconds): 1.26
+	Percent of CPU this job got: 95%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 633456
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2430
+	Minor (reclaiming a frame) page faults: 119614
+	Voluntary context switches: 8506
+	Involuntary context switches: 47419
+	Swaps: 0
+	File system inputs: 701128
+	File system outputs: 928
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

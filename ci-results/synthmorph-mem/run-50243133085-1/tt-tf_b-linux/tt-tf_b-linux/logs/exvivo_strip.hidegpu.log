@@ -1,0 +1,5 @@
+fspython local path #@# ======================================
+fspython PYTHONPATH /home/runner/work/_temp/tt/site/hidegpu:/home/runner/work/_temp/tt/freesurfer-8.2.0/python/packages
+using device /cpu:0
+loading model from /home/runner/work/_temp/tt/freesurfer-8.2.0/models/exvivo.strip.lh.h5
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 7s 7s/step

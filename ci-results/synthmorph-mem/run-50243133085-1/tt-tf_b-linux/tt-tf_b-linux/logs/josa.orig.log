@@ -1,0 +1,6 @@
+prefix file /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/josa/orig/lh.sphere.reg.prefixed
+output file /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/josa/orig/lh.sphere.reg
+model file .
+Using 4 thread(s)
+parameterizing cortical features ... done
+constructing the network ... LocalParamWithInput: Consider using neuron.layers.LocalParam()
