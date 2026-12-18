@@ -1,0 +1,6 @@
+prefix file /Users/runner/work/freesurfer/freesurfer/out/tt-tf_b-mac-arm64/outputs/josa/hidegpu/lh.sphere.reg.prefixed
+output file /Users/runner/work/freesurfer/freesurfer/out/tt-tf_b-mac-arm64/outputs/josa/hidegpu/lh.sphere.reg
+model file .
+Using 3 thread(s)
+parameterizing cortical features ... done
+constructing the network ... LocalParamWithInput: Consider using neuron.layers.LocalParam()

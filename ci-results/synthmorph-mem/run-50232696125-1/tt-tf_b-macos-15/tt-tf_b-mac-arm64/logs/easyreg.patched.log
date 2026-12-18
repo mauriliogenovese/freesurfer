@@ -1,0 +1,36 @@
+using 3 threads
+Segmenting reference image
+   Reading reference image
+   Setting up segmentation net
+   Inference / segmentation
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 511s 511s/step
+   Postprocessing
+   Saving result
+Segmenting floating image
+   Reading floating image
+   Inference / segmentation
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 549s 549s/step
+   Postprocessing
+   Saving result
+Linear registration
+  Computing centroids and estimating affine transform
+  Reading reference image
+  Deforming reference image to reference space
+  Deforming reference segmentation to reference space
+  Normalizing intensities of reference image
+  Reading floating image
+  Deforming floating image to reference space
+  Deforming floating segmentation to reference space
+  Normalizing intensities of floating image
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 466s 466s/step
+Deforming and writing to disk
+  Computing forward field
+  Deforming floating image
+  Saving deformed floating image
+All done
+ 
+If you use EasyReg in your analysis, please cite:
+A ready-to-use machine learning tool for symmetric multi-modality registration of brain MRI.
+JE Iglesias. Scientific Reports, accepted for publication.
+https://www.nature.com/articles/s41598-023-33781-0
+ 

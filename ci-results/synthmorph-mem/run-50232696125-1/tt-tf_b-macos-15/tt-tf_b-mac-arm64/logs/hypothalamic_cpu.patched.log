@@ -1,0 +1,11 @@
+using CPU, hiding all CUDA_VISIBLE_DEVICES
+using 3 threads
+predicting 1/1
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 65s 65s/step
+
+segmentation  saved in:    /Users/runner/work/freesurfer/freesurfer/out/tt-tf_b-mac-arm64/outputs/hypothalamic_cpu/patched/hypo.mgz
+
+If you use this tool in a publication, please cite:
+Automated segmentation of the hypothalamus and associated subunits in brain MRI
+B. Billot, M. Bocchetta, E. Todd, A. V. Dalca, J. D. Rohrer, J. E. Iglesias
+NeuroImage 2020

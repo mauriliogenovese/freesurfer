@@ -1,0 +1,18 @@
+UserWarning: int_downsize is deprecated, use the int_resolution parameter.
+UserWarning: unet_half_res is deprecated, use the svf_resolution parameter.
+     1864.80 real      2320.41 user       598.62 sys
+          5599363072  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            28304467  page reclaims
+               20686  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              325847  voluntary context switches
+             2117566  involuntary context switches
+         17866613696  peak memory footprint

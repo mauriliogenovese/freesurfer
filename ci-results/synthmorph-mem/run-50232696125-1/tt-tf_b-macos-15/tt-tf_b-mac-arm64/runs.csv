@@ -1,0 +1,17 @@
+group,case,variant,exit,seconds,peak_mem_mb,killed,time_maxrss_mb,time_peak_footprint_mb,machine
+tf_b,synthmorph_affine,orig,0,119,8581,no,2384,9026,arm64
+tf_b,synthmorph_affine,patched,0,76,4529,no,4840,4623,arm64
+tf_b,hypothalamic_cpu,orig,1,131,10240,no,3789,10698,arm64
+tf_b,hypothalamic_cpu,patched,0,85,6249,no,5060,6407,arm64
+tf_b,thalamic_dti_cpu,orig,0,281,13312,no,4634,13014,arm64
+tf_b,thalamic_dti_cpu,patched,0,277,13312,no,4544,12860,arm64
+tf_b,sclimbic,orig,0,43,4260,no,2281,4259,arm64
+tf_b,sclimbic,patched,0,33,1781,no,3494,2531,arm64
+tf_b,easyreg,orig,137,2701,15360,time,NA,NA,arm64
+tf_b,easyreg,patched,0,1867,17408,no,5339,17038,arm64
+tf_b,claustrum_direct,orig,1,1,0,no,2,1,arm64
+tf_b,claustrum_direct,hidegpu,1,1,0,no,2,1,arm64
+tf_b,josa,orig,1,21,361,no,716,402,arm64
+tf_b,josa,hidegpu,1,15,400,no,718,405,arm64
+tf_b,exvivo_strip,orig,0,75,6723,no,5028,6766,arm64
+tf_b,exvivo_strip,hidegpu,0,78,6449,no,4962,6766,arm64

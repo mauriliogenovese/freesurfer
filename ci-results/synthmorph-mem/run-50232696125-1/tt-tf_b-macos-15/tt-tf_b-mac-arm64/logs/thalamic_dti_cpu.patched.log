@@ -1,0 +1,21 @@
+using CPU, hiding all CUDA_VISIBLE_DEVICES
+using 3 threads
+predicting 1/1
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 51s 51s/step
+
+segmentation  saved in:    /Users/runner/work/freesurfer/freesurfer/out/tt-tf_b-mac-arm64/outputs/thalamic_dti_cpu/patched/thal.mgz
+
+To check the result, run:
+  freeview /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/T1.mgz /Users/runner/work/freesurfer/freesurfer/out/tt-tf_b-mac-arm64/outputs/thalamic_dti_cpu/patched/thal.mgz:colormap=LUT -dti /Users/runner/work/_temp/tt/inputs/v1.mgz /Users/runner/work/_temp/tt/inputs/fa.mgz
+
+If you use this tool in a publication, please cite:
+Accurate Bayesian segmentation of thalamic nuclei using diffusion MRI and an improved histological atlas
+H.F.J. Tregidgo, S.Soskic, J. Althonayan, C. Maffei, K. Van Leemput, P. Golland, R. Insausti,
+ G. Lerma-Usabiaga, C. Caballero-Gaudes, P.M. Paz-Alonso, A. Yendiki, D.C. Alexander, M. Bocchetta,
+ J.D. Rohrer, J.E. Iglesias
+NeuroImage, 274 (2023): 120129.
+
+Domain-agnostic segmentation of thalamic nuclei from joint structural and diffusion MRI
+H.F.J. Tregidgo, S.Soskic, M.D. Olchanyi, J. Althonayan, B. Billot, C. Maffei, P. Golland,
+ A. Yendiki, D.C. Alexander, M. Bocchetta, J.D. Rohrer, J.E. Iglesias
+arXiv preprint: https://arxiv.org/abs/2305.03413 (Accepted to MICCAI 2023)

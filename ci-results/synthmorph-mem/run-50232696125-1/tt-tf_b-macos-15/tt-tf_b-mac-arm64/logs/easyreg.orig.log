@@ -1,0 +1,6 @@
+using 3 threads
+Segmenting reference image
+   Reading reference image
+   Setting up segmentation net
+   Inference / segmentation
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 469s 469s/step
