@@ -1,0 +1,10 @@
+group,case,variant,exit,seconds,peak_mem_mb,killed,time_maxrss_mb,time_peak_footprint_mb,machine
+torch_b,wmh_synthseg,orig,0,502,15122,no,15128,NA,x86_64
+torch_b,wmh_synthseg,patched,0,453,15174,no,15181,NA,x86_64
+torch_b,wmh_synthseg,nomkldnn,0,855,15177,no,15202,NA,x86_64
+torch_b,recon_any,orig,1,452,15165,no,15176,NA,x86_64
+torch_b,recon_any,patched,1,453,15193,no,15223,NA,x86_64
+torch_b,recon_any,nomkldnn,1,885,15193,no,15218,NA,x86_64
+torch_b,super_synth,orig,0,630,15159,no,15185,NA,x86_64
+torch_b,super_synth,patched,0,615,15200,no,15211,NA,x86_64
+torch_b,super_synth,nomkldnn,0,1478,15081,no,15140,NA,x86_64

@@ -1,0 +1,27 @@
+/home/runner/work/_temp/tt/freesurfer-8.2.0/python/packages/SuperSynth//scripts/inference.py:40: DeprecationWarning: Please use `binary_dilation` from the `scipy.ndimage` namespace, the `scipy.ndimage.morphology` namespace is deprecated.
+  from scipy.ndimage.morphology import binary_dilation
+/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/torch/amp/autocast_mode.py:250: UserWarning: User provided device_type of 'cuda', but CUDA is not available. Disabling
+  warnings.warn(
+	Command being timed: "bash -c /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_super_synth --i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/super_synth/orig --mode invivo --device cpu --threads 4"
+	User time (seconds): 1375.64
+	System time (seconds): 349.45
+	Percent of CPU this job got: 274%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:29.22
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15550288
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 436764
+	Minor (reclaiming a frame) page faults: 181672576
+	Voluntary context switches: 573543
+	Involuntary context switches: 274971
+	Swaps: 0
+	File system inputs: 17566360
+	File system outputs: 149312
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

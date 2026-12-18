@@ -1,0 +1,34 @@
+/home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages/recon-any/inference.py:20: DeprecationWarning: Please use `distance_transform_edt` from the `scipy.ndimage` namespace, the `scipy.ndimage.morphology` namespace is deprecated.
+  from scipy.ndimage.morphology import distance_transform_edt
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages/recon-any/inference.py", line 679, in <module>
+    main()
+  File "/home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages/recon-any/inference.py", line 293, in main
+    estimate_and_write_talairach(pred_seg, aff, os.path.join(args['output_dir'], 'transforms', 'talairach.xfm'))
+  File "/home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages/recon-any/inference.py", line 406, in estimate_and_write_talairach
+    with open(filename, 'w') as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/recon_any/patched/transforms/talairach.xfm'
+Command exited with non-zero status 1
+	Command being timed: "bash -c /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/fspython /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages/recon-any/inference.py --input_image /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz --output_dir /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/recon_any/patched --model_path /home/runner/work/_temp/tt/freesurfer-8.2.0/models/recon-any --case_type both --cpu --threads 4"
+	User time (seconds): 407.49
+	System time (seconds): 177.87
+	Percent of CPU this job got: 129%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:32.43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15588896
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1099520
+	Minor (reclaiming a frame) page faults: 68648386
+	Voluntary context switches: 1191496
+	Involuntary context switches: 91441
+	Swaps: 0
+	File system inputs: 39971152
+	File system outputs: 456
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

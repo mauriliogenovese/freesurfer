@@ -1,0 +1,16 @@
+Arguments seem correct; loading Python packages...
+Using cpu
+Using 4 thread(s)
+Preparing model and loading weights
+Working on image 1 of 1: /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz
+     Loading input volume and normalizing to [0,1]
+     Upscaling to target resolution
+     Pushing data through the CNN
+     Writing segmentation to disk: /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/wmh_synthseg/orig/wmh.mgz
+ 
+All done!
+If you use this method in a publication, please cite the following article:
+Quantifying white matter hyperintensity and brain volumes in heterogeneous clinical and low-field portable MRI
+Laso P, Cerri S, Sorby-Adams A, Guo J, Matteen F, Goebl P, Wu J, Li H, Young SI, Billot B, Puonti O, Rosen MS,
+Kirsch J, Strisciuglio N, Wolterink JM, Eshaghi A, Barkhof F, Kimberly WT, and Iglesias JE
+Under review.
