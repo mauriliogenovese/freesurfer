@@ -1,2 +1,3 @@
 # Variants run on push (one per line; see matrix.json). workflow_dispatch can override.
-tt-tf_b-linux
+tt-torch_b-linux
+tt-torch_b-macos-15

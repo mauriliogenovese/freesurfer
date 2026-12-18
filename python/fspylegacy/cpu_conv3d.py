@@ -43,19 +43,28 @@ def conv3d_slabs(input, weight, bias=None, stride=1, padding=0, dilation=1, grou
     if (not isinstance(input, torch.Tensor) or input.dim() != 5 or input.device.type != 'cpu'
             or input.is_mkldnn or _onednn_active()):
         return conv(*args)
-    if isinstance(padding, str):
-        if padding != 'valid':
-            return conv(*args)  # 'same' may pad asymmetrically: leave it to PyTorch
-        padding = 0
-
     n, c, d, h, w = input.shape
-    kd, kh, kw = weight.shape[2:]
-    sd, sh, sw = _triple(stride)
-    pd, ph, pw = _triple(padding)
-    dd, dh, dw = _triple(dilation)
-    od = (d + 2 * pd - dd * (kd - 1) - 1) // sd + 1
-    oh = (h + 2 * ph - dh * (kh - 1) - 1) // sh + 1
-    ow = (w + 2 * pw - dw * (kw - 1) - 1) // sw + 1
+    k = tuple(weight.shape[2:])
+    st = _triple(stride)
+    dil = _triple(dilation)
+    # (before, after) zero padding per spatial axis
+    if isinstance(padding, str):
+        if padding == 'valid':
+            pads = ((0, 0),) * 3
+        elif padding == 'same' and st == (1, 1, 1):
+            # as PyTorch: the extra row of an odd total goes after
+            tot = [dl * (kk - 1) for dl, kk in zip(dil, k)]
+            pads = tuple((t // 2, t - t // 2) for t in tot)
+        else:
+            return conv(*args)
+    else:
+        pads = tuple((p, p) for p in _triple(padding))
+
+    (kd, kh, kw), (sd, sh, sw), (dd, dh, dw) = k, st, dil
+    (pd0, pd1), (ph0, ph1), (pw0, pw1) = pads
+    od = (d + pd0 + pd1 - dd * (kd - 1) - 1) // sd + 1
+    oh = (h + ph0 + ph1 - dh * (kh - 1) - 1) // sh + 1
+    ow = (w + pw0 + pw1 - dw * (kw - 1) - 1) // sw + 1
     if od <= 1 or oh <= 0 or ow <= 0:
         return conv(*args)
 
@@ -65,6 +74,9 @@ def conv3d_slabs(input, weight, bias=None, stride=1, padding=0, dilation=1, grou
         return conv(*args)
     step = max(1, int(max_bytes // plane))
 
+    # in-plane padding: symmetric goes to the convolution, asymmetric is added to each slab
+    sym = ph0 == ph1 and pw0 == pw1
+    hw_pad = (ph0, pw0) if sym else (0, 0)
     grad = torch.is_grad_enabled() and any(
         t is not None and t.requires_grad for t in (input, weight, bias))
     out = None
@@ -72,14 +84,15 @@ def conv3d_slabs(input, weight, bias=None, stride=1, padding=0, dilation=1, grou
     for o0 in range(0, od, step):
         o1 = min(o0 + step, od)
         # input rows needed by output planes o0..o1-1, zero padding outside the volume
-        i0 = o0 * sd - pd
-        i1 = (o1 - 1) * sd - pd + dd * (kd - 1) + 1
+        i0 = o0 * sd - pd0
+        i1 = (o1 - 1) * sd - pd0 + dd * (kd - 1) + 1
         lo = min(max(i0, 0), d)
         hi = max(min(i1, d), lo)
         xs = input[:, :, lo:hi]
-        if lo - i0 or i1 - hi:
-            xs = F.pad(xs, (0, 0, 0, 0, lo - i0, i1 - hi))
-        ys = conv(xs, weight, bias, (sd, sh, sw), (0, ph, pw), (dd, dh, dw), groups)
+        p = (0, 0, 0, 0) if sym else (pw0, pw1, ph0, ph1)
+        if lo - i0 or i1 - hi or any(p):
+            xs = F.pad(xs, p + (lo - i0, i1 - hi))
+        ys = conv(xs, weight, bias, (sd, sh, sw), (0,) + hw_pad, (dd, dh, dw), groups)
         if grad:
             pieces.append(ys)
             continue

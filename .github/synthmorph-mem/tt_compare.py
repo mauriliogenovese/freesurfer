@@ -57,14 +57,23 @@ def compare_volume(f, a, b):
         return
     a = a.astype(np.float64)
     b = b.astype(np.float64)
-    d = np.abs(a - b)
-    scale = max(np.abs(a).max(), 1e-12)
+    na, nb = np.isnan(a), np.isnan(b)
+    if na.any() or nb.any():
+        emit(f, 'image', 'nan_voxels_a', int(na.sum()))
+        emit(f, 'image', 'nan_mismatch', int((na != nb).sum()))
+    ok = ~(na | nb)
+    a1, b1 = a[ok], b[ok]
+    if a1.size == 0:
+        emit(f, 'image', 'identical', bool(np.array_equal(a, b, equal_nan=True)))
+        return
+    d = np.abs(a1 - b1)
+    scale = max(np.abs(a1).max(), 1e-12)
     emit(f, 'image', 'max_abs', float(d.max()))
     emit(f, 'image', 'mean_abs', float(d.mean()))
     emit(f, 'image', 'max_rel', float(d.max() / scale))
-    if a.std() > 0 and b.std() > 0:
-        emit(f, 'image', 'corr', float(np.corrcoef(a.ravel(), b.ravel())[0, 1]))
-    emit(f, 'image', 'identical', bool(np.array_equal(a, b)))
+    if a1.std() > 0 and b1.std() > 0:
+        emit(f, 'image', 'corr', float(np.corrcoef(a1, b1)[0, 1]))
+    emit(f, 'image', 'identical', bool(np.array_equal(a, b, equal_nan=True)))
 
 
 def compare_surface(f, pa, pb):
