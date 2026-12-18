@@ -66,6 +66,8 @@ def main():
     if args['cpu']:
         print('using CPU, hiding all CUDA_VISIBLE_DEVICES')
         os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
+        # CUDA_VISIBLE_DEVICES does not hide other GPUs, e.g. Apple's Metal (tensorflow-metal)
+        tf.config.set_visible_devices([], 'GPU')
 
     # limit the number of threads to be used if running on CPU
     tf.config.threading.set_intra_op_parallelism_threads(args['threads'])

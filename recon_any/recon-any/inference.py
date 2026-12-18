@@ -4,6 +4,13 @@ sys.path.append('/usr/pubsw/packages/CUDA/9.0/lib64')
 import torch
 import os
 from unet3d.model import UNet3D
+# Without oneDNN (e.g. PyTorch on macOS arm64), CPU 3D convolutions unfold the whole
+# input into a buffer of tens of GB: compute them in slabs instead (no-op elsewhere).
+try:
+    from fspylegacy.cpu_conv3d import limit_cpu_conv3d_memory
+    limit_cpu_conv3d_memory()
+except ImportError:
+    pass
 import numpy as np
 from torch.nn import Softmax
 from argparse import ArgumentParser
