@@ -1,0 +1,23 @@
+	Command being timed: "bash -c /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/dsurffe fit-cortex --image /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/brain.mgz --outdir /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/dsurffe_topofit/orignomkldnn --io si --cpu --threads 4 --hemi lh"
+	User time (seconds): 114.26
+	System time (seconds): 120.55
+	Percent of CPU this job got: 52%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:25.25
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15502068
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1891289
+	Minor (reclaiming a frame) page faults: 21698487
+	Voluntary context switches: 1877676
+	Involuntary context switches: 32941
+	Swaps: 0
+	File system inputs: 49742480
+	File system outputs: 34592
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

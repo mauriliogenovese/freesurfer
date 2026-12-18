@@ -1,0 +1,10 @@
+fspython local path #@# ======================================
+fspython PYTHONPATH /home/runner/work/_temp/tt/site/nomkldnn:/home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages
+starting ds frontend
+Reconstructing only the right hemisphere
+Using device cpu and 4 cpu threads
+Processing input image /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/brain.mgz
+If you use this tool in your analysis, please cite:
+Hoopes et al. "TopoFit: Rapid Reconstruction of Topologically-Correct Cortical Surfaces" MIDL (2022)
+deepsurfer VmPeak 7819068
+ds frontend finished
