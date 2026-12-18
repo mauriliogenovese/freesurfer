@@ -1,7 +1,7 @@
 # Handoff: consumo di RAM di synthmorph/synthseg su Apple Silicon
 
 Branch: `claude/focused-mendel-kbw0mt` (repo `mauriliogenovese/freesurfer`).
-Stato: **causa individuata e confermata con misure. Il fix non è ancora stato fatto**: è il compito della prossima sessione.
+Stato: **causa individuata, fix applicati sul branch e verificati tool per tool su FreeSurfer 8.2.0** (vedi "Verifica per tool su FreeSurfer 8.2.0" in fondo). Su Metal molti tool TF producono anche **output sbagliati**, non solo più memoria.
 
 ## TL;DR
 
