@@ -54,7 +54,10 @@ def compare_volume(f, a, b):
             emit(f, 'labels', 'mean_dice', float(np.mean(dice)))
             emit(f, 'labels', 'min_dice', float(np.min(dice)))
             emit(f, 'labels', 'n_labels', len(dice))
-        return
+        # a label map with few labels is a segmentation; otherwise (e.g. an integer-valued
+        # synthetic image) the image metrics below are the meaningful ones
+        if len(labels) <= 200:
+            return
     a = a.astype(np.float64)
     b = b.astype(np.float64)
     na, nb = np.isnan(a), np.isnan(b)
