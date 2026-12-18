@@ -1,0 +1,9 @@
+group,case,variant,exit,seconds,peak_mem_mb,killed,time_maxrss_mb,time_peak_footprint_mb,machine
+torch_a,synthstrip,orig,137,670,30721,mem,NA,NA,arm64
+torch_a,synthstrip,patched,0,68,4363,no,5152,4872,arm64
+torch_a,pglands,orig,1,6,146,no,218,158,arm64
+torch_a,pglands,patched,1,3,85,no,220,158,arm64
+torch_a,topofit_estimate_wm,orig,0,284,25602,no,4804,1,arm64
+torch_a,topofit_estimate_wm,patched,0,57,4684,no,4466,1,arm64
+torch_a,dsurffe_topofit,orig,0,380,25600,no,4980,25932,arm64
+torch_a,dsurffe_topofit,patched,0,64,6229,no,4763,6228,arm64

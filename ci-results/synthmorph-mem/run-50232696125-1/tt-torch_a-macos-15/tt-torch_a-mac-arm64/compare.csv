@@ -1,0 +1,13 @@
+case,a,b,file,kind,metric,value
+synthstrip,orig,patched,-,none,no_outputs_in_a,1
+pglands,orig,patched,-,none,no_outputs_in_a,1
+topofit_estimate_wm,orig,patched,sd/fsavg/mri/norm.mgz,labels,frac_equal,1
+topofit_estimate_wm,orig,patched,sd/fsavg/mri/norm.mgz,labels,mean_dice,1
+topofit_estimate_wm,orig,patched,sd/fsavg/mri/norm.mgz,labels,min_dice,1
+topofit_estimate_wm,orig,patched,sd/fsavg/mri/norm.mgz,labels,n_labels,118
+topofit_estimate_wm,orig,patched,sd/fsavg/mri/transforms/talairach.lta,bytes,identical,True
+topofit_estimate_wm,orig,patched,sd/fsavg/surf/lh.white.topofit,surface,max_dist_mm,0
+topofit_estimate_wm,orig,patched,sd/fsavg/surf/lh.white.topofit,surface,mean_dist_mm,0
+topofit_estimate_wm,orig,patched,sd/fsavg/surf/lh.white.topofit,surface,identical,True
+dsurffe_topofit,orig,patched,cortex-ext-lh.srf,bytes,identical,True
+dsurffe_topofit,orig,patched,cortex-int-lh.srf,bytes,identical,True

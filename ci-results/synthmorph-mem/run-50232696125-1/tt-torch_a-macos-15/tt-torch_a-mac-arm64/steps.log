@@ -1,0 +1,173 @@
+[05:30:47] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.2.0/freesurfer-macOS-darwin_arm64-8.2.0.pkg
+[05:38:11] installed freesurfer-macOS-darwin_arm64-8.2.0-20260314-d932c45 at /Users/runner/work/_temp/tt/freesurfer-8.2.0;  15G
+[05:38:19] updates (fs820_updates.sh): exit 0; 44 files processed
+-------- Processing ./bin/mri_histo_atlas_segment_fireants --------
+Remarks for this update: Updated citations in mri_histo_atlas_segment_fireants
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/mri_histo_atlas_segment_fireants
+-------- Processing ./bin/recon-all --------
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/recon-all
+-------- Processing ./bin/mri_glmfit --------
+Remarks for this update: Re-added Logan KM
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/mri_glmfit
+-------- Processing ./bin/segmentHA_T2.sh --------
+Remarks for this update: Fix typos in segmentHA_T2.sh
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/segmentHA_T2.sh
+-------- Processing ./bin/SegmentAAN.sh --------
+Remarks for this update: Print right path of output in SegmentAAN.sh
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/SegmentAAN.sh
+-------- Processing ./bin/create_nnUNet_v1.7_env.sh --------
+Remarks for this update: Upgrade python version to 3.9 to allow nnUnet installation for mri_tumorsynth
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/create_nnUNet_v1.7_env.sh
+-------- Processing ./bin/mri_dualperm --------
+Remarks for this update: Added MaxDV to mri_dualperm command.
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/mri_dualperm
+-------- Processing ./bin/mri_tumorsynth --------
+Remarks for this update: Fixing the problems with i++ exit status that was incompatible with set -e
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/mri_tumorsynth
+-------- Processing ./bin/rca-surfreg --------
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/rca-surfreg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/layers.py --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/layers.py
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/layers.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/layers.cpython-38.pyc
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/models.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/models.cpython-38.pyc
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/utils.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/utils.cpython-38.pyc
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/__init__.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/__init__.cpython-38.pyc
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/utils.py --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/utils.py
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/models.py --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/models.py
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__init__.py --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__init__.py
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_tensors.py --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_tensors.py
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/layers.py --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/layers.py
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/layers.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/layers.cpython-38.pyc
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/utils.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/utils.cpython-38.pyc
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_tensors.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_tensors.cpython-38.pyc
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/__init__.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/__init__.cpython-38.pyc
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_volumes.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_volumes.cpython-38.pyc
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/utils.py --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/utils.py
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_volumes.py --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_volumes.py
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__init__.py --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__init__.py
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__pycache__/__init__.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__pycache__/__init__.cpython-38.pyc
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__init__.py --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__init__.py
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/predict.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/predict.cpython-38.pyc
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/evaluate.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/evaluate.cpython-38.pyc
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/__init__.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/__init__.cpython-38.pyc
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/predict.py --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/predict.py
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/evaluate.py --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/evaluate.py
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__init__.py --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__init__.py
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/INSTALLER --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/INSTALLER
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/METADATA --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/METADATA
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/WHEEL --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/WHEEL
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/top_level.txt --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/top_level.txt
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/RECORD --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/RECORD
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/REQUESTED --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/REQUESTED
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/LICENSE.txt --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/LICENSE.txt
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/direct_url.json --------
+Remarks for this update: Update python for SynthSeg
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/direct_url.json
+-------- Processing ./python/packages/SuperSynth/scripts/inference.py --------
+Remarks for this update: Reinstating logic that was unintentionally dropped during refactor
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/packages/SuperSynth/scripts/inference.py
+[05:38:30] shadow tree ready; patched files:       17 (patch rc 0)
+[05:38:45] inputs: inputs ok
+[05:38:45] run synthstrip/orig: /Users/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_synthstrip -i /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -m /Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/synthstrip/orig/mask.mgz -t 3
+[05:49:54] killing synthstrip/orig (mem: 30721 MB after 669s)
+Configuring model on the CPU
+Running SynthStrip model version 1
+Input image read from: /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz
+Processing frame (of 1): 1 [05:49:55] run synthstrip/patched: /Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_synthstrip -i /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -m /Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/synthstrip/patched/mask.mgz -t 3
+NeuroImage 206 (2022), 119474
+https://doi.org/10.1016/j.neuroimage.2022.119474
+
+Website: https://synthstrip.io
+
+[05:51:04] run pglands/orig: /Users/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_pglands_seg -i /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -o /Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/pglands/orig/pglands.mgz --center_crop
+[05:51:10] run pglands/patched: /Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_pglands_seg -i /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -o /Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/pglands/patched/pglands.mgz --center_crop
+[05:51:13] run topofit_estimate_wm/orig: cp -R /Users/runner/work/_temp/tt/inputs/sd /Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/topofit_estimate_wm/orig/sd && /Users/runner/work/_temp/tt/freesurfer-8.2.0/bin/mris_estimate_wm -s fsavg -d /Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/topofit_estimate_wm/orig/sd --hemi lh
+Configuring model on the CPU
+Using subject volume norm.mgz
+/Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/topofit_estimate_wm/orig/sd/fsavg/mri/norm.mgz
+Wrote surface to: /Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/topofit_estimate_wm/orig/sd/fsavg/surf/lh.white.topofit
+[05:55:58] run topofit_estimate_wm/patched: cp -R /Users/runner/work/_temp/tt/inputs/sd /Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/topofit_estimate_wm/patched/sd && /Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mris_estimate_wm -s fsavg -d /Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/topofit_estimate_wm/patched/sd --hemi lh
+Configuring model on the CPU
+Using subject volume norm.mgz
+/Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/topofit_estimate_wm/patched/sd/fsavg/mri/norm.mgz
+Wrote surface to: /Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/topofit_estimate_wm/patched/sd/fsavg/surf/lh.white.topofit
+[05:57:03] run dsurffe_topofit/orig: /Users/runner/work/_temp/tt/freesurfer-8.2.0/bin/dsurffe fit-cortex --image /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/brain.mgz --outdir /Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/dsurffe_topofit/orig --io si --cpu --threads 3 --hemi lh
+Using device cpu and 3 cpu threads
+Processing input image /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/brain.mgz
+If you use this tool in your analysis, please cite:
+Hoopes et al. "TopoFit: Rapid Reconstruction of Topologically-Correct Cortical Surfaces" MIDL (2022)
+ds frontend finished
+[06:03:23] run dsurffe_topofit/patched: /Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/dsurffe fit-cortex --image /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/brain.mgz --outdir /Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/dsurffe_topofit/patched --io si --cpu --threads 3 --hemi lh
+Using device cpu and 3 cpu threads
+Processing input image /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/brain.mgz
+If you use this tool in your analysis, please cite:
+Hoopes et al. "TopoFit: Rapid Reconstruction of Topologically-Correct Cortical Surfaces" MIDL (2022)
+ds frontend finished
+[06:04:28] done
