@@ -206,6 +206,8 @@ Su Linux orig e patched danno output **identici** per tutti i tool TF (il fix l�
 | `mris_estimate_wm` (topofit) | 25,6 GB, 5–6 min | 4,7 GB, <1 min | 15 GB, 11–12 min → 4,1 GB | Mac orig = patched **bit a bit**; vs Linux oneDNN ≤ 0,8 µm |
 | `dsurffe fit-cortex` (deepsurfer) | 25,6–25,9 GB, 6–7 min | 6,2 GB, 1 min | 15 GB → 5,2–6,6 GB | `.srf` bit-identici orig/patched; vs Linux ≤ 1,6 µm |
 | `mri_pglands_seg --center_crop` | *in corso* (sul Mac 8.2.0 fallisce senza `FREESURFER_HOME_FSPYTHON`, che di solito imposta `SetUpFreeSurfer.sh`) | | 3,2 GB → 2,7–3,2 GB (orig con oneDNN 0,6 GB) | identici |
+| Linux senza oneDNN, volume intero (run 50254572061) | — | — | WMH: orig ucciso → patched completa; SuperSynth: orig chiede **119,6 GB** (`DefaultCPUAllocator: can't allocate memory`) → patched completa; recon-any: orig ucciso → patched completa | patched vs oneDNN: WMH identico, SuperSynth Dice ≥ 0,99997, immagini ±1 livello di grigio |
+| Linux, crop 128³ (run 50281279561) | — | — | orig = patched bit a bit per WMH, recon-any, SuperSynth; senza oneDNN SuperSynth supera la rete QC (fix `'same'`) | recon-any senza oneDNN: diff 1,4e-4 |
 | `mri_WMHsynthseg` (volume intero) | **muore a 32 GB** in 2,5 min | completa in 40 min, ma ~31 GB (attivazioni della UNet a 64 feature, non vol2col) | — (16 GB di RAM non bastano) | *in corso* su crop 128³ |
 | `recon-any` (volume intero) | muore in 2,5 min | oltre 30 GB dopo 29 min | — | *in corso* su crop 128³ |
 | `mri_super_synth` (volume intero) | **ucciso a 30 GB** in 3 min | il primo fix si fermava sulla rete QC (`padding='same'` non gestito → buffer da 50,6 GB); corretto in `47e26b38eb` | — | *in corso* su crop 128³ |
