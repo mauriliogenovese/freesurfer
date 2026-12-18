@@ -1,0 +1,16 @@
+tt-tf_b-linux,tf_b,synthmorph_affine,orig,0,21,9262,no,9325,NA,x86_64
+tt-tf_b-linux,tf_b,synthmorph_affine,patched,0,15,9307,no,9324,NA,x86_64
+tt-tf_b-linux,tf_b,hypothalamic_cpu,orig,0,15,8007,no,10118,NA,x86_64
+tt-tf_b-linux,tf_b,hypothalamic_cpu,patched,0,15,8007,no,10118,NA,x86_64
+tt-tf_b-linux,tf_b,thalamic_dti_cpu,orig,0,31,12834,no,13059,NA,x86_64
+tt-tf_b-linux,tf_b,thalamic_dti_cpu,patched,0,29,13102,no,13142,NA,x86_64
+tt-tf_b-linux,tf_b,sclimbic,orig,0,7,3974,no,3972,NA,x86_64
+tt-tf_b-linux,tf_b,sclimbic,patched,0,7,3633,no,3972,NA,x86_64
+tt-tf_b-linux,tf_b,easyreg,orig,139,516,15075,no,15102,NA,x86_64
+tt-tf_b-linux,tf_b,easyreg,patched,139,505,15114,no,15144,NA,x86_64
+tt-tf_b-linux,tf_b,claustrum_direct,orig,1,76,15178,no,15193,NA,x86_64
+tt-tf_b-linux,tf_b,claustrum_direct,hidegpu,1,69,15206,no,15220,NA,x86_64
+tt-tf_b-linux,tf_b,josa,orig,0,9,582,no,1147,NA,x86_64
+tt-tf_b-linux,tf_b,josa,hidegpu,0,9,1019,no,1126,NA,x86_64
+tt-tf_b-linux,tf_b,exvivo_strip,orig,0,17,10639,no,11297,NA,x86_64
+tt-tf_b-linux,tf_b,exvivo_strip,hidegpu,0,13,10575,no,11297,NA,x86_64
