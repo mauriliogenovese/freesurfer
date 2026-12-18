@@ -1,0 +1,18 @@
+RuntimeWarning: invalid value encountered in divide
+RuntimeWarning: invalid value encountered in divide
+      369.41 real       644.07 user        53.44 sys
+          5334745088  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            14289190  page reclaims
+               14618  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               78046  voluntary context switches
+              716179  involuntary context switches
+         17192646656  peak memory footprint
