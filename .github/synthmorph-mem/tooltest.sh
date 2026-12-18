@@ -30,6 +30,18 @@ T=${TT_THREADS:-$ncpu}
 
 log() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$out/steps.log"; }
 
+# On a 16 GB Linux runner a tool at ~15 GB starves the runner agent ("lost communication").
+# Run everything below in a cgroup capped at TT_CGROUP_GB of RAM: beyond that it swaps.
+if [ "$(uname)" = Linux ] && [ -n "${TT_CGROUP_GB:-}" ] && [ -f /sys/fs/cgroup/cgroup.controllers ]; then
+    cg=/sys/fs/cgroup/tooltest
+    if sudo mkdir -p $cg && echo "${TT_CGROUP_GB}G" | sudo tee $cg/memory.max >/dev/null \
+            && echo $$ | sudo tee $cg/cgroup.procs >/dev/null; then
+        log "cgroup $cg: memory.max $(cat $cg/memory.max), swap.max $(cat $cg/memory.swap.max 2>/dev/null)"
+    else
+        log "cgroup setup failed, running without RAM cap"
+    fi
+fi
+
 # ------------------------------------------------------------------ install
 fs=$work/freesurfer-8.2.0   # the updates script requires "8.2.0" in the path
 install_fs() {

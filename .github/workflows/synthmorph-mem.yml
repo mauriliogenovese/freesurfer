@@ -30,6 +30,7 @@ jobs:
       FS_VERSION: ${{ inputs.fs_version || '8.1.0' }}
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
+      compare: ${{ steps.m.outputs.compare }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,9 +43,12 @@ jobs:
           sel=${VARIANTS:-$(grep -v '^#' $d/variants.txt)}
           m=$(jq -c --arg sel "$sel" '[.[] | select(.variant as $v | $sel | split("\\s+"; null) | index($v))]' $d/matrix.json)
           echo "matrix=$m" | tee -a "$GITHUB_OUTPUT"
+          # pseudo-variant "compare": only the cross-platform comparison of earlier runs
+          echo "compare=$(echo $sel | grep -qw compare && echo true || echo false)" | tee -a "$GITHUB_OUTPUT"
 
   measure:
     needs: setup
+    if: needs.setup.outputs.matrix != '[]'
     name: ${{ matrix.variant }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: ${{ matrix.timeout || 120 }}
@@ -95,6 +99,7 @@ jobs:
         if: matrix.tooltest
         env:
           TT_MAXMEM_GB: ${{ matrix.maxmem_gb || '40' }}
+          TT_CGROUP_GB: ${{ runner.os == 'Linux' && '13' || '' }}
           TT_TIMEOUT: ${{ matrix.run_timeout || '2700' }}
           TT_CASES: ${{ inputs.models || matrix.cases || '' }}
         run: |
@@ -177,7 +182,7 @@ jobs:
   # Cross-platform comparison of the tool-test outputs (Linux orig vs macOS arm64).
   compare:
     needs: [setup, measure]
-    if: always() && contains(needs.setup.outputs.matrix, 'tooltest')
+    if: always() && (contains(needs.setup.outputs.matrix, 'tooltest') || needs.setup.outputs.compare == 'true')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -188,19 +193,19 @@ jobs:
         with:
           path: art
           pattern: tt-*
-      # Linux reference outputs from another run (ref_run.txt) when this run has none
-      - id: ref
-        run: echo "run=$(grep -v '^#' .github/synthmorph-mem/ref_run.txt 2>/dev/null | head -1)" >>"$GITHUB_OUTPUT"
-      - uses: actions/download-artifact@v4
-        if: steps.ref.outputs.run != ''
-        with:
-          path: art-ref
-          pattern: tt-*-linux
-          run-id: ${{ steps.ref.outputs.run }}
-          github-token: ${{ github.token }}
-      - name: Merge reference artifacts
+      # Outputs of earlier runs (ref_run.txt, one run id per line, first listed wins)
+      # fill the variants this run does not have
+      - name: Artifacts of earlier runs
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          for d in art-ref/*; do [ -d "$d" ] && [ ! -d "art/$(basename "$d")" ] && mv "$d" art/ && echo "reference: $d"; done
+          mkdir -p art
+          for id in $(grep -v '^#' .github/synthmorph-mem/ref_run.txt 2>/dev/null); do
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -p 'tt-*' -D "art-ref/$id" || echo "run $id: download failed"
+            for d in art-ref/$id/*; do
+              [ -d "$d" ] && [ ! -d "art/$(basename "$d")" ] && mv "$d" art/ && echo "from run $id: $(basename "$d")"
+            done
+          done
           ls art
       - name: Compare outputs across platforms
         run: |

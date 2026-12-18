@@ -1,5 +1,5 @@
 # Variants run on push (one per line; see matrix.json). workflow_dispatch can override.
-tt-tf_a-macos-15
-tt-tf_b-macos-15
-tt-torch_a-macos-15
-tt-synthmorph_joint-macos-15
+# "compare" alone reruns only the cross-platform comparison of the runs in ref_run.txt.
+tt-tf_a-linux
+tt-torch_b-linux
+tt-synthmorph_joint-linux
