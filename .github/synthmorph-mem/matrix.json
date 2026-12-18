@@ -484,5 +484,83 @@
   "maxmem_gb": "30",
   "run_timeout": "2700",
   "cases": "synth_surf_cpu"
+ },
+ {
+  "variant": "tt-torch_a-macos-14b",
+  "runner": "macos-14",
+  "label": "tt-torch_a-mac-arm64",
+  "pattern": "darwin_arm64-8.2.0.pkg",
+  "fsarch": "darwin_arm64",
+  "fs_version": "8.2.0",
+  "tooltest": "torch_a",
+  "timeout": 90,
+  "maxmem_gb": "30",
+  "run_timeout": "2700",
+  "cases": "pglands"
+ },
+ {
+  "variant": "tt-torch_a-macos-15b",
+  "runner": "macos-15",
+  "label": "tt-torch_a-mac-arm64",
+  "pattern": "darwin_arm64-8.2.0.pkg",
+  "fsarch": "darwin_arm64",
+  "fs_version": "8.2.0",
+  "tooltest": "torch_a",
+  "timeout": 90,
+  "maxmem_gb": "30",
+  "run_timeout": "2700",
+  "cases": "pglands"
+ },
+ {
+  "variant": "tt-tf_b-macos-14b",
+  "runner": "macos-14",
+  "label": "tt-tf_b-mac-arm64",
+  "pattern": "darwin_arm64-8.2.0.pkg",
+  "fsarch": "darwin_arm64",
+  "fs_version": "8.2.0",
+  "tooltest": "tf_b",
+  "timeout": 120,
+  "maxmem_gb": "30",
+  "run_timeout": "2700",
+  "cases": "claustrum_direct josa"
+ },
+ {
+  "variant": "tt-tf_b-macos-15b",
+  "runner": "macos-15",
+  "label": "tt-tf_b-mac-arm64",
+  "pattern": "darwin_arm64-8.2.0.pkg",
+  "fsarch": "darwin_arm64",
+  "fs_version": "8.2.0",
+  "tooltest": "tf_b",
+  "timeout": 120,
+  "maxmem_gb": "30",
+  "run_timeout": "2700",
+  "cases": "claustrum_direct josa"
+ },
+ {
+  "variant": "tt-tf_a-macos-14b",
+  "runner": "macos-14",
+  "label": "tt-tf_a-mac-arm64",
+  "pattern": "darwin_arm64-8.2.0.pkg",
+  "fsarch": "darwin_arm64",
+  "fs_version": "8.2.0",
+  "tooltest": "tf_a",
+  "timeout": 120,
+  "maxmem_gb": "30",
+  "run_timeout": "2700",
+  "cases": "synth_surf_cpu"
+ },
+ {
+  "variant": "tt-tf_a-macos-15b",
+  "runner": "macos-15",
+  "label": "tt-tf_a-mac-arm64",
+  "pattern": "darwin_arm64-8.2.0.pkg",
+  "fsarch": "darwin_arm64",
+  "fs_version": "8.2.0",
+  "tooltest": "tf_a",
+  "timeout": 120,
+  "maxmem_gb": "30",
+  "run_timeout": "2700",
+  "cases": "synth_surf_cpu"
  }
 ]
