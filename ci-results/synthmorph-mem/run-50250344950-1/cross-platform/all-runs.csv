@@ -1,0 +1,16 @@
+tt-torch_a-linux,torch_a,synthstrip,orig,0,22,5634,no,5772,NA,x86_64
+tt-torch_a-linux,torch_a,synthstrip,patched,0,19,5737,no,5776,NA,x86_64
+tt-torch_a-linux,torch_a,synthstrip,nomkldnn,0,74,4453,no,5051,NA,x86_64
+tt-torch_a-linux,torch_a,synthstrip,orignomkldnn,1,302,15156,no,15163,NA,x86_64
+tt-torch_a-linux,torch_a,pglands,orig,0,7,478,no,1171,NA,x86_64
+tt-torch_a-linux,torch_a,pglands,patched,0,5,1114,no,1213,NA,x86_64
+tt-torch_a-linux,torch_a,pglands,nomkldnn,0,10,2725,no,3223,NA,x86_64
+tt-torch_a-linux,torch_a,pglands,orignomkldnn,0,9,3228,no,3226,NA,x86_64
+tt-torch_a-linux,torch_a,topofit_estimate_wm,orig,0,43,4300,no,6053,NA,x86_64
+tt-torch_a-linux,torch_a,topofit_estimate_wm,patched,0,44,4142,no,6020,NA,x86_64
+tt-torch_a-linux,torch_a,topofit_estimate_wm,nomkldnn,0,51,4071,no,5039,NA,x86_64
+tt-torch_a-linux,torch_a,topofit_estimate_wm,orignomkldnn,0,672,15148,no,15165,NA,x86_64
+tt-torch_a-linux,torch_a,dsurffe_topofit,orig,0,40,5582,no,7860,NA,x86_64
+tt-torch_a-linux,torch_a,dsurffe_topofit,patched,0,37,5502,no,7899,NA,x86_64
+tt-torch_a-linux,torch_a,dsurffe_topofit,nomkldnn,0,52,6568,no,6566,NA,x86_64
+tt-torch_a-linux,torch_a,dsurffe_topofit,orignomkldnn,0,238,15157,no,15172,NA,x86_64
