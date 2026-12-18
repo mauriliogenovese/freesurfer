@@ -33,9 +33,13 @@ log() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$out/steps.log"; }
 # ------------------------------------------------------------------ install
 fs=$work/freesurfer-8.2.0   # the updates script requires "8.2.0" in the path
 install_fs() {
-    curl -fsSL --retry 5 "$base/" | grep -oE 'href="[^"]+"' | sed 's/href="//; s/"$//' >"$work/files.txt"
-    local file
-    file=$(grep -E "$pattern" "$work/files.txt" | head -1)
+    local file= i
+    for i in 1 2 3 4 5 6; do
+        curl -fsSL --retry 5 --retry-all-errors "$base/" | grep -oE 'href="[^"]+"' | sed 's/href="//; s/"$//' >"$work/files.txt"
+        file=$(grep -E "$pattern" "$work/files.txt" | head -1)
+        [ -n "$file" ] && break
+        log "index of $base/ not usable (attempt $i), retrying"; sleep 30
+    done
     [ -n "$file" ] || { log "no package matching $pattern"; exit 1; }
     log "downloading $base/$file"
     local x=$work/x; mkdir -p "$x"
@@ -252,6 +256,7 @@ run_one() {  # run_one <case> <variant> <command template>
         patched) H=$shadow ;;
         nomkldnn) H=$shadow; site=$work/site/nomkldnn ;;
         hidegpu) site=$work/site/hidegpu ;;
+        orignomkldnn) site=$work/site/nomkldnn ;;
     esac
     local o=$out/outputs/$c/$v; mkdir -p "$o"
     local cmd=${tmpl//\{H\}/$H}; cmd=${cmd//\{O\}/$o}
@@ -314,7 +319,7 @@ echo "case,a,b,file,kind,metric,value" >"$out/compare.csv"
     if [ -n "${TT_CASES:-}" ] && ! echo " $TT_CASES " | grep -q " $c "; then continue; fi
     if [ -z "$variants" ]; then
         variants="orig patched"
-        [ "$kind" = torch ] && [ "$os" = Linux ] && variants="orig patched nomkldnn"
+        [ "$kind" = torch ] && [ "$os" = Linux ] && variants="orig patched nomkldnn orignomkldnn"
     fi
     for v in $variants; do run_one "$c" "$v" "$tmpl" </dev/null; done
     for v in $variants; do [ "$v" = orig ] || compare "$c" orig "$v"; done

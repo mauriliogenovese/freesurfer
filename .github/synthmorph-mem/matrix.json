@@ -1,7 +1,7 @@
 [
  {
   "variant": "tt-tf_a-linux",
-  "runner": "ubuntu-latest",
+  "runner": "ubuntu-24.04",
   "label": "tt-tf_a-linux",
   "pattern": "ubuntu24-8.2.0_amd64.deb",
   "fsarch": "linux_x86_64",
@@ -36,7 +36,7 @@
  },
  {
   "variant": "tt-tf_b-linux",
-  "runner": "ubuntu-latest",
+  "runner": "ubuntu-24.04",
   "label": "tt-tf_b-linux",
   "pattern": "ubuntu24-8.2.0_amd64.deb",
   "fsarch": "linux_x86_64",
@@ -71,7 +71,7 @@
  },
  {
   "variant": "tt-synthmorph_joint-linux",
-  "runner": "ubuntu-latest",
+  "runner": "ubuntu-24.04",
   "label": "tt-synthmorph_joint-linux",
   "pattern": "ubuntu24-8.2.0_amd64.deb",
   "fsarch": "linux_x86_64",
@@ -106,7 +106,7 @@
  },
  {
   "variant": "tt-torch_a-linux",
-  "runner": "ubuntu-latest",
+  "runner": "ubuntu-24.04",
   "label": "tt-torch_a-linux",
   "pattern": "ubuntu24-8.2.0_amd64.deb",
   "fsarch": "linux_x86_64",
@@ -141,7 +141,7 @@
  },
  {
   "variant": "tt-torch_b-linux",
-  "runner": "ubuntu-latest",
+  "runner": "ubuntu-24.04",
   "label": "tt-torch_b-linux",
   "pattern": "ubuntu24-8.2.0_amd64.deb",
   "fsarch": "linux_x86_64",

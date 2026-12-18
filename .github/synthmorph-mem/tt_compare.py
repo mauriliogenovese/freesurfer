@@ -89,12 +89,11 @@ for f in sorted(files):
         if f.endswith(('.mgz', '.nii', '.nii.gz', '.mgh')):
             compare_volume(f, load_volume(pa), load_volume(pb))
             continue
-        if '.' not in os.path.basename(f) or os.path.basename(f).startswith(('lh.', 'rh.')):
-            try:
-                compare_surface(f, pa, pb)
-                continue
-            except Exception:
-                pass
+        try:  # FreeSurfer surface (lh.white, *.srf, ...)?
+            compare_surface(f, pa, pb)
+            continue
+        except Exception:
+            pass
         with open(pa, 'rb') as x, open(pb, 'rb') as y:
             emit(f, 'bytes', 'identical', x.read() == y.read())
     except Exception as e:
