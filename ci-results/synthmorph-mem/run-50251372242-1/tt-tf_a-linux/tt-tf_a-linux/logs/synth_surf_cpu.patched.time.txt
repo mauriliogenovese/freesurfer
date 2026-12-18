@@ -1,0 +1,31 @@
+2026-12-18 08:15:11.568586: I tensorflow/core/util/port.cc:110] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-18 08:15:11.570591: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-18 08:15:11.609771: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-18 08:15:11.610244: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-18 08:15:12.190147: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+/home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/scripts/mri_synth_surf.py:13: DeprecationWarning: Please use `distance_transform_edt` from the `scipy.ndimage` namespace, the `scipy.ndimage.morphology` namespace is deprecated.
+  from scipy.ndimage.morphology import distance_transform_edt
+	Command being timed: "bash -c mkdir -p /home/runner/work/freesurfer/freesurfer/out/tt-tf_a-linux/outputs/synth_surf_cpu/patched/transforms && /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/fspython /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/scripts/mri_synth_surf.py --subject_mri_dir /home/runner/work/freesurfer/freesurfer/out/tt-tf_a-linux/outputs/synth_surf_cpu/patched --input_image /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/orig.mgz --input_synthseg /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/aparc+aseg.mgz --model_file /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/models/synthsurf_v10_230420.h5 --cpu --threads 4 --pad 5"
+	User time (seconds): 122.94
+	System time (seconds): 17.39
+	Percent of CPU this job got: 107%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:10.64
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 13469768
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 48922
+	Minor (reclaiming a frame) page faults: 3897992
+	Voluntary context switches: 56905
+	Involuntary context switches: 20544
+	Swaps: 0
+	File system inputs: 714152
+	File system outputs: 1091936
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

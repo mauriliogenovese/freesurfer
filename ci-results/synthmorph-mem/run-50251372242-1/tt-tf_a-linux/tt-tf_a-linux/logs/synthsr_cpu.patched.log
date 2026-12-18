@@ -1,0 +1,43 @@
+using CPU, hiding all CUDA_VISIBLE_DEVICES
+Using general model from January 2023 (version 2)
+/home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/models/synthsr_v20_230130.h5
+using 4 threads
+predicting 1/1
+Prediction without flipping
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 17s 17s/step
+Prediction with flipping
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 16s 16s/step
+
+prediction  saved in: /home/runner/work/freesurfer/freesurfer/out/tt-tf_a-linux/outputs/synthsr_cpu/patched/sr.mgz
+
+If you use this tool in a publication, please cite:
+
+
+Joint super-resolution and synthesis of 1 mm isotropic MP-RAGE volumes from clinical 
+MRI exams with scans of different orientation, resolution and contrast
+JE Iglesias, B Billot, Y Balbastre, A Tabari, J Conklin, RG Gonzalez, DC Alexander,
+P Golland, BL Edlow, B Fischl, for the ADNI
+NeuroImage, 118206 (2021)
+
+
+
+SynthSR: a public AI tool to turn heterogeneous clinical brain scans into 
+high-resolution T1-weighted images for 3D morphometry
+JE Iglesias, B Billot, Y Balbastre, C Magdamo, S Arnold, S Das, B Edlow, D Alexander,
+P Golland, B Fischl
+Science Advances, 9(5), eadd3607 (2023)
+
+
+
+If you use the low-field (Hyperfine) version, please cite also:
+
+
+
+Quantitative Brain Morphometry of Portable Low-Field-Strength MRI Using 
+Super-Resolution Machine Learning
+JE Iglesias, R Schleicher, S Laguna, B Billot, P Schaefer, B McKaig, JN Goldstein, 
+KN Sheth, MS Rosen, WT Kimberly
+Radiology, 220522 (2022)
+
+
+

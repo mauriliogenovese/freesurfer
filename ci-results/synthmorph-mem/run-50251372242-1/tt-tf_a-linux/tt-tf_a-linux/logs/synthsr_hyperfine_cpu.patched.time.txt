@@ -1,0 +1,23 @@
+	Command being timed: "bash -c /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_synthsr_hyperfine --t1 /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz --t2 /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-002.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-tf_a-linux/outputs/synthsr_hyperfine_cpu/patched/sr.mgz --cpu --threads 4"
+	User time (seconds): 68.40
+	System time (seconds): 8.71
+	Percent of CPU this job got: 242%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:31.74
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 11442616
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2791481
+	Voluntary context switches: 4011
+	Involuntary context switches: 3798
+	Swaps: 0
+	File system inputs: 112
+	File system outputs: 70720
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
