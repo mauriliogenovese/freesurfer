@@ -1,0 +1,13 @@
+group,case,variant,exit,seconds,peak_mem_mb,killed,time_maxrss_mb,time_peak_footprint_mb,machine
+torch_a,synthstrip,orig,0,24,5678,no,5771,NA,x86_64
+torch_a,synthstrip,patched,0,21,5721,no,5772,NA,x86_64
+torch_a,synthstrip,nomkldnn,0,87,4456,no,5043,NA,x86_64
+torch_a,pglands,orig,0,5,644,no,1195,NA,x86_64
+torch_a,pglands,patched,0,5,602,no,1155,NA,x86_64
+torch_a,pglands,nomkldnn,0,11,3233,no,3231,NA,x86_64
+torch_a,topofit_estimate_wm,orig,0,48,6099,no,6097,NA,x86_64
+torch_a,topofit_estimate_wm,patched,0,47,5259,no,6026,NA,x86_64
+torch_a,topofit_estimate_wm,nomkldnn,0,58,4590,no,4905,NA,x86_64
+torch_a,dsurffe_topofit,orig,0,45,7855,no,7868,NA,x86_64
+torch_a,dsurffe_topofit,patched,0,44,5257,no,7901,NA,x86_64
+torch_a,dsurffe_topofit,nomkldnn,0,60,5515,no,6473,NA,x86_64

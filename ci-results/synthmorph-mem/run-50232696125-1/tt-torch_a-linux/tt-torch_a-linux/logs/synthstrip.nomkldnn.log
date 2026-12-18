@@ -1,0 +1,17 @@
+fspython local path #@# ======================================
+fspython PYTHONPATH /home/runner/work/_temp/tt/site/nomkldnn:/home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages
+Configuring model on the CPU
+Running SynthStrip model version 1
+Input image read from: /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz
+Processing frame (of 1): 1 done
+Binary brain mask saved to: /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/synthstrip/nomkldnn/mask.mgz
+
+If you use SynthStrip in your analysis, please cite:
+----------------------------------------------------
+SynthStrip: Skull-Stripping for Any Brain Image
+A Hoopes, JS Mora, AV Dalca, B Fischl, M Hoffmann
+NeuroImage 206 (2022), 119474
+https://doi.org/10.1016/j.neuroimage.2022.119474
+
+Website: https://synthstrip.io
+

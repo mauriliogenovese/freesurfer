@@ -1,0 +1,70 @@
+[05:30:43] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.2.0/freesurfer_ubuntu24-8.2.0_amd64.deb
+[05:33:34] installed freesurfer-linux-ubuntu24_x86_64-8.2.0-20260314-d932c45 at /home/runner/work/_temp/tt/freesurfer-8.2.0; 11G
+[05:33:34] updates (fs820_updates.sh): exit 1; 0 files processed
+*** Error: machine with OS identity = ""Ubuntu 26.04.1 LTS"" is unrecognized - exiting.
+[05:33:35] shadow tree ready; patched files: 17 (patch rc 0)
+[05:33:46] inputs: inputs ok
+[05:33:46] run synthstrip/orig: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_synthstrip -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -m /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/synthstrip/orig/mask.mgz -t 4
+NeuroImage 206 (2022), 119474
+https://doi.org/10.1016/j.neuroimage.2022.119474
+
+Website: https://synthstrip.io
+
+[05:34:10] run synthstrip/patched: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_synthstrip -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -m /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/synthstrip/patched/mask.mgz -t 4
+NeuroImage 206 (2022), 119474
+https://doi.org/10.1016/j.neuroimage.2022.119474
+
+Website: https://synthstrip.io
+
+[05:34:31] run synthstrip/nomkldnn: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_synthstrip -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -m /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/synthstrip/nomkldnn/mask.mgz -t 4
+NeuroImage 206 (2022), 119474
+https://doi.org/10.1016/j.neuroimage.2022.119474
+
+Website: https://synthstrip.io
+
+[05:35:59] run pglands/orig: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_pglands_seg -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -o /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/pglands/orig/pglands.mgz --center_crop
+Performing pglands segmentation of /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz
+Segmentation complete! saving output as /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/pglands/orig/pglands.mgz
+[05:36:04] run pglands/patched: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_pglands_seg -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -o /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/pglands/patched/pglands.mgz --center_crop
+Performing pglands segmentation of /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz
+Segmentation complete! saving output as /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/pglands/patched/pglands.mgz
+[05:36:09] run pglands/nomkldnn: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_pglands_seg -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -o /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/pglands/nomkldnn/pglands.mgz --center_crop
+fspython local path #@# ======================================
+fspython PYTHONPATH /home/runner/work/_temp/tt/site/nomkldnn:/home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages
+Performing pglands segmentation of /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz
+Segmentation complete! saving output as /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/pglands/nomkldnn/pglands.mgz
+[05:36:22] run topofit_estimate_wm/orig: cp -R /home/runner/work/_temp/tt/inputs/sd /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/orig/sd && /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mris_estimate_wm -s fsavg -d /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/orig/sd --hemi lh
+Configuring model on the CPU
+Using subject volume norm.mgz
+/home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/orig/sd/fsavg/mri/norm.mgz
+Wrote surface to: /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/orig/sd/fsavg/surf/lh.white.topofit
+[05:37:10] run topofit_estimate_wm/patched: cp -R /home/runner/work/_temp/tt/inputs/sd /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/patched/sd && /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mris_estimate_wm -s fsavg -d /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/patched/sd --hemi lh
+Configuring model on the CPU
+Using subject volume norm.mgz
+/home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/patched/sd/fsavg/mri/norm.mgz
+Wrote surface to: /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/patched/sd/fsavg/surf/lh.white.topofit
+[05:37:57] run topofit_estimate_wm/nomkldnn: cp -R /home/runner/work/_temp/tt/inputs/sd /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/nomkldnn/sd && /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mris_estimate_wm -s fsavg -d /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/nomkldnn/sd --hemi lh
+fspython PYTHONPATH /home/runner/work/_temp/tt/site/nomkldnn:/home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages
+Configuring model on the CPU
+Using subject volume norm.mgz
+/home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/nomkldnn/sd/fsavg/mri/norm.mgz
+Wrote surface to: /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/nomkldnn/sd/fsavg/surf/lh.white.topofit
+[05:39:03] run dsurffe_topofit/orig: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/dsurffe fit-cortex --image /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/brain.mgz --outdir /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/dsurffe_topofit/orig --io si --cpu --threads 4 --hemi lh
+Processing input image /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/brain.mgz
+If you use this tool in your analysis, please cite:
+Hoopes et al. "TopoFit: Rapid Reconstruction of Topologically-Correct Cortical Surfaces" MIDL (2022)
+deepsurfer VmPeak 9174116
+ds frontend finished
+[05:39:48] run dsurffe_topofit/patched: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/dsurffe fit-cortex --image /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/brain.mgz --outdir /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/dsurffe_topofit/patched --io si --cpu --threads 4 --hemi lh
+Processing input image /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/brain.mgz
+If you use this tool in your analysis, please cite:
+Hoopes et al. "TopoFit: Rapid Reconstruction of Topologically-Correct Cortical Surfaces" MIDL (2022)
+deepsurfer VmPeak 9208172
+ds frontend finished
+[05:40:32] run dsurffe_topofit/nomkldnn: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/dsurffe fit-cortex --image /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/brain.mgz --outdir /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/dsurffe_topofit/nomkldnn --io si --cpu --threads 4 --hemi lh
+Processing input image /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/brain.mgz
+If you use this tool in your analysis, please cite:
+Hoopes et al. "TopoFit: Rapid Reconstruction of Topologically-Correct Cortical Surfaces" MIDL (2022)
+deepsurfer VmPeak 7705940
+ds frontend finished
+[05:41:32] done
