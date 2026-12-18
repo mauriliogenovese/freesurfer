@@ -1,0 +1,2 @@
+group,case,variant,exit,seconds,peak_mem_mb,killed,time_maxrss_mb,time_peak_footprint_mb,machine
+torch_b,wmh_synthseg,orig,137,1006,13143,no,13145,NA,x86_64
