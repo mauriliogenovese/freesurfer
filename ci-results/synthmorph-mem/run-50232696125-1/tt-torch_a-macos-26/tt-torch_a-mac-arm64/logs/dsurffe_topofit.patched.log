@@ -1,0 +1,7 @@
+starting ds frontend
+Reconstructing only the right hemisphere
+Using device cpu and 3 cpu threads
+Processing input image /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/brain.mgz
+If you use this tool in your analysis, please cite:
+Hoopes et al. "TopoFit: Rapid Reconstruction of Topologically-Correct Cortical Surfaces" MIDL (2022)
+ds frontend finished

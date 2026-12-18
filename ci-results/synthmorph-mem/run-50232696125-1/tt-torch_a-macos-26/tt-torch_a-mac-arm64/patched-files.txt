@@ -1,0 +1,17 @@
+python/scripts/dsurffe
+python/scripts/mri_easyatlas
+python/scripts/mri_easyreg
+python/scripts/mri_pglands_seg
+python/scripts/mri_sclimbic_seg
+python/scripts/mri_segment_hypothalamic_subunits
+python/scripts/mri_segment_thalamic_nuclei_dti_cnn
+python/scripts/mri_synth_surf.py
+python/scripts/mri_synthseg
+python/scripts/mri_synthsr
+python/scripts/mri_synthsr_hyperfine
+python/scripts/mri_synthstrip
+python/scripts/mris_estimate_wm
+python/packages/recon-any/inference.py
+python/packages/synthmorph/registration.py
+python/packages/WMHSynthSeg/inference.py
+python/packages/SuperSynth/scripts/inference.py

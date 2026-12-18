@@ -1,0 +1,4 @@
+Configuring model on the CPU
+Using subject volume norm.mgz
+/Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/topofit_estimate_wm/orig/sd/fsavg/mri/norm.mgz
+Wrote surface to: /Users/runner/work/freesurfer/freesurfer/out/tt-torch_a-mac-arm64/outputs/topofit_estimate_wm/orig/sd/fsavg/surf/lh.white.topofit

@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_pglands_seg", line 1398, in <module>
+    main()
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_pglands_seg", line 55, in main
+    parser = _define_args(parser)
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_pglands_seg", line 159, in _define_args
+    default_path = os.path.join(
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/bin/../miniconda3_apple_dist/py3_8_13/lib/python3.8/posixpath.py", line 76, in join
+    a = os.fspath(a)
+TypeError: expected str, bytes or os.PathLike object, not NoneType
+        1.88 real         1.82 user         0.24 sys
+           233537536  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               25062  page reclaims
+                1019  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1943  voluntary context switches
+                1546  involuntary context switches
+           166120128  peak memory footprint
