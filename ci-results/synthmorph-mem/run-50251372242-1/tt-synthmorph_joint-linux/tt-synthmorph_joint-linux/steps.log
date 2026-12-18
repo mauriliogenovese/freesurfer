@@ -1,0 +1,42 @@
+[07:50:20] cgroup /sys/fs/cgroup/tooltest: memory.max 13958643712, swap.max max
+[07:50:20] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.2.0/freesurfer_ubuntu24-8.2.0_amd64.deb
+[07:54:41] installed freesurfer-linux-ubuntu24_x86_64-8.2.0-20260314-d932c45 at /home/runner/work/_temp/tt/freesurfer-8.2.0; 11G
+[07:54:44] updates (fs820_updates.sh): exit 1; 11 files processed
+-------- Processing ./python/packages/SuperSynth/scripts/inference.py --------
+Remarks for this update: Reinstating logic that was unintentionally dropped during refactor
+-------- Processing ./python/lib/python3.8/site-packages/samseg/gems/gemsbindings.cpython-38-x86_64-linux-gnu.so --------
+Remarks for this update: add gemsbindings.cpython python 3.8 library
+-------- Processing ./bin/mri_glmfit --------
+Remarks for this update: Re-added Logan KM
+-------- Processing ./bin/mri_histo_atlas_segment_fireants --------
+Remarks for this update: Updated citations in mri_histo_atlas_segment_fireants
+-------- Processing ./bin/segmentHA_T2.sh --------
+Remarks for this update: Fix typos in segmentHA_T2.sh
+-------- Processing ./bin/mri_tumorsynth --------
+Remarks for this update: Fixing the problems with i++ exit status that was incompatible with set -e
+-------- Processing ./bin/create_nnUNet_v1.7_env.sh --------
+Remarks for this update: Upgrade python version to 3.9 to allow nnUnet installation for mri_tumorsynth
+-------- Processing ./bin/SegmentAAN.sh --------
+Remarks for this update: Print right path of output in SegmentAAN.sh
+-------- Processing ./bin/recon-all --------
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+-------- Processing ./bin/mri_dualperm --------
+Remarks for this update: Added MaxDV to mri_dualperm command.
+-------- Processing ./bin/rca-surfreg --------
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+[07:55:08] tcsh: /usr/bin/tcsh
+[07:55:09] shadow tree ready; patched files: 17 (patch rc 0)
+[07:55:18] inputs: inputs ok
+[07:55:18] run synthmorph_joint/orig: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_synthmorph register -m joint -o /home/runner/work/freesurfer/freesurfer/out/tt-synthmorph_joint-linux/outputs/synthmorph_joint/orig/moved.mgz /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz /home/runner/work/_temp/tt/freesurfer-8.2.0/average/mni305.cor.mgz -j 4
+Hoffmann M, Hoopes A, Greve DN, Fischl B*, Dalca AV* (*equal contribution)
+Imaging Neuroscience, 2, 1-33, 2024
+https://doi.org/10.1162/imag_a_00197
+
+Website: https://synthmorph.io
+[08:00:07] run synthmorph_joint/patched: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_synthmorph register -m joint -o /home/runner/work/freesurfer/freesurfer/out/tt-synthmorph_joint-linux/outputs/synthmorph_joint/patched/moved.mgz /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz /home/runner/work/_temp/tt/freesurfer-8.2.0/average/mni305.cor.mgz -j 4
+Hoffmann M, Hoopes A, Greve DN, Fischl B*, Dalca AV* (*equal contribution)
+Imaging Neuroscience, 2, 1-33, 2024
+https://doi.org/10.1162/imag_a_00197
+
+Website: https://synthmorph.io
+[08:04:54] done
