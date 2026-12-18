@@ -33,7 +33,14 @@ def compare_volume(f, a, b):
     if a.shape != b.shape:
         emit(f, 'volume', 'shape_mismatch', f'{a.shape} vs {b.shape}')
         return
-    if np.issubdtype(a.dtype, np.integer) and np.issubdtype(b.dtype, np.integer):
+    def is_labels(x):
+        if np.issubdtype(x.dtype, np.integer):
+            return True
+        # label maps saved as float (e.g. mri_synthseg)
+        return bool(np.all(np.mod(x[::3, ::3, ::3], 1) == 0)) and np.unique(x[::3, ::3, ::3]).size < 2000
+
+    if is_labels(a) and is_labels(b):
+        a, b = a.astype(np.int64), b.astype(np.int64)
         emit(f, 'labels', 'frac_equal', float(np.mean(a == b)))
         labels = np.union1d(np.unique(a), np.unique(b))
         labels = labels[labels != 0]

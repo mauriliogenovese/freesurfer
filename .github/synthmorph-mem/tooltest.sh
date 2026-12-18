@@ -180,7 +180,7 @@ synthseg_parc_robust_cpu|tf||{H}/bin/mri_synthseg --i $S1 --o {O}/seg.mgz --parc
 synthsr_cpu|tf||{H}/bin/mri_synthsr --i $S1 --o {O}/sr.mgz --cpu --threads $T
 synthsr_default|tf|orig|{H}/bin/mri_synthsr --i $S1 --o {O}/sr.mgz --threads $T
 synthsr_hyperfine_cpu|tf||{H}/bin/mri_synthsr_hyperfine --t1 $S1 --t2 $S2 --o {O}/sr.mgz --cpu --threads $T
-synth_surf_cpu|tf||{H}/bin/fspython {H}/python/scripts/mri_synth_surf.py --subject_mri_dir {O} --input_image $FSA/mri/orig.mgz --input_synthseg $FSA/mri/aparc+aseg.mgz --model_file {H}/models/synthsurf_v10_230420.h5 --cpu --threads $T --pad 5
+synth_surf_cpu|tf||mkdir -p {O}/transforms && {H}/bin/fspython {H}/python/scripts/mri_synth_surf.py --subject_mri_dir {O} --input_image $FSA/mri/orig.mgz --input_synthseg $FSA/mri/aparc+aseg.mgz --model_file {H}/models/synthsurf_v10_230420.h5 --cpu --threads $T --pad 5
 EOF
 }
 cases_tf_b() {

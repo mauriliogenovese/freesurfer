@@ -181,11 +181,27 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: art
+          pattern: tt-*
+      # Linux reference outputs from another run (ref_run.txt) when this run has none
+      - id: ref
+        run: echo "run=$(grep -v '^#' .github/synthmorph-mem/ref_run.txt 2>/dev/null | head -1)" >>"$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: steps.ref.outputs.run != ''
+        with:
+          path: art-ref
+          pattern: tt-*-linux
+          run-id: ${{ steps.ref.outputs.run }}
+          github-token: ${{ github.token }}
+      - name: Merge reference artifacts
+        run: |
+          for d in art-ref/*; do [ -d "$d" ] && [ ! -d "art/$(basename "$d")" ] && mv "$d" art/ && echo "reference: $d"; done
+          ls art
       - name: Compare outputs across platforms
         run: |
           pip install -q nibabel numpy

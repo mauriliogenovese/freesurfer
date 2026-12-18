@@ -1,7 +1,1 @@
 # Variants run on push (one per line; see matrix.json). workflow_dispatch can override.
-# (macOS tt-* jobs of run 50232696125 are still queued/running; rerun only Linux here)
-tt-tf_a-linux
-tt-tf_b-linux
-tt-synthmorph_joint-linux
-tt-torch_a-linux
-tt-torch_b-linux
