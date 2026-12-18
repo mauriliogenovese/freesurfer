@@ -7,9 +7,14 @@ set -uo pipefail
 base=$1; pattern=$2
 out=$(mkdir -p "$3" && cd "$3" && pwd)
 work=${RUNNER_TEMP:-/tmp}/invwork; mkdir -p "$work"
-curl -fsSL --retry 5 "$base/" -o "$work/index.html"
+curl -fsSL --retry 5 "$base/" -o "$work/index.html" || echo "cannot fetch $base/" | tee -a "$out/summary.txt"
+cp "$work/index.html" "$out/index.html" 2>/dev/null
+# versions available on the distribution server
+curl -fsSL --retry 5 "$(dirname "$base")/" | grep -oE 'href="[^"]+"' | sed 's/href="//; s/"$//' >"$out/dist-versions.txt"
+grep -oE 'href="[^"]+"' "$work/index.html" | sed 's/href="//; s/"$//' >"$out/package-files.txt"
 file=$(grep -oE 'href="[^"]+"' "$work/index.html" | sed 's/href="//; s/"$//' | grep -E "$pattern" | grep -E '\.tar\.gz$' | head -1)
-echo "package: $file" | tee "$out/summary.txt"
+echo "package: $file" | tee -a "$out/summary.txt"
+[ -n "$file" ] || { echo "no package matching $pattern"; exit 0; }
 members=('*/python/scripts/*' '*/python/packages/fspylegacy/*' '*/python/packages/WMHSynthSeg/*.py'
          '*/python/packages/recon-any/*.py' '*/python/packages/SuperSynth/*.py' '*/python/packages/synthmorph/*.py'
          '*/python/packages/3d_photo_recon/scripts/*.py' '*/python/packages/ERC_bayesian_segmentation/scripts/*.py'
