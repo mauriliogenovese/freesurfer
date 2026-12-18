@@ -110,3 +110,51 @@ Misure in `ci-results/synthmorph-mem/README.md` (sezioni "mri_synthstrip" e "Con
   - Linux senza oneDNN a 192³: 70 s e 3,1 GB contro 766 s e oltre 15 GB.
 - Da fare eventualmente: un test vero su un Mac M-series fisico; confronto con l'originale su arm64 su una macchina con molta RAM; decidere se proporre il fix upstream.
 - Note pratiche: `probe.sh` / `conv3d_probe.py` misurano una singola conv. I due job arm64 con la stessa label andavano in conflitto al commit dei risultati: corretto in b5314e8f62 (una cartella per variante). Il torch recente da PyPI rifiuta la GPU paravirtuale dei runner, quindi MPS con torch nuovo non è testabile in CI. surfa 0.6.3 non funziona con numpy 2.x.
+
+## Aggiornamento: altri tool di FreeSurfer con gli stessi problemi (analisi del codice)
+
+**Stato: solo analisi statica del sorgente, nessuna misura.** Le stime di memoria usano la formula già verificata per synthstrip (buffer vol2col di `slow_conv3d` = 27 · canali in ingresso · voxel · 4 B) e vanno confermate in CI. I due problemi sono indipendenti:
+
+- **A. TensorFlow + Metal**: `tensorflow-metal` registra la GPU e le opzioni "CPU" dei tool toccano solo `CUDA_VISIBLE_DEVICES`, che Metal ignora (come synthmorph/synthseg).
+- **B. PyTorch senza oneDNN**: su macOS arm64 `conv3d` su CPU usa `slow_conv3d` e alloca il buffer vol2col completo (come synthstrip). Nessun tool PyTorch di FS usa MPS (scelgono solo `cuda` o `cpu`), quindi su Mac girano tutti su CPU e quindi su questo percorso.
+
+### A. Tool TensorFlow che su arm64 finiscono su Metal
+
+| tool | controllo GPU nel codice | input della rete | rischio |
+|---|---|---|---|
+| `mri_synthsr`, `mri_synthsr_hyperfine` (`mri_synthsr/`) | `--cpu` → solo `CUDA_VISIBLE_DEVICES='-1'` (riga ~74); default GPU | volume intero a 1 mm, UNet 24 feature, 5 livelli (come synthseg) | **alto** (stesso schema di synthseg, che va in OOM) |
+| `mri_synth_surf.py` (`recon_all_clinical/python/`) | `--cpu` → solo CUDA (riga ~67) | volume intero, UNet 24 feature, `feat_mult=2` | **alto** |
+| `mri_easyreg`, `mri_easyatlas` (`mri_easyreg/`) | `CUDA_VISIBLE_DEVICES='-1'` **fisso** all'import (riga 13): il tool vuole girare *sempre* su CPU, ma su Mac usa Metal | segmentazione tipo SynthSeg su volume intero (`min_pad=128`) + registrazione voxelmorph con 256 feature | **alto** |
+| `mri_segment_hypothalamic_subunits` | `--cpu` → solo CUDA (riga ~98) | crop 184³ di default, UNet 24 feature | medio |
+| `mri_sclimbic_seg` | `--cuda-device`; senza, imposta solo `CUDA_VISIBLE_DEVICES='-1'` (righe 141-150) | 160³ (`--fov`) | medio |
+| `mri_segment_thalamic_nuclei_dti_cnn` | `--cpu` → solo CUDA (riga ~89) | crop 128³ | basso-medio |
+| `mris_register_josa` | nessun controllo: usa la GPU se c'è | rete 2D su sfera | basso (memoria), ma gira comunque su Metal |
+| `mri_exvivo_strip`, `mri_exvivo_norm` (`exvivo/`) | senza `--gpu` usa `with tf.device('/cpu:0')` | — | probabilmente **non affetto** (placement esplicito su CPU), da verificare |
+
+`mri_synthseg` e `mri_synthmorph` sono già descritti sopra.
+
+### B. Tool PyTorch con `conv3d` su volumi grandi (CPU senza oneDNN)
+
+| tool | rete / input | stima buffer vol2col per singola conv | rischio |
+|---|---|---|---|
+| `mri_WMHsynthseg` (`mri_WMHsynthseg/WMHSynthSeg/inference.py`) | `unet3d.UNet3D`, `f_maps=64`, volume a 1 mm; `--device cpu` di default. `--crop` limita a 192×224×192 | conv 64→64 a 192×224×192 (8,3 M voxel): **≈57 GB**; la prima conv del decoder (192 canali in ingresso, concat) ≈170 GB | **molto alto** |
+| `recon-any` (`recon_any/recon-any/inference.py`, lanciato da `run_recon-any` con `--cpu`) | `UNet3D`, `f_maps=64`, volume intero | come sopra, decine/centinaia di GB | **molto alto** |
+| `mri_super_synth` (`mri_super_synth/SuperSynth/frugal_models.py`) | conv "a mano" con `torch.nn.functional.conv3d`; nel decoder spezza già i canali a gruppi di 24 per risparmiare memoria (su GPU), ma il vol2col resta su tutto il volume | ≥27·24·N·4 B per conv a piena risoluzione (≈21 GB a 8,3 M voxel), di più per le conv dello skip | **alto** |
+| `mris_estimate_wm` (topofit) | `ImageUnet` (Conv3d), crop 96×144×208 (2,9 M voxel), fino a 64 canali | ≈20 GB | **alto** su Mac da 8-16 GB |
+| `mri_pglands_seg` | `UNet3D` interno, 24 feature, crop 96³ | ≈4-5 GB | medio-basso |
+| `mri_histo_atlas_segment_fireants`, `mri_3d_photo_recon` | solo `conv3d` a 1 canale / depthwise (smoothing, kernel separabili), più una UNet **2D** in photo_recon | buffer ≈ lunghezza kernel × volume | basso (più lenti che pesanti) |
+| `mri_easywarp` | torch solo per interpolazione, nessuna conv | — | non affetto |
+
+### Pipeline che li usano (quindi affette su Apple Silicon)
+
+- **`recon-all`** (v8): `mri_synthstrip` (riga ~1635, già fixato sul branch), `mri_synthseg ... --cpu` se non si usa la GPU (riga ~1654-1656, **OOM su Metal misurato**), `mri_synthsr` senza `--cpu` se `DoSynthSR` (riga ~1535), `fs-synthmorph-reg` → `mri_synthmorph` (righe ~2053; `$gpuopt` in `mri_synthmorph/fs-synthmorph-reg` righe 315 e 406).
+- **`post-recon-all`**: synthstrip, `mri_synthseg --cpu`, `mri_sclimbic_seg`, `mri_segment_hypothalamic_subunits`.
+- **`recon-all-clinical.sh`**: `mri_synthseg --parc --robust --cpu`, `mri_synthsr --cpu`, `mri_synth_surf.py --cpu` (righe ~276, 289, 302): tutti su Metal nonostante `--cpu`.
+- **`rca-rcac-prep`**: `mri_synthseg`, `mri_synthsr --cpu`.
+- `run_recon-any` (B), `mri_entowm_seg`, `mri_mcadura_seg`, `mri_vsinus_seg` (via `mri_sclimbic_seg`), `infant_recon_all`, `fs-eddy`, `epidewarp.fsl` (via `mri_synthstrip`, già fixato).
+
+### Fix proposto, generalizzato
+
+1. **Metal (A)**: invece di correggere tool per tool, aggiungere un helper unico (ad es. in `python/freesurfer`, oppure in surfa/neurite) del tipo `hide_gpus()` che chiama `tf.config.set_visible_devices([], 'GPU')`, e usarlo in tutti i punti in cui oggi si scrive `CUDA_VISIBLE_DEVICES='-1'` (elenco sopra, più synthseg/synthmorph). Per `mri_easyreg`/`mri_easyatlas` va chiamato sempre, visto che il tool è pensato solo per CPU. In alternativa (più drastica) togliere/disattivare `tensorflow-metal` nell'fspython darwin_arm64.
+2. **PyTorch senza oneDNN (B)**: generalizzare `conv3d_slabs` di synthstrip in un modulo condiviso che gestisca kernel k×k×k con stride 1, padding qualunque e `groups`, e applicarlo come patch di `torch.nn.Conv3d.forward` / `F.conv3d` solo quando `x.device.type == 'cpu'` e oneDNN non è disponibile. Così `UNet3D` (WMHSynthSeg, recon-any, pglands), topofit e le conv "a mano" di SuperSynth vengono coperte senza toccare le reti. Le conv 1×1×1 (`conv1` di SuperSynth, testa finale) non hanno il problema.
+3. **Priorità di verifica in CI** (estendere `matrix.json` con nuovi `tool`): `mri_synthsr --cpu` e `recon-all-clinical` (A, alto impatto, stesso schema di synthseg), poi `mri_WMHsynthseg` e `mris_estimate_wm` (B). Su Linux/Intel misurare il riferimento, su arm64 confermare OOM/kill prima e dopo il fix.
