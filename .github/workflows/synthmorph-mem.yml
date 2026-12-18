@@ -47,7 +47,7 @@ jobs:
     needs: setup
     name: ${{ matrix.variant }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 120
+    timeout-minutes: ${{ matrix.timeout || 120 }}
     env:
       FS_VERSION: ${{ inputs.fs_version || matrix.fs_version || '8.1.0' }}
     permissions:
@@ -74,7 +74,7 @@ jobs:
       # Trimmed FreeSurfer tree (fspython + synthmorph weights), one per
       # package. On a miss, run.sh downloads the package.
       - name: Cache FreeSurfer subset
-        if: ${{ !matrix.inventory }}
+        if: ${{ !matrix.inventory && !matrix.tooltest }}
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/fs-${{ matrix.fsarch }}
@@ -91,8 +91,19 @@ jobs:
         if: matrix.inventory
         run: bash .github/synthmorph-mem/inventory.sh "$FS_DIST/$FS_VERSION" '${{ matrix.pattern }}' "out/${{ matrix.label }}"
 
+      - name: Tool test ${{ matrix.tooltest }}
+        if: matrix.tooltest
+        env:
+          TT_MAXMEM_GB: ${{ matrix.maxmem_gb || '40' }}
+          TT_TIMEOUT: ${{ matrix.run_timeout || '2700' }}
+          TT_CASES: ${{ inputs.models || matrix.cases || '' }}
+        run: |
+          df -h .
+          bash .github/synthmorph-mem/tooltest.sh "${{ matrix.tooltest }}" "$FS_DIST/$FS_VERSION" \
+            '${{ matrix.pattern }}' "out/${{ matrix.label }}"
+
       - name: Measure ${{ matrix.label }}
-        if: ${{ !matrix.inventory }}
+        if: ${{ !matrix.inventory && !matrix.tooltest }}
         env:
           # Rosetta 2 hides AVX unless asked; the x86_64 TensorFlow requires it.
           ROSETTA_ADVERTISE_AVX: ${{ matrix.rosetta && '1' || '' }}
@@ -136,7 +147,7 @@ jobs:
             {
               echo "### $(basename $d)"
               echo '```'
-              cat $d/result.csv $d/conv3d.csv $d/runs.csv $d/summary.txt 2>/dev/null || echo "no result"
+              cat $d/result.csv $d/conv3d.csv $d/runs.csv $d/summary.txt $d/compare.csv 2>/dev/null || echo "no result"
               grep -E '^(machine|tensorflow|physical|keras)' $d/tf-info.txt 2>/dev/null || true
               echo '```'
             } >>"$GITHUB_STEP_SUMMARY"
@@ -155,8 +166,38 @@ jobs:
           dest=ci-results/synthmorph-mem/run-${{ github.run_id }}-${{ github.run_attempt }}/${{ matrix.variant }}
           mkdir -p "$dest"
           cp -r out/. "$dest/" 2>/dev/null || true
+          # tool outputs travel as artifacts only
+          find "$dest" -type d -name outputs -prune -exec rm -rf {} + 2>/dev/null || true
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add ci-results
           git commit -qm "synthmorph-mem results: ${{ matrix.variant }} (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 10 + 5)); done
+
+  # Cross-platform comparison of the tool-test outputs (Linux orig vs macOS arm64).
+  compare:
+    needs: [setup, measure]
+    if: always() && contains(needs.setup.outputs.matrix, 'tooltest')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: Compare outputs across platforms
+        run: |
+          pip install -q nibabel numpy
+          bash .github/synthmorph-mem/tt_cross.sh art cross
+      - name: Commit comparison
+        if: always()
+        run: |
+          dest=ci-results/synthmorph-mem/run-${{ github.run_id }}-${{ github.run_attempt }}/cross-platform
+          mkdir -p "$dest" && cp -r cross/. "$dest/" 2>/dev/null || true
+          cat cross/cross.csv >>"$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add ci-results
+          git commit -qm "synthmorph-mem results: cross-platform comparison (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 10 + 5)); done

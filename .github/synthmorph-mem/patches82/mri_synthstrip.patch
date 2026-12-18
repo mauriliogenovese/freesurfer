@@ -1,0 +1,52 @@
+--- python/scripts/mri_synthstrip
++++ python/scripts/mri_synthstrip
+@@ -67,6 +67,35 @@
+ if args.threads is not None:
+     torch.set_num_threads(args.threads)
+ 
++def conv3d_slabs(conv, x, max_bytes=2**30):
++    """Apply a 3x3x3 Conv3d (stride 1, padding 1) to x in slabs along depth.
++
++    Without oneDNN (e.g. PyTorch on macOS arm64), PyTorch computes CPU 3D convolutions
++    with an unfolded (vol2col) copy of the input that takes 27 x channels x voxels x 4
++    bytes, about 29 GB for 16 channels at 256^3. Convolving slabs with a one-voxel halo
++    computes the same values while capping that buffer at about `max_bytes`.
++    """
++    import torch.nn.functional as F
++    assert conv.kernel_size == (3, 3, 3) and conv.stride == (1, 1, 1)
++    assert conv.padding == (1, 1, 1) and conv.dilation == (1, 1, 1) and conv.groups == 1
++    n, c, d, h, w = x.shape
++    step = max(1, int(max_bytes // (27 * c * h * w * x.element_size())))
++    if step >= d:
++        return conv(x)
++
++    out = None
++    for start in range(0, d, step):
++        stop = min(start + step, d)
++        # slab plus one-voxel halo; zero padding only at the volume borders
++        xs = x[:, :, max(start - 1, 0):min(stop + 1, d)]
++        xs = F.pad(xs, (0, 0, 0, 0, int(start == 0), int(stop == d)))
++        ys = F.conv3d(xs, conv.weight, conv.bias, padding=(0, 1, 1))
++        if out is None:
++            out = ys.new_empty((n, ys.shape[1], d, h, w))
++        out[:, :, start:stop] = ys
++    return out
++
++
+ def extend_sdt(sdt, border=1):
+     """Extend SynthStrip's narrow-band signed distance transform (SDT).
+ 
+@@ -237,7 +266,12 @@
+             raise ValueError(f'Unknown activation: {activation}')
+ 
+     def forward(self, x):
+-        out = self.conv(x)
++        # without oneDNN, limit the memory of CPU convolutions (same result)
++        mkldnn = torch.backends.mkldnn.is_available() and torch.backends.mkldnn.enabled
++        if x.device.type == 'cpu' and not mkldnn:
++            out = conv3d_slabs(self.conv, x)
++        else:
++            out = self.conv(x)
+         if self.activation is not None:
+             out = self.activation(out)
+         return out
