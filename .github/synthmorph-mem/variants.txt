@@ -1,6 +1,2 @@
 # Variants run on push (one per line; see matrix.json). workflow_dispatch can override.
-# slabtest-*: mri_synthstrip with slab-wise conv3d vs the original script (bitwise
-# layer test, whole model at 192^3 single-thread, 256^3 memory/time and masks).
-slabtest-linux-x86_64
-slabtest-mac-arm64
-slabtest-mac-arm64-macos-26
+inventory-linux

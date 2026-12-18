@@ -71,6 +71,7 @@ jobs:
       # Trimmed FreeSurfer tree (fspython + synthmorph weights), one per
       # package. On a miss, run.sh downloads the package.
       - name: Cache FreeSurfer subset
+        if: ${{ !matrix.inventory }}
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/fs-${{ matrix.fsarch }}
@@ -83,7 +84,12 @@ jobs:
           path: ${{ runner.temp }}/fs-${{ matrix.fsarch2 }}
           key: fs-subset-${{ env.FS_VERSION }}-${{ matrix.fsarch2 }}-v3
 
+      - name: Inventory of the FreeSurfer package
+        if: matrix.inventory
+        run: bash .github/synthmorph-mem/inventory.sh "$FS_DIST/$FS_VERSION" '${{ matrix.pattern }}' "out/${{ matrix.label }}"
+
       - name: Measure ${{ matrix.label }}
+        if: ${{ !matrix.inventory }}
         env:
           # Rosetta 2 hides AVX unless asked; the x86_64 TensorFlow requires it.
           ROSETTA_ADVERTISE_AVX: ${{ matrix.rosetta && '1' || '' }}
