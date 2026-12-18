@@ -1,0 +1,95 @@
+[11:00:27] cgroup /sys/fs/cgroup/tooltest: memory.high 13958643712, swap.max max
+[11:00:27] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.2.0/freesurfer_ubuntu24-8.2.0_amd64.deb
+[11:02:40] installed freesurfer-linux-ubuntu24_x86_64-8.2.0-20260314-d932c45 at /home/runner/work/_temp/tt/freesurfer-8.2.0; 11G
+[11:02:44] updates (fs820_updates.sh): exit 1; 11 files processed
+-------- Processing ./python/packages/SuperSynth/scripts/inference.py --------
+Remarks for this update: Reinstating logic that was unintentionally dropped during refactor
+-------- Processing ./python/lib/python3.8/site-packages/samseg/gems/gemsbindings.cpython-38-x86_64-linux-gnu.so --------
+Remarks for this update: add gemsbindings.cpython python 3.8 library
+-------- Processing ./bin/mri_histo_atlas_segment_fireants --------
+Remarks for this update: Updated citations in mri_histo_atlas_segment_fireants
+-------- Processing ./bin/mri_dualperm --------
+Remarks for this update: Added MaxDV to mri_dualperm command.
+-------- Processing ./bin/segmentHA_T2.sh --------
+Remarks for this update: Fix typos in segmentHA_T2.sh
+-------- Processing ./bin/SegmentAAN.sh --------
+Remarks for this update: Print right path of output in SegmentAAN.sh
+-------- Processing ./bin/rca-surfreg --------
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+-------- Processing ./bin/recon-all --------
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+-------- Processing ./bin/mri_glmfit --------
+Remarks for this update: Re-added Logan KM
+-------- Processing ./bin/create_nnUNet_v1.7_env.sh --------
+Remarks for this update: Upgrade python version to 3.9 to allow nnUnet installation for mri_tumorsynth
+-------- Processing ./bin/mri_tumorsynth --------
+Remarks for this update: Fixing the problems with i++ exit status that was incompatible with set -e
+[11:03:03] tcsh: /usr/bin/tcsh
+[11:03:03] shadow tree ready; patched files: 17 (patch rc 0)
+[11:03:13] inputs: inputs ok
+[11:03:13] fetching https://ftp.nmr.mgh.harvard.edu/pub/dist/lcnpublic/dist/WMH-SynthSeg/WMH-SynthSeg_v10_231110.pth
+-rw-r--r-- 1 runner runner 790531383 Dec 18 11:03 /home/runner/work/_temp/tt/freesurfer-8.2.0/models/WMH-SynthSeg_v10_231110.pth
+[11:03:19] fetching https://ftp.nmr.mgh.harvard.edu/pub/dist/lcnpublic/dist/recon-any_models/recon-any.tar.gz
+total 2316040
+drwxr-xr-x 2 runner runner      4096 Jun 13  2024 .
+drwxr-xr-x 5 runner runner      4096 Dec 18 11:03 ..
+-rwxr-xr-x 1 runner runner 790544721 Jun 13  2024 full.pth
+-rwxr-xr-x 1 runner runner 790527633 Jun 13  2024 hemi.pth
+-rwxr-xr-x 1 runner runner 790529937 Jun 13  2024 hemi_with_cerebellum_and_brainstem.pth
+[11:03:38] fetching https://ftp.nmr.mgh.harvard.edu/pub/dist/lcnpublic/dist/SuperSynth_Iglesias_2025/SuperSynth_August_2025.pth
+-rw-r--r-- 1 runner runner 1073445677 Dec 18 11:03 /home/runner/work/_temp/tt/freesurfer-8.2.0/models/SuperSynth_August_2025.pth
+[11:03:45] run wmh_synthseg/orig: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_WMHsynthseg --i /home/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/wmh_synthseg/orig/wmh.mgz --device cpu --threads 4
+If you use this method in a publication, please cite the following article:
+Quantifying white matter hyperintensity and brain volumes in heterogeneous clinical and low-field portable MRI
+Laso P, Cerri S, Sorby-Adams A, Guo J, Matteen F, Goebl P, Wu J, Li H, Young SI, Billot B, Puonti O, Rosen MS,
+Kirsch J, Strisciuglio N, Wolterink JM, Eshaghi A, Barkhof F, Kimberly WT, and Iglesias JE
+Under review.
+[11:04:35] run wmh_synthseg/patched: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_WMHsynthseg --i /home/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/wmh_synthseg/patched/wmh.mgz --device cpu --threads 4
+If you use this method in a publication, please cite the following article:
+Quantifying white matter hyperintensity and brain volumes in heterogeneous clinical and low-field portable MRI
+Laso P, Cerri S, Sorby-Adams A, Guo J, Matteen F, Goebl P, Wu J, Li H, Young SI, Billot B, Puonti O, Rosen MS,
+Kirsch J, Strisciuglio N, Wolterink JM, Eshaghi A, Barkhof F, Kimberly WT, and Iglesias JE
+Under review.
+[11:05:25] run wmh_synthseg/nomkldnn: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_WMHsynthseg --i /home/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/wmh_synthseg/nomkldnn/wmh.mgz --device cpu --threads 4
+If you use this method in a publication, please cite the following article:
+Quantifying white matter hyperintensity and brain volumes in heterogeneous clinical and low-field portable MRI
+Laso P, Cerri S, Sorby-Adams A, Guo J, Matteen F, Goebl P, Wu J, Li H, Young SI, Billot B, Puonti O, Rosen MS,
+Kirsch J, Strisciuglio N, Wolterink JM, Eshaghi A, Barkhof F, Kimberly WT, and Iglesias JE
+Under review.
+[11:07:27] run recon_any/orig: mkdir -p /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/recon_any/orig/transforms && /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/fspython /home/runner/work/_temp/tt/freesurfer-8.2.0/python/packages/recon-any/inference.py --input_image /home/runner/work/_temp/tt/inputs/T1_crop128.mgz --output_dir /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/recon_any/orig --model_path /home/runner/work/_temp/tt/freesurfer-8.2.0/models/recon-any --case_type both --cpu --threads 4
+Pushing data through the CNN
+  First pass: without flipping
+  Second pass: with flipping
+Computing Talairach transform
+Writing to disk
+[11:08:20] run recon_any/patched: mkdir -p /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/recon_any/patched/transforms && /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/fspython /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages/recon-any/inference.py --input_image /home/runner/work/_temp/tt/inputs/T1_crop128.mgz --output_dir /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/recon_any/patched --model_path /home/runner/work/_temp/tt/freesurfer-8.2.0/models/recon-any --case_type both --cpu --threads 4
+Pushing data through the CNN
+  First pass: without flipping
+  Second pass: with flipping
+Computing Talairach transform
+Writing to disk
+[11:09:12] run recon_any/nomkldnn: mkdir -p /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/recon_any/nomkldnn/transforms && /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/fspython /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages/recon-any/inference.py --input_image /home/runner/work/_temp/tt/inputs/T1_crop128.mgz --output_dir /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/recon_any/nomkldnn --model_path /home/runner/work/_temp/tt/freesurfer-8.2.0/models/recon-any --case_type both --cpu --threads 4
+Pushing data through the CNN
+  First pass: without flipping
+  Second pass: with flipping
+Computing Talairach transform
+Writing to disk
+[11:11:23] run super_synth/orig: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_super_synth --i /home/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/super_synth/orig --mode invivo --device cpu --threads 4
+   oocalc /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/super_synth/orig/qc.csv &
+   cat /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/super_synth/orig/mni_affine.txt
+   Processing this case took: 221.0144 seconds
+   All done, waiting for results of final image to get written do disk
+   Processing all cases took: 222.1408 seconds
+[11:15:10] run super_synth/patched: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_super_synth --i /home/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/super_synth/patched --mode invivo --device cpu --threads 4
+   oocalc /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/super_synth/patched/qc.csv &
+   cat /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/super_synth/patched/mni_affine.txt
+   Processing this case took: 220.3884 seconds
+   All done, waiting for results of final image to get written do disk
+   Processing all cases took: 221.5250 seconds
+[11:18:54] run super_synth/nomkldnn: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_super_synth --i /home/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/super_synth/nomkldnn --mode invivo --device cpu --threads 4
+   oocalc /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/super_synth/nomkldnn/qc.csv &
+   cat /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/super_synth/nomkldnn/mni_affine.txt
+   Processing this case took: 562.3943 seconds
+   All done, waiting for results of final image to get written do disk
+   Processing all cases took: 563.4982 seconds
+[11:28:34] done
