@@ -1,0 +1,29 @@
+2026-12-18 07:41:03.362265: I tensorflow/core/util/port.cc:110] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-18 07:41:03.363829: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-18 07:41:03.392929: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-18 07:41:03.393310: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-18 07:41:03.794771: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+	Command being timed: "bash -c /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_exvivo_strip -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/orig.mgz -o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/exvivo_strip/orig/strip.mgz --hemi lh"
+	User time (seconds): 24.62
+	System time (seconds): 4.80
+	Percent of CPU this job got: 191%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:15.39
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 11568456
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 9
+	Minor (reclaiming a frame) page faults: 2626227
+	Voluntary context switches: 3835
+	Involuntary context switches: 59344
+	Swaps: 0
+	File system inputs: 46288
+	File system outputs: 3664
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

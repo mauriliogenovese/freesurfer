@@ -1,0 +1,122 @@
+[07:16:35] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.2.0/freesurfer_ubuntu24-8.2.0_amd64.deb
+[07:18:22] installed freesurfer-linux-ubuntu24_x86_64-8.2.0-20260314-d932c45 at /home/runner/work/_temp/tt/freesurfer-8.2.0; 11G
+[07:18:25] updates (fs820_updates.sh): exit 1; 11 files processed
+-------- Processing ./python/packages/SuperSynth/scripts/inference.py --------
+Remarks for this update: Reinstating logic that was unintentionally dropped during refactor
+-------- Processing ./python/lib/python3.8/site-packages/samseg/gems/gemsbindings.cpython-38-x86_64-linux-gnu.so --------
+Remarks for this update: add gemsbindings.cpython python 3.8 library
+-------- Processing ./bin/mri_histo_atlas_segment_fireants --------
+Remarks for this update: Updated citations in mri_histo_atlas_segment_fireants
+-------- Processing ./bin/mri_dualperm --------
+Remarks for this update: Added MaxDV to mri_dualperm command.
+-------- Processing ./bin/segmentHA_T2.sh --------
+Remarks for this update: Fix typos in segmentHA_T2.sh
+-------- Processing ./bin/SegmentAAN.sh --------
+Remarks for this update: Print right path of output in SegmentAAN.sh
+-------- Processing ./bin/rca-surfreg --------
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+-------- Processing ./bin/recon-all --------
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+-------- Processing ./bin/mri_glmfit --------
+Remarks for this update: Re-added Logan KM
+-------- Processing ./bin/create_nnUNet_v1.7_env.sh --------
+Remarks for this update: Upgrade python version to 3.9 to allow nnUnet installation for mri_tumorsynth
+-------- Processing ./bin/mri_tumorsynth --------
+Remarks for this update: Fixing the problems with i++ exit status that was incompatible with set -e
+[07:18:41] tcsh: /usr/bin/tcsh
+[07:18:41] shadow tree ready; patched files: 17 (patch rc 0)
+[07:18:49] inputs: inputs ok
+[07:18:49] run synthmorph_affine/orig: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_synthmorph register -m affine -t /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/synthmorph_affine/orig/aff.lta -o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/synthmorph_affine/orig/moved.mgz /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz /home/runner/work/_temp/tt/freesurfer-8.2.0/average/mni305.cor.mgz -j 4
+Hoffmann M, Hoopes A, Greve DN, Fischl B*, Dalca AV* (*equal contribution)
+Imaging Neuroscience, 2, 1-33, 2024
+https://doi.org/10.1162/imag_a_00197
+
+Website: https://synthmorph.io
+[07:19:10] run synthmorph_affine/patched: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_synthmorph register -m affine -t /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/synthmorph_affine/patched/aff.lta -o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/synthmorph_affine/patched/moved.mgz /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz /home/runner/work/_temp/tt/freesurfer-8.2.0/average/mni305.cor.mgz -j 4
+Hoffmann M, Hoopes A, Greve DN, Fischl B*, Dalca AV* (*equal contribution)
+Imaging Neuroscience, 2, 1-33, 2024
+https://doi.org/10.1162/imag_a_00197
+
+Website: https://synthmorph.io
+[07:19:27] run hypothalamic_cpu/orig: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_segment_hypothalamic_subunits --i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/hypothalamic_cpu/orig/hypo.mgz --cpu --threads 4
+
+If you use this tool in a publication, please cite:
+Automated segmentation of the hypothalamus and associated subunits in brain MRI
+B. Billot, M. Bocchetta, E. Todd, A. V. Dalca, J. D. Rohrer, J. E. Iglesias
+NeuroImage 2020
+[07:19:42] run hypothalamic_cpu/patched: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_segment_hypothalamic_subunits --i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/hypothalamic_cpu/patched/hypo.mgz --cpu --threads 4
+
+If you use this tool in a publication, please cite:
+Automated segmentation of the hypothalamus and associated subunits in brain MRI
+B. Billot, M. Bocchetta, E. Todd, A. V. Dalca, J. D. Rohrer, J. E. Iglesias
+NeuroImage 2020
+[07:19:58] run thalamic_dti_cpu/orig: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_segment_thalamic_nuclei_dti_cnn --t1 /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/T1.mgz --aseg /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/aseg.mgz --fa /home/runner/work/_temp/tt/inputs/fa.mgz --v1 /home/runner/work/_temp/tt/inputs/v1.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/thalamic_dti_cpu/orig/thal.mgz --cpu --threads 4
+
+Domain-agnostic segmentation of thalamic nuclei from joint structural and diffusion MRI
+H.F.J. Tregidgo, S.Soskic, M.D. Olchanyi, J. Althonayan, B. Billot, C. Maffei, P. Golland,
+ A. Yendiki, D.C. Alexander, M. Bocchetta, J.D. Rohrer, J.E. Iglesias
+arXiv preprint: https://arxiv.org/abs/2305.03413 (Accepted to MICCAI 2023)
+[07:20:29] run thalamic_dti_cpu/patched: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_segment_thalamic_nuclei_dti_cnn --t1 /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/T1.mgz --aseg /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/aseg.mgz --fa /home/runner/work/_temp/tt/inputs/fa.mgz --v1 /home/runner/work/_temp/tt/inputs/v1.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/thalamic_dti_cpu/patched/thal.mgz --cpu --threads 4
+
+Domain-agnostic segmentation of thalamic nuclei from joint structural and diffusion MRI
+H.F.J. Tregidgo, S.Soskic, M.D. Olchanyi, J. Althonayan, B. Billot, C. Maffei, P. Golland,
+ A. Yendiki, D.C. Alexander, M. Bocchetta, J.D. Rohrer, J.E. Iglesias
+arXiv preprint: https://arxiv.org/abs/2305.03413 (Accepted to MICCAI 2023)
+[07:20:59] run sclimbic/orig: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_sclimbic_seg --i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/sclimbic/orig/sclimbic.mgz --conform --threads 4
+If you use this tool in a publication, please cite:
+A Deep Learning Toolbox for Automatic Segmentation of Subcortical Limbic Structures from MRI Images
+Greve, DN, Billot, B, Cordero, D, Hoopes, M. Hoffmann, A, Dalca, A, Fischl, B,  Iglesias, JE, Augustinack, JC
+2021, Neuroimage. 10.1016/j.neuroimage.2021.118610. PMID: 34571161. https://pubmed.ncbi.nlm.nih.gov/34571161.
+done
+[07:21:06] run sclimbic/patched: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_sclimbic_seg --i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/sclimbic/patched/sclimbic.mgz --conform --threads 4
+If you use this tool in a publication, please cite:
+A Deep Learning Toolbox for Automatic Segmentation of Subcortical Limbic Structures from MRI Images
+Greve, DN, Billot, B, Cordero, D, Hoopes, M. Hoffmann, A, Dalca, A, Fischl, B,  Iglesias, JE, Augustinack, JC
+2021, Neuroimage. 10.1016/j.neuroimage.2021.118610. PMID: 34571161. https://pubmed.ncbi.nlm.nih.gov/34571161.
+done
+[07:21:14] run easyreg/orig: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_easyreg --ref /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz --flo /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-002.mgz --ref_seg /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/easyreg/orig/ref_seg.mgz --flo_seg /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/easyreg/orig/flo_seg.mgz --flo_reg /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/easyreg/orig/flo_reg.mgz --threads 4
+   Saving result
+Segmenting floating image
+   Reading floating image
+   Inference / segmentation
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 54s 54s/step
+[07:29:50] run easyreg/patched: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_easyreg --ref /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz --flo /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-002.mgz --ref_seg /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/easyreg/patched/ref_seg.mgz --flo_seg /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/easyreg/patched/flo_seg.mgz --flo_reg /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/easyreg/patched/flo_reg.mgz --threads 4
+   Saving result
+Segmenting floating image
+   Reading floating image
+   Inference / segmentation
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 63s 63s/step
+[07:38:19] run claustrum_direct/orig: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_claustrum_seg --threads 4 --direct /home/runner/work/_temp/tt/inputs/T1_crop128.mgz /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/claustrum_direct/orig/claustrum.mgz
+fspython /home/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/claustrum-seg.py --i /home/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/claustrum_direct/orig/claustrum.mgz --threads 4 --model /home/runner/work/_temp/tt/freesurfer-8.2.0/models/claustrum_seg_20250616.h5
+/home/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/claustrum-seg.py --i /home/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/claustrum_direct/orig/claustrum.mgz --threads 4 --model /home/runner/work/_temp/tt/freesurfer-8.2.0/models/claustrum_seg_20250616.h5
+model  /home/runner/work/_temp/tt/freesurfer-8.2.0/models/claustrum_seg_20250616.h5
+predicting 1/1
+[07:39:35] run claustrum_direct/hidegpu: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_claustrum_seg --threads 4 --direct /home/runner/work/_temp/tt/inputs/T1_crop128.mgz /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/claustrum_direct/hidegpu/claustrum.mgz
+fspython local path #@# ======================================
+fspython PYTHONPATH /home/runner/work/_temp/tt/site/hidegpu:/home/runner/work/_temp/tt/freesurfer-8.2.0/python/packages
+/home/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/claustrum-seg.py --i /home/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/claustrum_direct/hidegpu/claustrum.mgz --threads 4 --model /home/runner/work/_temp/tt/freesurfer-8.2.0/models/claustrum_seg_20250616.h5
+model  /home/runner/work/_temp/tt/freesurfer-8.2.0/models/claustrum_seg_20250616.h5
+predicting 1/1
+[07:40:44] run josa/orig: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mris_register_josa -h lh -m /home/runner/work/_temp/tt/freesurfer-8.2.0/models/mris_register_josa_20241121_lh.h5 -S /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.sulc -C /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.curv -H /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.inflated.H -t /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.sphere -o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/josa/orig/lh.sphere.reg -T 4
+Model weights loaded
+done
+registering to the atlas ... done
+saving sphere.reg to disk ... done
+removing intersecting vertices ... done
+[07:40:53] run josa/hidegpu: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mris_register_josa -h lh -m /home/runner/work/_temp/tt/freesurfer-8.2.0/models/mris_register_josa_20241121_lh.h5 -S /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.sulc -C /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.curv -H /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.inflated.H -t /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.sphere -o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/josa/hidegpu/lh.sphere.reg -T 4
+Model weights loaded
+done
+registering to the atlas ... done
+saving sphere.reg to disk ... done
+removing intersecting vertices ... done
+[07:41:03] run exvivo_strip/orig: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_exvivo_strip -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/orig.mgz -o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/exvivo_strip/orig/strip.mgz --hemi lh
+using device /cpu:0
+loading model from /home/runner/work/_temp/tt/freesurfer-8.2.0/models/exvivo.strip.lh.h5
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 7s 7s/step
+[07:41:20] run exvivo_strip/hidegpu: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_exvivo_strip -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/orig.mgz -o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/exvivo_strip/hidegpu/strip.mgz --hemi lh
+fspython local path #@# ======================================
+fspython PYTHONPATH /home/runner/work/_temp/tt/site/hidegpu:/home/runner/work/_temp/tt/freesurfer-8.2.0/python/packages
+using device /cpu:0
+loading model from /home/runner/work/_temp/tt/freesurfer-8.2.0/models/exvivo.strip.lh.h5
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 7s 7s/step
+[07:41:34] done

@@ -1,0 +1,4 @@
+fspython /home/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/claustrum-seg.py --i /home/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/claustrum_direct/orig/claustrum.mgz --threads 4 --model /home/runner/work/_temp/tt/freesurfer-8.2.0/models/claustrum_seg_20250616.h5
+/home/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/claustrum-seg.py --i /home/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/claustrum_direct/orig/claustrum.mgz --threads 4 --model /home/runner/work/_temp/tt/freesurfer-8.2.0/models/claustrum_seg_20250616.h5
+model  /home/runner/work/_temp/tt/freesurfer-8.2.0/models/claustrum_seg_20250616.h5
+predicting 1/1

@@ -1,0 +1,363 @@
+2026-12-18 07:38:19.965110: I tensorflow/core/util/port.cc:110] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-18 07:38:19.996621: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-18 07:38:20.223317: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-18 07:38:20.224535: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-18 07:38:20.832289: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+2026-12-18 07:39:30.493982: W tensorflow/tsl/framework/bfc_allocator.cc:485] Allocator (mklcpu) ran out of memory trying to allocate 27.00MiB (rounded to 28311552)requested by op model/unet_up_8/split_2
+If the cause is memory fragmentation maybe the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' will improve the situation. 
+Current allocation summary follows.
+Current allocation summary follows.
+2026-12-18 07:39:30.495163: I tensorflow/tsl/framework/bfc_allocator.cc:1039] BFCAllocator dump for mklcpu
+2026-12-18 07:39:30.495172: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (256): 	Total Chunks: 0, Chunks in use: 0. 0B allocated for chunks. 0B in use in bin. 0B client-requested in use in bin.
+2026-12-18 07:39:30.495179: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (512): 	Total Chunks: 0, Chunks in use: 0. 0B allocated for chunks. 0B in use in bin. 0B client-requested in use in bin.
+2026-12-18 07:39:30.495185: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (1024): 	Total Chunks: 0, Chunks in use: 0. 0B allocated for chunks. 0B in use in bin. 0B client-requested in use in bin.
+2026-12-18 07:39:30.495192: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (2048): 	Total Chunks: 0, Chunks in use: 0. 0B allocated for chunks. 0B in use in bin. 0B client-requested in use in bin.
+2026-12-18 07:39:30.495199: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (4096): 	Total Chunks: 0, Chunks in use: 0. 0B allocated for chunks. 0B in use in bin. 0B client-requested in use in bin.
+2026-12-18 07:39:30.495205: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (8192): 	Total Chunks: 0, Chunks in use: 0. 0B allocated for chunks. 0B in use in bin. 0B client-requested in use in bin.
+2026-12-18 07:39:30.495211: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (16384): 	Total Chunks: 0, Chunks in use: 0. 0B allocated for chunks. 0B in use in bin. 0B client-requested in use in bin.
+2026-12-18 07:39:30.495218: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (32768): 	Total Chunks: 0, Chunks in use: 0. 0B allocated for chunks. 0B in use in bin. 0B client-requested in use in bin.
+2026-12-18 07:39:30.495224: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (65536): 	Total Chunks: 0, Chunks in use: 0. 0B allocated for chunks. 0B in use in bin. 0B client-requested in use in bin.
+2026-12-18 07:39:30.495230: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (131072): 	Total Chunks: 0, Chunks in use: 0. 0B allocated for chunks. 0B in use in bin. 0B client-requested in use in bin.
+2026-12-18 07:39:30.495237: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (262144): 	Total Chunks: 0, Chunks in use: 0. 0B allocated for chunks. 0B in use in bin. 0B client-requested in use in bin.
+2026-12-18 07:39:30.495244: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (524288): 	Total Chunks: 3, Chunks in use: 3. 2.47MiB allocated for chunks. 2.47MiB in use in bin. 2.14MiB client-requested in use in bin.
+2026-12-18 07:39:30.495252: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (1048576): 	Total Chunks: 1, Chunks in use: 1. 1.42MiB allocated for chunks. 1.42MiB in use in bin. 972.0KiB client-requested in use in bin.
+2026-12-18 07:39:30.495264: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (2097152): 	Total Chunks: 4, Chunks in use: 4. 14.44MiB allocated for chunks. 14.44MiB in use in bin. 12.34MiB client-requested in use in bin.
+2026-12-18 07:39:30.495269: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (4194304): 	Total Chunks: 1, Chunks in use: 0. 7.05MiB allocated for chunks. 0B in use in bin. 0B client-requested in use in bin.
+2026-12-18 07:39:30.495274: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (8388608): 	Total Chunks: 3, Chunks in use: 3. 42.58MiB allocated for chunks. 42.58MiB in use in bin. 34.17MiB client-requested in use in bin.
+2026-12-18 07:39:30.495279: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (16777216): 	Total Chunks: 189, Chunks in use: 188. 4.98GiB allocated for chunks. 4.96GiB in use in bin. 4.96GiB client-requested in use in bin.
+2026-12-18 07:39:30.495285: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (33554432): 	Total Chunks: 3, Chunks in use: 3. 126.51MiB allocated for chunks. 126.51MiB in use in bin. 81.00MiB client-requested in use in bin.
+2026-12-18 07:39:30.495289: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (67108864): 	Total Chunks: 0, Chunks in use: 0. 0B allocated for chunks. 0B in use in bin. 0B client-requested in use in bin.
+2026-12-18 07:39:30.495294: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (134217728): 	Total Chunks: 0, Chunks in use: 0. 0B allocated for chunks. 0B in use in bin. 0B client-requested in use in bin.
+2026-12-18 07:39:30.495299: I tensorflow/tsl/framework/bfc_allocator.cc:1046] Bin (268435456): 	Total Chunks: 3, Chunks in use: 3. 10.44GiB allocated for chunks. 10.44GiB in use in bin. 10.34GiB client-requested in use in bin.
+2026-12-18 07:39:30.495304: I tensorflow/tsl/framework/bfc_allocator.cc:1062] Bin for 27.00MiB was 16.00MiB, Chunk State: 
+2026-12-18 07:39:30.495312: I tensorflow/tsl/framework/bfc_allocator.cc:1068]   Size: 24.41MiB | Requested Size: 13.50MiB | in_use: 0 | bin_num: 16, prev:   Size: 3.80MiB | Requested Size: 3.80MiB | in_use: 1 | bin_num: -1
+2026-12-18 07:39:30.495316: I tensorflow/tsl/framework/bfc_allocator.cc:1075] Next region of size 2097152
+2026-12-18 07:39:30.495321: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 2b760c40 of size 1492992 next 3
+2026-12-18 07:39:30.495326: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 2b8cd440 of size 604160 next 18446744073709551615
+2026-12-18 07:39:30.495330: I tensorflow/tsl/framework/bfc_allocator.cc:1075] Next region of size 4194304
+2026-12-18 07:39:30.495334: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 2b960c80 of size 995328 next 4
+2026-12-18 07:39:30.495337: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 2ba53c80 of size 3198976 next 18446744073709551615
+2026-12-18 07:39:30.495341: I tensorflow/tsl/framework/bfc_allocator.cc:1075] Next region of size 8388608
+2026-12-18 07:39:30.495345: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 2bd702c0 of size 995328 next 20
+2026-12-18 07:39:30.495349: I tensorflow/tsl/framework/bfc_allocator.cc:1095] Free  at 2be632c0 of size 7393280 next 18446744073709551615
+2026-12-18 07:39:30.495354: I tensorflow/tsl/framework/bfc_allocator.cc:1075] Next region of size 16777216
+2026-12-18 07:39:30.495357: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 2c5e6340 of size 3981312 next 10
+2026-12-18 07:39:30.495361: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 2c9b2340 of size 12795904 next 18446744073709551615
+2026-12-18 07:39:30.495365: I tensorflow/tsl/framework/bfc_allocator.cc:1075] Next region of size 7501393920
+2026-12-18 07:39:30.495369: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3990e19040 of size 5435817984 next 5
+2026-12-18 07:39:30.495373: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ad4e19040 of size 28311552 next 105
+2026-12-18 07:39:30.495376: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ad6919040 of size 28311552 next 104
+2026-12-18 07:39:30.495382: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ad8419040 of size 28311552 next 103
+2026-12-18 07:39:30.495386: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ad9f19040 of size 28311552 next 102
+2026-12-18 07:39:30.495389: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3adba19040 of size 28311552 next 101
+2026-12-18 07:39:30.495393: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3add519040 of size 28311552 next 100
+2026-12-18 07:39:30.495396: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3adf019040 of size 28311552 next 99
+2026-12-18 07:39:30.495399: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ae0b19040 of size 28311552 next 98
+2026-12-18 07:39:30.495403: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ae2619040 of size 28311552 next 97
+2026-12-18 07:39:30.495406: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ae4119040 of size 28311552 next 96
+2026-12-18 07:39:30.495410: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ae5c19040 of size 28311552 next 95
+2026-12-18 07:39:30.495413: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ae7719040 of size 28311552 next 94
+2026-12-18 07:39:30.495416: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ae9219040 of size 28311552 next 93
+2026-12-18 07:39:30.495420: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3aead19040 of size 28311552 next 92
+2026-12-18 07:39:30.495423: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3aec819040 of size 28311552 next 91
+2026-12-18 07:39:30.495427: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3aee319040 of size 28311552 next 90
+2026-12-18 07:39:30.495430: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3aefe19040 of size 28311552 next 89
+2026-12-18 07:39:30.495434: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3af1919040 of size 28311552 next 88
+2026-12-18 07:39:30.495437: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3af3419040 of size 28311552 next 87
+2026-12-18 07:39:30.495440: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3af4f19040 of size 28311552 next 86
+2026-12-18 07:39:30.495444: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3af6a19040 of size 28311552 next 85
+2026-12-18 07:39:30.495447: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3af8519040 of size 28311552 next 84
+2026-12-18 07:39:30.495451: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3afa019040 of size 28311552 next 83
+2026-12-18 07:39:30.495454: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3afbb19040 of size 28311552 next 82
+2026-12-18 07:39:30.495457: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3afd619040 of size 28311552 next 81
+2026-12-18 07:39:30.495461: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3aff119040 of size 28311552 next 80
+2026-12-18 07:39:30.495464: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b00c19040 of size 28311552 next 79
+2026-12-18 07:39:30.495467: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b02719040 of size 28311552 next 78
+2026-12-18 07:39:30.495471: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b04219040 of size 28311552 next 77
+2026-12-18 07:39:30.495474: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b05d19040 of size 28311552 next 76
+2026-12-18 07:39:30.495478: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b07819040 of size 28311552 next 75
+2026-12-18 07:39:30.495481: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b09319040 of size 28311552 next 74
+2026-12-18 07:39:30.495485: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b0ae19040 of size 28311552 next 73
+2026-12-18 07:39:30.495488: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b0c919040 of size 28311552 next 14
+2026-12-18 07:39:30.495494: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b0e419040 of size 28311552 next 72
+2026-12-18 07:39:30.495497: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b0ff19040 of size 28311552 next 71
+2026-12-18 07:39:30.495501: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b11a19040 of size 28311552 next 70
+2026-12-18 07:39:30.495504: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b13519040 of size 28311552 next 69
+2026-12-18 07:39:30.495507: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b15019040 of size 28311552 next 66
+2026-12-18 07:39:30.495511: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b16b19040 of size 28311552 next 67
+2026-12-18 07:39:30.495514: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b18619040 of size 28311552 next 23
+2026-12-18 07:39:30.495518: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b1a119040 of size 28311552 next 44
+2026-12-18 07:39:30.495521: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b1bc19040 of size 28311552 next 42
+2026-12-18 07:39:30.495524: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b1d719040 of size 28311552 next 41
+2026-12-18 07:39:30.495528: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b1f219040 of size 28311552 next 40
+2026-12-18 07:39:30.495531: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b20d19040 of size 28311552 next 39
+2026-12-18 07:39:30.495535: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b22819040 of size 28311552 next 38
+2026-12-18 07:39:30.495538: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b24319040 of size 28311552 next 37
+2026-12-18 07:39:30.495541: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b25e19040 of size 28311552 next 36
+2026-12-18 07:39:30.495545: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b27919040 of size 28311552 next 35
+2026-12-18 07:39:30.495548: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b29419040 of size 28311552 next 34
+2026-12-18 07:39:30.495552: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b2af19040 of size 28311552 next 33
+2026-12-18 07:39:30.495555: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b2ca19040 of size 28311552 next 32
+2026-12-18 07:39:30.495558: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b2e519040 of size 28311552 next 31
+2026-12-18 07:39:30.495562: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b30019040 of size 28311552 next 30
+2026-12-18 07:39:30.495565: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b31b19040 of size 28311552 next 29
+2026-12-18 07:39:30.495569: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b33619040 of size 28311552 next 28
+2026-12-18 07:39:30.495572: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b35119040 of size 28311552 next 27
+2026-12-18 07:39:30.495575: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b36c19040 of size 28311552 next 26
+2026-12-18 07:39:30.495579: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b38719040 of size 28311552 next 24
+2026-12-18 07:39:30.495582: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b3a219040 of size 28311552 next 25
+2026-12-18 07:39:30.495586: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b3bd19040 of size 28311552 next 46
+2026-12-18 07:39:30.495599: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b3d819040 of size 28311552 next 22
+2026-12-18 07:39:30.495602: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b3f319040 of size 28311552 next 47
+2026-12-18 07:39:30.495606: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b40e19040 of size 28311552 next 48
+2026-12-18 07:39:30.495609: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b42919040 of size 28311552 next 49
+2026-12-18 07:39:30.495612: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b44419040 of size 28311552 next 50
+2026-12-18 07:39:30.495618: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b45f19040 of size 28311552 next 51
+2026-12-18 07:39:30.495621: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b47a19040 of size 28311552 next 52
+2026-12-18 07:39:30.495625: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b49519040 of size 28311552 next 53
+2026-12-18 07:39:30.495628: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b4b019040 of size 28311552 next 68
+2026-12-18 07:39:30.495632: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b4cb19040 of size 55455744 next 18446744073709551615
+2026-12-18 07:39:30.495636: I tensorflow/tsl/framework/bfc_allocator.cc:1075] Next region of size 8589934592
+2026-12-18 07:39:30.495639: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b5fffe040 of size 28311552 next 54
+2026-12-18 07:39:30.495643: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b61afe040 of size 28311552 next 55
+2026-12-18 07:39:30.495646: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b635fe040 of size 28311552 next 56
+2026-12-18 07:39:30.495650: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b650fe040 of size 28311552 next 45
+2026-12-18 07:39:30.495653: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b66bfe040 of size 28311552 next 57
+2026-12-18 07:39:30.495656: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b686fe040 of size 28311552 next 58
+2026-12-18 07:39:30.495660: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b6a1fe040 of size 28311552 next 59
+2026-12-18 07:39:30.495663: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b6bcfe040 of size 28311552 next 60
+2026-12-18 07:39:30.495667: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b6d7fe040 of size 28311552 next 61
+2026-12-18 07:39:30.495670: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b6f2fe040 of size 28311552 next 62
+2026-12-18 07:39:30.495673: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b70dfe040 of size 28311552 next 63
+2026-12-18 07:39:30.495677: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b728fe040 of size 28311552 next 112
+2026-12-18 07:39:30.495680: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b743fe040 of size 28311552 next 65
+2026-12-18 07:39:30.495683: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b75efe040 of size 28311552 next 113
+2026-12-18 07:39:30.495687: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b779fe040 of size 28311552 next 43
+2026-12-18 07:39:30.495690: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b794fe040 of size 28311552 next 2
+2026-12-18 07:39:30.495694: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b7affe040 of size 28311552 next 114
+2026-12-18 07:39:30.495697: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b7cafe040 of size 28311552 next 115
+2026-12-18 07:39:30.495700: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b7e5fe040 of size 28311552 next 116
+2026-12-18 07:39:30.495704: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b800fe040 of size 28311552 next 117
+2026-12-18 07:39:30.495707: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b81bfe040 of size 28311552 next 118
+2026-12-18 07:39:30.495711: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b836fe040 of size 28311552 next 119
+2026-12-18 07:39:30.495714: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b851fe040 of size 28311552 next 120
+2026-12-18 07:39:30.495717: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b86cfe040 of size 28311552 next 121
+2026-12-18 07:39:30.495721: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b887fe040 of size 28311552 next 122
+2026-12-18 07:39:30.495724: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b8a2fe040 of size 28311552 next 123
+2026-12-18 07:39:30.495728: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b8bdfe040 of size 28311552 next 124
+2026-12-18 07:39:30.495734: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b8d8fe040 of size 28311552 next 125
+2026-12-18 07:39:30.495737: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b8f3fe040 of size 28311552 next 126
+2026-12-18 07:39:30.495740: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b90efe040 of size 28311552 next 127
+2026-12-18 07:39:30.495744: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b929fe040 of size 28311552 next 128
+2026-12-18 07:39:30.495747: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b944fe040 of size 28311552 next 129
+2026-12-18 07:39:30.495751: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b95ffe040 of size 28311552 next 130
+2026-12-18 07:39:30.495754: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b97afe040 of size 28311552 next 131
+2026-12-18 07:39:30.495757: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b995fe040 of size 28311552 next 132
+2026-12-18 07:39:30.495761: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b9b0fe040 of size 28311552 next 133
+2026-12-18 07:39:30.495764: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b9cbfe040 of size 28311552 next 134
+2026-12-18 07:39:30.495768: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3b9e6fe040 of size 28311552 next 135
+2026-12-18 07:39:30.495771: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ba01fe040 of size 28311552 next 136
+2026-12-18 07:39:30.495774: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ba1cfe040 of size 28311552 next 137
+2026-12-18 07:39:30.495778: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ba37fe040 of size 28311552 next 138
+2026-12-18 07:39:30.495781: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ba52fe040 of size 28311552 next 139
+2026-12-18 07:39:30.495784: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ba6dfe040 of size 28311552 next 140
+2026-12-18 07:39:30.495788: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3ba88fe040 of size 28311552 next 141
+2026-12-18 07:39:30.495791: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3baa3fe040 of size 28311552 next 142
+2026-12-18 07:39:30.495795: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3babefe040 of size 28311552 next 143
+2026-12-18 07:39:30.495798: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bad9fe040 of size 28311552 next 144
+2026-12-18 07:39:30.495801: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3baf4fe040 of size 28311552 next 145
+2026-12-18 07:39:30.495805: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bb0ffe040 of size 28311552 next 146
+2026-12-18 07:39:30.495808: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bb2afe040 of size 28311552 next 147
+2026-12-18 07:39:30.495812: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bb45fe040 of size 28311552 next 148
+2026-12-18 07:39:30.495815: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bb60fe040 of size 28311552 next 149
+2026-12-18 07:39:30.495818: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bb7bfe040 of size 28311552 next 150
+2026-12-18 07:39:30.495822: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bb96fe040 of size 28311552 next 151
+2026-12-18 07:39:30.495825: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bbb1fe040 of size 28311552 next 152
+2026-12-18 07:39:30.495829: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bbccfe040 of size 28311552 next 153
+2026-12-18 07:39:30.495832: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bbe7fe040 of size 28311552 next 154
+2026-12-18 07:39:30.495835: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bc02fe040 of size 28311552 next 155
+2026-12-18 07:39:30.495839: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bc1dfe040 of size 28311552 next 156
+2026-12-18 07:39:30.495844: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bc38fe040 of size 28311552 next 157
+2026-12-18 07:39:30.495848: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bc53fe040 of size 28311552 next 158
+2026-12-18 07:39:30.495851: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bc6efe040 of size 28311552 next 159
+2026-12-18 07:39:30.495854: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bc89fe040 of size 28311552 next 160
+2026-12-18 07:39:30.495858: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bca4fe040 of size 28311552 next 161
+2026-12-18 07:39:30.495861: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bcbffe040 of size 28311552 next 162
+2026-12-18 07:39:30.495864: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bcdafe040 of size 28311552 next 163
+2026-12-18 07:39:30.495868: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bcf5fe040 of size 28311552 next 164
+2026-12-18 07:39:30.495871: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bd10fe040 of size 28311552 next 165
+2026-12-18 07:39:30.495875: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bd2bfe040 of size 28311552 next 206
+2026-12-18 07:39:30.495878: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bd46fe040 of size 28311552 next 166
+2026-12-18 07:39:30.495881: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bd61fe040 of size 28311552 next 167
+2026-12-18 07:39:30.495885: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bd7cfe040 of size 28311552 next 168
+2026-12-18 07:39:30.495888: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bd97fe040 of size 28311552 next 169
+2026-12-18 07:39:30.495891: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bdb2fe040 of size 28311552 next 170
+2026-12-18 07:39:30.495895: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bdcdfe040 of size 28311552 next 171
+2026-12-18 07:39:30.495898: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bde8fe040 of size 28311552 next 172
+2026-12-18 07:39:30.495902: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3be03fe040 of size 28311552 next 173
+2026-12-18 07:39:30.495905: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3be1efe040 of size 28311552 next 174
+2026-12-18 07:39:30.495908: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3be39fe040 of size 28311552 next 175
+2026-12-18 07:39:30.495912: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3be54fe040 of size 28311552 next 176
+2026-12-18 07:39:30.495915: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3be6ffe040 of size 28311552 next 177
+2026-12-18 07:39:30.495919: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3be8afe040 of size 28311552 next 178
+2026-12-18 07:39:30.495922: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bea5fe040 of size 28311552 next 179
+2026-12-18 07:39:30.495925: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bec0fe040 of size 28311552 next 180
+2026-12-18 07:39:30.495929: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bedbfe040 of size 28311552 next 181
+2026-12-18 07:39:30.495932: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bef6fe040 of size 28311552 next 182
+2026-12-18 07:39:30.495935: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bf11fe040 of size 28311552 next 183
+2026-12-18 07:39:30.495939: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bf2cfe040 of size 28311552 next 184
+2026-12-18 07:39:30.495942: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bf47fe040 of size 28311552 next 185
+2026-12-18 07:39:30.495946: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bf62fe040 of size 28311552 next 186
+2026-12-18 07:39:30.495949: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bf7dfe040 of size 28311552 next 187
+2026-12-18 07:39:30.495952: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bf98fe040 of size 28311552 next 188
+2026-12-18 07:39:30.495958: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bfb3fe040 of size 28311552 next 189
+2026-12-18 07:39:30.495961: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bfcefe040 of size 28311552 next 190
+2026-12-18 07:39:30.495965: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3bfe9fe040 of size 28311552 next 191
+2026-12-18 07:39:30.495968: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3c004fe040 of size 28311552 next 192
+2026-12-18 07:39:30.495972: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3c01ffe040 of size 28311552 next 193
+2026-12-18 07:39:30.495975: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3c03afe040 of size 28311552 next 194
+2026-12-18 07:39:30.495978: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3c055fe040 of size 28311552 next 195
+2026-12-18 07:39:30.495982: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3c070fe040 of size 28311552 next 196
+2026-12-18 07:39:30.495985: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3c08bfe040 of size 28311552 next 197
+2026-12-18 07:39:30.495988: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3c0a6fe040 of size 28311552 next 198
+2026-12-18 07:39:30.495992: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3c0c1fe040 of size 28311552 next 199
+2026-12-18 07:39:30.495995: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3c0dcfe040 of size 28311552 next 200
+2026-12-18 07:39:30.495999: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3c0f7fe040 of size 28311552 next 201
+2026-12-18 07:39:30.496002: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3c112fe040 of size 28311552 next 202
+2026-12-18 07:39:30.496005: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3c12dfe040 of size 28311552 next 203
+2026-12-18 07:39:30.496009: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3c148fe040 of size 28311552 next 204
+2026-12-18 07:39:30.496012: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3c163fe040 of size 28311552 next 64
+2026-12-18 07:39:30.496016: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3c17efe040 of size 5503975424 next 18446744073709551615
+2026-12-18 07:39:30.496020: I tensorflow/tsl/framework/bfc_allocator.cc:1075] Next region of size 268435456
+2026-12-18 07:39:30.496023: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3d5ffff040 of size 28311552 next 110
+2026-12-18 07:39:30.496027: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3d61aff040 of size 28311552 next 207
+2026-12-18 07:39:30.496030: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3d635ff040 of size 28311552 next 111
+2026-12-18 07:39:30.496034: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3d650ff040 of size 28311552 next 21
+2026-12-18 07:39:30.496037: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3d66bff040 of size 28311552 next 109
+2026-12-18 07:39:30.496041: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3d686ff040 of size 28311552 next 108
+2026-12-18 07:39:30.496044: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3d6a1ff040 of size 28311552 next 107
+2026-12-18 07:39:30.496047: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3d6bcff040 of size 28311552 next 106
+2026-12-18 07:39:30.496051: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3d6d7ff040 of size 41943040 next 18446744073709551615
+2026-12-18 07:39:30.496055: I tensorflow/tsl/framework/bfc_allocator.cc:1075] Next region of size 268435456
+2026-12-18 07:39:30.496059: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3d771e2040 of size 268435456 next 18446744073709551615
+2026-12-18 07:39:30.496063: I tensorflow/tsl/framework/bfc_allocator.cc:1075] Next region of size 67108864
+2026-12-18 07:39:30.496066: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3dd3fff040 of size 15925248 next 16
+2026-12-18 07:39:30.496072: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3dd4f2f040 of size 15925248 next 17
+2026-12-18 07:39:30.496075: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3dd5e5f040 of size 35258368 next 18446744073709551615
+2026-12-18 07:39:30.496080: I tensorflow/tsl/framework/bfc_allocator.cc:1075] Next region of size 33554432
+2026-12-18 07:39:30.496086: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3dddfff040 of size 3981312 next 19
+2026-12-18 07:39:30.496089: I tensorflow/tsl/framework/bfc_allocator.cc:1095] InUse at 7f3dde3cb040 of size 3981312 next 18
+2026-12-18 07:39:30.496093: I tensorflow/tsl/framework/bfc_allocator.cc:1095] Free  at 7f3dde797040 of size 25591808 next 18446744073709551615
+2026-12-18 07:39:30.496097: I tensorflow/tsl/framework/bfc_allocator.cc:1100]      Summary of in-use Chunks by size: 
+2026-12-18 07:39:30.496102: I tensorflow/tsl/framework/bfc_allocator.cc:1103] 1 Chunks of size 604160 totalling 590.0KiB
+2026-12-18 07:39:30.496106: I tensorflow/tsl/framework/bfc_allocator.cc:1103] 2 Chunks of size 995328 totalling 1.90MiB
+2026-12-18 07:39:30.496110: I tensorflow/tsl/framework/bfc_allocator.cc:1103] 1 Chunks of size 1492992 totalling 1.42MiB
+2026-12-18 07:39:30.496114: I tensorflow/tsl/framework/bfc_allocator.cc:1103] 1 Chunks of size 3198976 totalling 3.05MiB
+2026-12-18 07:39:30.496117: I tensorflow/tsl/framework/bfc_allocator.cc:1103] 3 Chunks of size 3981312 totalling 11.39MiB
+2026-12-18 07:39:30.496121: I tensorflow/tsl/framework/bfc_allocator.cc:1103] 1 Chunks of size 12795904 totalling 12.20MiB
+2026-12-18 07:39:30.496125: I tensorflow/tsl/framework/bfc_allocator.cc:1103] 2 Chunks of size 15925248 totalling 30.38MiB
+2026-12-18 07:39:30.496129: I tensorflow/tsl/framework/bfc_allocator.cc:1103] 188 Chunks of size 28311552 totalling 4.96GiB
+2026-12-18 07:39:30.496132: I tensorflow/tsl/framework/bfc_allocator.cc:1103] 1 Chunks of size 35258368 totalling 33.62MiB
+2026-12-18 07:39:30.496136: I tensorflow/tsl/framework/bfc_allocator.cc:1103] 1 Chunks of size 41943040 totalling 40.00MiB
+2026-12-18 07:39:30.496140: I tensorflow/tsl/framework/bfc_allocator.cc:1103] 1 Chunks of size 55455744 totalling 52.89MiB
+2026-12-18 07:39:30.496143: I tensorflow/tsl/framework/bfc_allocator.cc:1103] 1 Chunks of size 268435456 totalling 256.00MiB
+2026-12-18 07:39:30.496147: I tensorflow/tsl/framework/bfc_allocator.cc:1103] 1 Chunks of size 5435817984 totalling 5.06GiB
+2026-12-18 07:39:30.496151: I tensorflow/tsl/framework/bfc_allocator.cc:1103] 1 Chunks of size 5503975424 totalling 5.13GiB
+2026-12-18 07:39:30.496155: I tensorflow/tsl/framework/bfc_allocator.cc:1107] Sum Total of in-use chunks: 15.58GiB
+2026-12-18 07:39:30.496159: I tensorflow/tsl/framework/bfc_allocator.cc:1109] Total bytes in pool: 16760320000 memory_limit_: 16760320000 available bytes: 0 curr_region_allocation_bytes_: 17179869184
+2026-12-18 07:39:30.496169: I tensorflow/tsl/framework/bfc_allocator.cc:1114] Stats: 
+Limit:                     16760320000
+InUse:                     16727334912
+MaxInUse:                  16727334912
+NumAllocs:                        1171
+MaxAllocSize:               5503975424
+Reserved:                            0
+PeakReserved:                        0
+LargestFreeBlock:                    0
+
+2026-12-18 07:39:30.496178: W tensorflow/tsl/framework/bfc_allocator.cc:497] ****************************************************************************************************
+2026-12-18 07:39:30.496941: W tensorflow/core/framework/op_kernel.cc:1828] OP_REQUIRES failed at split_op.cc:163 : RESOURCE_EXHAUSTED: OOM when allocating tensor with shape[1,384,384,1,48] and type float on /job:localhost/replica:0/task:0/device:CPU:0 by allocator mklcpu
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/claustrum-seg.py", line 86, in <module>
+    predict(path_images,
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/SynthSeg/predict.py", line 197, in predict
+    post_patch = net.predict(image)
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 70, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/tensorflow/python/eager/execute.py", line 53, in quick_execute
+    tensors = pywrap_tfe.TFE_Py_Execute(ctx._handle, device_name, op_name,
+tensorflow.python.framework.errors_impl.ResourceExhaustedError: Graph execution error:
+
+Detected at node 'model/unet_up_8/split_2' defined at (most recent call last):
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/claustrum-seg.py", line 86, in <module>
+      predict(path_images,
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/SynthSeg/predict.py", line 197, in predict
+      post_patch = net.predict(image)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/engine/training.py", line 2554, in predict
+      tmp_batch_outputs = self.predict_function(iterator)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/engine/training.py", line 2341, in predict_function
+      return step_function(self, iterator)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/engine/training.py", line 2327, in step_function
+      outputs = model.distribute_strategy.run(run_step, args=(data,))
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/engine/training.py", line 2315, in run_step
+      outputs = model.predict_step(data)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/engine/training.py", line 2283, in predict_step
+      return self(x, training=False)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/engine/training.py", line 569, in __call__
+      return super().__call__(*args, **kwargs)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/engine/base_layer.py", line 1150, in __call__
+      outputs = call_fn(inputs, *args, **kwargs)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 96, in error_handler
+      return fn(*args, **kwargs)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/engine/functional.py", line 512, in call
+      return self._run_internal_graph(inputs, training=training, mask=mask)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/engine/functional.py", line 669, in _run_internal_graph
+      outputs = node.layer(*args, **kwargs)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 65, in error_handler
+      return fn(*args, **kwargs)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/engine/base_layer.py", line 1150, in __call__
+      outputs = call_fn(inputs, *args, **kwargs)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 96, in error_handler
+      return fn(*args, **kwargs)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/layers/reshaping/up_sampling3d.py", line 124, in call
+      return backend.resize_volumes(
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/backend.py", line 3743, in resize_volumes
+      output = repeat_elements(output, width_factor, axis=3)
+    File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/keras/src/backend.py", line 3778, in repeat_elements
+      splits = tf.split(value=x, num_or_size_splits=x_shape[axis], axis=axis)
+Node: 'model/unet_up_8/split_2'
+OOM when allocating tensor with shape[1,384,384,1,48] and type float on /job:localhost/replica:0/task:0/device:CPU:0 by allocator mklcpu
+	 [[{{node model/unet_up_8/split_2}}]]
+Hint: If you want to see a list of allocated tensors when OOM happens, add report_tensor_allocations_upon_oom to RunOptions for current allocation info. This isn't available when running in Eager mode.
+ [Op:__inference_predict_function_2912]
+Command exited with non-zero status 1
+	Command being timed: "bash -c /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_claustrum_seg --threads 4 --direct /home/runner/work/_temp/tt/inputs/T1_crop128.mgz /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/claustrum_direct/orig/claustrum.mgz"
+	User time (seconds): 87.71
+	System time (seconds): 16.67
+	Percent of CPU this job got: 136%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:16.20
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15557864
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 168970
+	Minor (reclaiming a frame) page faults: 5008711
+	Voluntary context switches: 190163
+	Involuntary context switches: 11781
+	Swaps: 0
+	File system inputs: 7623392
+	File system outputs: 176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

@@ -1,0 +1,23 @@
+	Command being timed: "bash -c /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_segment_thalamic_nuclei_dti_cnn --t1 /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/T1.mgz --aseg /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/aseg.mgz --fa /home/runner/work/_temp/tt/inputs/fa.mgz --v1 /home/runner/work/_temp/tt/inputs/v1.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/thalamic_dti_cpu/orig/thal.mgz --cpu --threads 4"
+	User time (seconds): 37.29
+	System time (seconds): 10.52
+	Percent of CPU this job got: 158%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:30.21
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 13373260
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 650
+	Minor (reclaiming a frame) page faults: 1475635
+	Voluntary context switches: 4793
+	Involuntary context switches: 65120
+	Swaps: 0
+	File system inputs: 648760
+	File system outputs: 232
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
