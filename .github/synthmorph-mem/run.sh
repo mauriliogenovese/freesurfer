@@ -163,6 +163,7 @@ try:
     print('torch', torch.__version__)
     print('torch threads', torch.get_num_threads())
     print('torch cuda', torch.cuda.is_available())
+    print('torch mkldnn available', torch.backends.mkldnn.is_available())
     mps = getattr(torch.backends, 'mps', None)
     print('torch mps built', mps.is_built() if mps else 'n/a', 'available', mps.is_available() if mps else 'n/a')
 except Exception as e:

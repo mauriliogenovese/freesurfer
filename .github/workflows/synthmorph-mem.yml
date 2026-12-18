@@ -21,12 +21,13 @@ on:
     paths: ['.github/workflows/synthmorph-mem.yml', '.github/synthmorph-mem/**']
 
 env:
-  FS_VERSION: ${{ inputs.fs_version || '8.1.0' }}
   FS_DIST: https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer
 
 jobs:
   setup:
     runs-on: ubuntu-latest
+    env:
+      FS_VERSION: ${{ inputs.fs_version || '8.1.0' }}
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
     steps:
@@ -47,6 +48,8 @@ jobs:
     name: ${{ matrix.variant }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 120
+    env:
+      FS_VERSION: ${{ inputs.fs_version || matrix.fs_version || '8.1.0' }}
     permissions:
       contents: write
     strategy:

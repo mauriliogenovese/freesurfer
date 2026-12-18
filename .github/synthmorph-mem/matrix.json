@@ -8,6 +8,35 @@
   "inventory": true
  },
  {
+  "variant": "inventory-linux-8.2.0",
+  "runner": "ubuntu-latest",
+  "label": "inventory-linux-8.2.0",
+  "pattern": "linux-(ubuntu22|rocky9)_x86_64.*tar.gz",
+  "fsarch": "linux_x86_64",
+  "inventory": true,
+  "fs_version": "8.2.0"
+ },
+ {
+  "variant": "env-mac-arm64-8.2.0-macos-26",
+  "runner": "macos-26",
+  "tool": "synthstrip",
+  "label": "env-mac-arm64-8.2.0",
+  "pattern": "darwin_arm64",
+  "fsarch": "darwin_arm64",
+  "cases": "none",
+  "fs_version": "8.2.0"
+ },
+ {
+  "variant": "env-mac-arm64-8.2.0",
+  "runner": "macos-15",
+  "tool": "synthstrip",
+  "label": "env-mac-arm64-8.2.0",
+  "pattern": "darwin_arm64",
+  "fsarch": "darwin_arm64",
+  "cases": "none",
+  "fs_version": "8.2.0"
+ },
+ {
   "variant": "slabtest-linux-x86_64",
   "runner": "ubuntu-latest",
   "tool": "synthstrip",

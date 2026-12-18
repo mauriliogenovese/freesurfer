@@ -1,2 +1,4 @@
 # Variants run on push (one per line; see matrix.json). workflow_dispatch can override.
-inventory-linux
+inventory-linux-8.2.0
+env-mac-arm64-8.2.0
+env-mac-arm64-8.2.0-macos-26
