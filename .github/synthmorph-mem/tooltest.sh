@@ -87,7 +87,8 @@ apply_updates() {
     mkdir -p "$work/upd" && (
         cd "$work/upd" && curl -fsSL "$base/$u" -o upd.sh &&
         # it asks "Update ...? [Yy/Nn]" (read -n 1) for every file: answer y to all
-        yes y | tr -d '\n' | FREESURFER_HOME=$fs bash upd.sh
+        # finite input: BSD yes never exits when SIGPIPE is ignored (it hung the macOS jobs)
+        printf 'y%.0s' $(seq 1 2000) | FREESURFER_HOME=$fs bash upd.sh
     ) >"$out/updates.log" 2>&1
     log "updates ($u): exit $?; $(grep -c 'Processing' "$out/updates.log") files processed"
     grep -E 'Processing|Error|Remarks|[Rr]eplac|Updat' "$out/updates.log" | tee -a "$out/steps.log"
