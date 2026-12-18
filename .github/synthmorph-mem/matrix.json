@@ -8,7 +8,7 @@
   "fs_version": "8.2.0",
   "tooltest": "tf_a",
   "timeout": 180,
-  "maxmem_gb": "38"
+  "maxmem_gb": "22"
  },
  {
   "variant": "tt-tf_a-macos-15",
@@ -43,7 +43,7 @@
   "fs_version": "8.2.0",
   "tooltest": "tf_b",
   "timeout": 240,
-  "maxmem_gb": "38"
+  "maxmem_gb": "22"
  },
  {
   "variant": "tt-tf_b-macos-15",
@@ -78,7 +78,7 @@
   "fs_version": "8.2.0",
   "tooltest": "synthmorph_joint",
   "timeout": 300,
-  "maxmem_gb": "38"
+  "maxmem_gb": "22"
  },
  {
   "variant": "tt-synthmorph_joint-macos-15",
@@ -113,7 +113,7 @@
   "fs_version": "8.2.0",
   "tooltest": "torch_a",
   "timeout": 300,
-  "maxmem_gb": "38"
+  "maxmem_gb": "22"
  },
  {
   "variant": "tt-torch_a-macos-15",
@@ -148,7 +148,7 @@
   "fs_version": "8.2.0",
   "tooltest": "torch_b",
   "timeout": 350,
-  "maxmem_gb": "38"
+  "maxmem_gb": "22"
  },
  {
   "variant": "tt-torch_b-macos-15",
