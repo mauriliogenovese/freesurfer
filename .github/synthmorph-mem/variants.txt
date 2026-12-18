@@ -1,6 +1,2 @@
 # Variants run on push (one per line; see matrix.json). workflow_dispatch can override.
-tt-tf_a-linux
 tt-tf_b-linux
-tt-torch_a-linux
-tt-torch_b-linux
-tt-synthmorph_joint-linux
