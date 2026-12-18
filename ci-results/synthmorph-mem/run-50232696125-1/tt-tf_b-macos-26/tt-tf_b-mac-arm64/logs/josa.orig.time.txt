@@ -1,0 +1,35 @@
+UserWarning: The `indexing` argument to SpatialTransformer no longer exists. If you loaded a model, save it again to be able to load it in the future.
+Traceback (most recent call last):
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mris_register_josa", line 145, in <module>
+    main()
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mris_register_josa", line 117, in main
+    model = spm_geom_model(Path(args.model))
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/spheremorph/tf/utils/models.py", line 30, in spm_geom_model
+    model.load_weights(model_weights_file)
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 70, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/h5py/_hl/files.py", line 562, in __init__
+    fid = make_fid(name, mode, userblock_size, fapl, fcpl, swmr=swmr)
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/h5py/_hl/files.py", line 235, in make_fid
+    fid = h5f.open(name, flags, fapl=fapl)
+  File "h5py/_objects.pyx", line 54, in h5py._objects.with_phil.wrapper
+  File "h5py/_objects.pyx", line 55, in h5py._objects.with_phil.wrapper
+  File "h5py/h5f.pyx", line 102, in h5py.h5f.open
+IsADirectoryError: [Errno 21] Unable to open file (file read failed: time = Fri Dec 18 08:53:50 2026
+, filename = '.', file descriptor = 5, errno = 21, error message = 'Is a directory', buf = 0x16f2aaa20, total read size = 8, bytes this sub-read = 8, bytes actually read = 18446744073709551615, offset = 0)
+       18.23 real        14.00 user         2.24 sys
+           777797632  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               91624  page reclaims
+               11382  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                5384  voluntary context switches
+                9007  involuntary context switches
+           427578112  peak memory footprint

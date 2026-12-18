@@ -1,0 +1,25 @@
+using CPU, hiding all CUDA_VISIBLE_DEVICES
+using 3 threads
+predicting 1/1
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 104s 104s/step
+
+the following problem occured with image /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz :
+Traceback (most recent call last):
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_segment_hypothalamic_subunits", line 180, in predict
+    seg, posteriors = postprocess(prediction_patch, shape, crop_idx, labels_segmentation, aff)
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_segment_hypothalamic_subunits", line 536, in postprocess
+    post_patch_cropped = crop_volume_with_idx(post_patch, patch_crop, n_dims=3)
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_segment_hypothalamic_subunits", line 1642, in crop_volume_with_idx
+    new_volume = new_volume[crop_idx[0]:crop_idx[3], crop_idx[1]:crop_idx[4], crop_idx[2]:crop_idx[5], ...]
+TypeError: 'NoneType' object is not subscriptable
+
+resuming program execution
+
+
+If you use this tool in a publication, please cite:
+Automated segmentation of the hypothalamus and associated subunits in brain MRI
+B. Billot, M. Bocchetta, E. Todd, A. V. Dalca, J. D. Rohrer, J. E. Iglesias
+NeuroImage 2020
+
+ERROR: some problems occured for the following inputs (see corresponding errors above):
+/Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz

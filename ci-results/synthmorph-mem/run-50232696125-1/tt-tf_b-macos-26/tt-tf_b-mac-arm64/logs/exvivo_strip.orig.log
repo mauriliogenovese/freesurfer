@@ -1,0 +1,3 @@
+using device /cpu:0
+loading model from /Users/runner/work/_temp/tt/freesurfer-8.2.0/models/exvivo.strip.lh.h5
+1/1 [==============================] - ETA: 0s1/1 [==============================] - 74s 74s/step

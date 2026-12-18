@@ -1,0 +1,21 @@
+2026-12-18 08:54:24.503977: I metal_plugin/src/device/metal_device.cc:1154] Metal device set to: Apple Paravirtual device
+2026-12-18 08:54:24.504301: I metal_plugin/src/device/metal_device.cc:296] systemMemory: 7.00 GB
+2026-12-18 08:54:24.504340: I metal_plugin/src/device/metal_device.cc:313] maxCacheSize: 2.33 GB
+2026-12-18 08:54:24.504488: I tensorflow/core/common_runtime/pluggable_device/pluggable_device_factory.cc:303] Could not identify NUMA node of platform GPU ID 0, defaulting to 0. Your kernel may not have been built with NUMA support.
+2026-12-18 08:54:24.504581: I tensorflow/core/common_runtime/pluggable_device/pluggable_device_factory.cc:269] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 0 MB memory) -> physical PluggableDevice (device: 0, name: METAL, pci bus id: <undefined>)
+       90.31 real       120.14 user        28.55 sys
+          4487102464  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1537123  page reclaims
+                 181  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 192  voluntary context switches
+               67073  involuntary context switches
+          7097370880  peak memory footprint

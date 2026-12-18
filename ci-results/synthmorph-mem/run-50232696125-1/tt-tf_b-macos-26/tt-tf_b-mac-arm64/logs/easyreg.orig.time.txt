@@ -1,0 +1,30 @@
+RuntimeWarning: invalid value encountered in divide
+Traceback (most recent call last):
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_easyreg", line 1852, in <module>
+    main()
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_easyreg", line 194, in main
+    Mref = getM(atlasCOG[:, ok > 0], refCOG[:, ok > 0])
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_easyreg", line 1241, in getM
+    x = np.matmul(np.linalg.inv(np.matmul(np.transpose(A), A)), np.matmul(np.transpose(A), b))
+  File "<__array_function__ internals>", line 200, in inv
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/packages/numpy/linalg/linalg.py", line 538, in inv
+    ainv = _umath_linalg.inv(a, signature=signature, extobj=extobj)
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/packages/numpy/linalg/linalg.py", line 89, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix
+      869.98 real      1289.71 user       192.53 sys
+          5245042688  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            14581217  page reclaims
+               10444  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              142980  voluntary context switches
+             1730782  involuntary context switches
+         22246874688  peak memory footprint
