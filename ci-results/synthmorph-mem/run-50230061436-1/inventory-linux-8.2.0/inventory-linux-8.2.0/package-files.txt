@@ -1,0 +1,13 @@
+?C=N;O=D
+?C=M;O=A
+?C=S;O=A
+?C=D;O=A
+/pub/dist/freesurfer/
+freesurfer-CentOS7-8.2.0-1.x86_64.rpm
+freesurfer-Rocky8-8.2.0-1.x86_64.rpm
+freesurfer-Rocky9-8.2.0-1.x86_64.rpm
+freesurfer-macOS-darwin_arm64-8.2.0.pkg
+freesurfer-macOS-darwin_x86_64-8.2.0.pkg
+freesurfer_ubuntu22-8.2.0_amd64.deb
+freesurfer_ubuntu24-8.2.0_amd64.deb
+fs820_updates.sh

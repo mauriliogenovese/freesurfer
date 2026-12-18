@@ -162,6 +162,11 @@ def register(arg):
     in_shape = (arg.extent,) * 3
     is_mat = arg.model in ('affine', 'rigid')
 
+    # Without -g, run on the CPU. CUDA_VISIBLE_DEVICES does not hide other GPUs,
+    # e.g. Apple's Metal (tensorflow-metal).
+    if not arg.gpu:
+        tf.config.set_visible_devices([], 'GPU')
+
     # Threading.
     if arg.threads:
         tf.config.threading.set_inter_op_parallelism_threads(arg.threads)

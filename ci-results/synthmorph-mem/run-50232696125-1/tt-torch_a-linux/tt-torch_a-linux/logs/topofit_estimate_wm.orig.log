@@ -1,0 +1,4 @@
+Configuring model on the CPU
+Using subject volume norm.mgz
+/home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/orig/sd/fsavg/mri/norm.mgz
+Wrote surface to: /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/orig/sd/fsavg/surf/lh.white.topofit

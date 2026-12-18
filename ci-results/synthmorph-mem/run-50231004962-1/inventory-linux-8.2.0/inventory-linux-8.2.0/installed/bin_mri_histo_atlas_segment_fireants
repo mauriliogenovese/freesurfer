@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+
+# Exit at any error
+set -e
+
+# Make sure FreeSurfer is sourced
+[ ! -e "$FREESURFER_HOME" ] && echo "error: freesurfer has not been properly sourced" && exit 1
+
+# If requesting help
+if  [ $# == 0 ]
+then
+  echo " "
+  echo "Bayesian segmentation with histological whole brain atlas (fast version with FireANTs registration)."
+  echo " "
+  echo "- A probabilistic histological atlas of the human brain for MRI segmentation"
+  echo "    Casamitjana et al., Nature, 2025 (https://www.nature.com/articles/s41586-025-09708-2)"
+  echo "- Fast segmentation with the NextBrain histological atlas"
+  echo "    Puonti et al. (under revision)"
+  echo " "
+  echo "Basic usage:"
+  echo "   mri_histo_atlas_segment_fireants --i INPUT_SCAN --o OUTPUT_DIRECTORY --device [cpu/cuda] \\ "
+  echo "                                    --side [left/right] --mode [invivo/cerebrum/hemi/exvivo]"
+  echo " "
+  echo "   (see many more options with --help) "
+  echo " "
+  exit 0
+fi
+
+# Find path to shell script
+BASEPATH="$FREESURFER_HOME/python/packages/ERC_bayesian_segmentation/" 
+
+# Try to find atlas data
+ATLAS_DIR="$BASEPATH/atlas_simplified"
+if [ ! -f "$ATLAS_DIR/size.npy" ];
+then
+  echo " "
+  echo "   Atlas files not found. Please download atlas from: "
+  echo "      https://ftp.nmr.mgh.harvard.edu/pub/dist/lcnpublic/dist/Histo_Atlas_Iglesias_2023/atlas_simplified.zip "
+  echo "   and uncompress it into:  "
+  echo "      $BASEPATH/ "
+  echo "   You only need to do this once. You can use the following three commands (may require root access): "
+  echo "      1: cd $BASEPATH"
+  echo "      2a (in Linux): wget https://ftp.nmr.mgh.harvard.edu/pub/dist/lcnpublic/dist/Histo_Atlas_Iglesias_2023/atlas_simplified.zip "
+  echo "      2b (in MAC): curl -o atlas_simplified.zip https://ftp.nmr.mgh.harvard.edu/pub/dist/lcnpublic/dist/Histo_Atlas_Iglesias_2023/atlas_simplified.zip "
+  echo "      3. unzip atlas_simplified.zip"
+  echo " "
+  echo "   After correct extraction, the directory: "
+  echo "      $ATLAS_DIR "
+  echo "   should contain files: size.npy, label_001.npz, label_002.npz, ..."
+  echo " "
+  exit 1
+fi
+
+# Create command line arguments and run!
+cmd="fspython $BASEPATH/scripts/segment_fireants.py $@ --atlas_dir $ATLAS_DIR  "
+echo "Running command:"
+echo $cmd
+echo "  "
+$cmd
+
+echo "  "
+echo "*****************"
+echo "* All done!!!!! *"
+echo "*****************"
+echo "  "
+echo "Please cite: "
+echo "- A probabilistic histological atlas of the human brain for MRI segmentation"
+echo "    Casamitjana et al., Nature, 2025 (https://www.nature.com/articles/s41586-025-09708-2)"
+echo "- Fast segmentation with the NextBrain histological atlas"
+echo "    Puonti et al. (under revision)"
+echo "  "
+
+

@@ -75,6 +75,13 @@ def main():
     print('Arguments seem correct; loading Python packages...')
     import torch
     sys.path.append(os.path.abspath(os.path.dirname(__file__)))
+    # Without oneDNN (e.g. PyTorch on macOS arm64), CPU 3D convolutions unfold the whole
+    # input into a buffer of tens of GB: compute them in slabs instead (no-op elsewhere).
+    try:
+        from fspylegacy.cpu_conv3d import limit_cpu_conv3d_memory
+        limit_cpu_conv3d_memory()
+    except ImportError:
+        pass
     from unet3d.model import UNet3D
     from utils import MRIread, MRIwrite, myzoom_torch, align_volume_to_ref
     import numpy as np

@@ -185,7 +185,8 @@ help_register = f'''{prog}-register
 
         {b}-g{n}
                 Use the GPU in environment variable CUDA_VISIBLE_DEVICES or GPU
-                0 if the variable is unset or empty.
+                0 if the variable is unset or empty. On Apple silicon, use the
+                Metal GPU. Without {b}-g{n}, registration runs on the CPU.
 
         {b}-r{n} {u}lambda{n}
                 Regularization parameter in the open interval (0, 1) for

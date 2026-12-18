@@ -1,0 +1,10 @@
+freesurfer-macOS-darwin_arm64-8.2.0.pkg
+[05:08:35] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.2.0/freesurfer-macOS-darwin_arm64-8.2.0.pkg
+-rw-r--r--  1 runner  staff  11120215177 Dec 18 05:13 /Users/runner/work/_temp/fswork/fs.pkg
+[05:13:51] expanding pkg
+[05:17:08] installed tree /Users/runner/work/_temp/fswork/pkg/freesurfer.pkg/Payload/freesurfer/8.2.0, copying subset to /Users/runner/work/_temp/fs-darwin_arm64
+[05:18:28] subset ready
+[05:18:49] tool: synthstrip command: /Users/runner/work/_temp/fs-darwin_arm64/bin/mri_synthstrip 
+SM_HIDE_GPU=0
+SM_TOOL=synthstrip
+SM_TORCH_MPS=0

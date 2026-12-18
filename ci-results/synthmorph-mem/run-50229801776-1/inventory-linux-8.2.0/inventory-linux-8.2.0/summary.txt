@@ -1,0 +1,3 @@
+package: 
+0 /home/runner/work/freesurfer/freesurfer/out/inventory-linux-8.2.0/tar-list.txt
+fs: .
