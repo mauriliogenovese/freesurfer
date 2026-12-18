@@ -73,10 +73,11 @@ apply_updates() {
     [ -n "$u" ] || { log "no updates script"; return; }
     mkdir -p "$work/upd" && (
         cd "$work/upd" && curl -fsSL "$base/$u" -o upd.sh &&
-        FREESURFER_HOME=$fs bash upd.sh </dev/null
+        # it asks "Update ...? [Yy/Nn]" (read -n 1) for every file: answer y to all
+        yes y | tr -d '\n' | FREESURFER_HOME=$fs bash upd.sh
     ) >"$out/updates.log" 2>&1
     log "updates ($u): exit $?; $(grep -c 'Processing' "$out/updates.log") files processed"
-    grep -E 'Processing|Error|Remarks|replac' "$out/updates.log" | tee -a "$out/steps.log"
+    grep -E 'Processing|Error|Remarks|[Rr]eplac|Updat' "$out/updates.log" | tee -a "$out/steps.log"
 }
 
 [ -f "$fs/build-stamp.txt" ] || { install_fs; apply_updates; }
@@ -264,7 +265,8 @@ run_one() {  # run_one <case> <variant> <command template>
     log "run $c/$v: $cmd"
     local start; start=$(date +%s)
     (
-        export FREESURFER_HOME=$H SUBJECTS_DIR=$in/sd
+        # FREESURFER_HOME_FSPYTHON is set by SetUpFreeSurfer.sh (mri_pglands_seg needs it)
+        export FREESURFER_HOME=$H FREESURFER_HOME_FSPYTHON=$H SUBJECTS_DIR=$in/sd
         [ -n "$site" ] && export FS_LOCAL_PYTHONPATH=$site
         export PATH=$H/bin:$PATH
         cd "$o" || exit 1
