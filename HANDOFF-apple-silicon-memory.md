@@ -158,3 +158,67 @@ Misure in `ci-results/synthmorph-mem/README.md` (sezioni "mri_synthstrip" e "Con
 1. **Metal (A)**: invece di correggere tool per tool, aggiungere un helper unico (ad es. in `python/freesurfer`, oppure in surfa/neurite) del tipo `hide_gpus()` che chiama `tf.config.set_visible_devices([], 'GPU')`, e usarlo in tutti i punti in cui oggi si scrive `CUDA_VISIBLE_DEVICES='-1'` (elenco sopra, più synthseg/synthmorph). Per `mri_easyreg`/`mri_easyatlas` va chiamato sempre, visto che il tool è pensato solo per CPU. In alternativa (più drastica) togliere/disattivare `tensorflow-metal` nell'fspython darwin_arm64.
 2. **PyTorch senza oneDNN (B)**: generalizzare `conv3d_slabs` di synthstrip in un modulo condiviso che gestisca kernel k×k×k con stride 1, padding qualunque e `groups`, e applicarlo come patch di `torch.nn.Conv3d.forward` / `F.conv3d` solo quando `x.device.type == 'cpu'` e oneDNN non è disponibile. Così `UNet3D` (WMHSynthSeg, recon-any, pglands), topofit e le conv "a mano" di SuperSynth vengono coperte senza toccare le reti. Le conv 1×1×1 (`conv1` di SuperSynth, testa finale) non hanno il problema.
 3. **Priorità di verifica in CI** (estendere `matrix.json` con nuovi `tool`): `mri_synthsr --cpu` e `recon-all-clinical` (A, alto impatto, stesso schema di synthseg), poi `mri_WMHsynthseg` e `mris_estimate_wm` (B). Su Linux/Intel misurare il riferimento, su arm64 confermare OOM/kill prima e dopo il fix.
+
+## Verifica per tool su FreeSurfer 8.2.0 (CI, dicembre 2026)
+
+**Stato:** fix applicati sul branch (commit `f42dfebd43`, `12b48e2826`, poi `47e26b38eb` per `padding='same'`) e verificati tool per tool sul **pacchetto ufficiale 8.2.0** con gli aggiornamenti post-release `fs820_updates.sh` applicati. Restano da completare in CI solo le voci segnate *in corso* (i runner macOS arm64 di GitHub sono spesso saturi: i job vengono annullati con "not acquired").
+
+### Come è fatto il test
+
+- `.github/synthmorph-mem/tooltest.sh <gruppo>`: installa 8.2.0 (Linux dal `.deb` ubuntu24, perché 8.2.0 non ha più il tar.gz; Mac dal `.pkg` darwin_arm64), applica `fs820_updates.sh` (rispondendo `y` al prompt per file), e costruisce un **albero ombra** con gli script originali patchati (`patches82/*.patch`, diff contro i file installati di 8.2.0) più `fspylegacy/cpu_conv3d.py`. Ogni caso gira **orig** (tool installato) e **patched**, con un watchdog che misura la memoria del process group (Linux: RSS + swap; macOS: colonna `mem` di `top`, ≈ footprint, che include la memoria GPU Metal) e uccide oltre soglia/tempo.
+- Su Linux, per i tool PyTorch, anche **nomkldnn** (patched con `torch.backends.mkldnn.enabled=False`) e **orignomkldnn** (originale senza oneDNN): riproducono su x86 il percorso `slow_conv3d` del Mac.
+- `tt_compare.py` confronta orig/patched (etichette: frazione voxel uguali e Dice; immagini: max/mean diff e correlazione; superfici: distanza vertici); il job `compare` confronta gli output Mac con l'**orig Linux** come riferimento (`cross-platform/cross.csv`).
+- Runner: Linux ubuntu-24.04 (4 vCPU, 16 GB; i test girano in un cgroup con `memory.high=13G`, altrimenti a ~15 GB l'agente del runner perde la connessione), macOS 15 e 26 arm64 (M1 virtuale, 3 core, **7 GB**, GPU "Apple Paravirtual device").
+- Risultati: `ci-results/synthmorph-mem/run-*/tt-*/` (`runs.csv`, `compare.csv`) e `run-50266222897-1/cross-platform/cross.csv`.
+
+### A. TensorFlow + Metal: risultati
+
+Footprint di picco su macOS arm64 (macOS 15 / 26), "orig" = tool installato (finisce su Metal anche con `--cpu`), "patched" = GPU nascosta con `tf.config.set_visible_devices([], 'GPU')`.
+
+| caso | orig su Metal | patched (CPU) | output Mac vs Linux |
+|---|---|---|---|
+| `mri_synthseg --cpu` | 17,0 GB (10 min) / **timeout 45 min** | 11,8–12,0 GB, 11–20 min | orig: **segmentazione vuota** (Dice 0, solo lo sfondo coincide); patched: **identica** a Linux |
+| `mri_synthseg --parc --robust --cpu` | 16,4 GB / **timeout** | 10,5 GB, 15–17 min | orig: **Dice 0**; patched: identica |
+| `mri_synthsr --cpu` | 12,4 GB | 7,4 GB | orig: **corr 0,03** (immagine inutilizzabile); patched: corr 1, max diff 1/255 |
+| `mri_synthsr` senza `--cpu` (come lo chiama `recon-all -synthsr`) | 12,4 GB | — | orig: **corr 0,03** |
+| `mri_synthsr_hyperfine --cpu` | 12,5 GB | 7,6 GB | orig: corr 0,86; patched: corr 1 (diff 5e-4) |
+| `mri_synth_surf.py --cpu` | 7,3–9,4 GB | 9,9 GB | patched: `synthsurf.mgz` = Linux (diff 2e-3); *in corso* il caso completo (prima falliva per una cartella `transforms/` mancante nel test) |
+| `mri_synthmorph -m affine` | 9,0 GB | 4,6 GB | entrambi corr 1 con Linux (CPU Mac: max diff 18 su bordi, interpolazione) |
+| `mri_synthmorph -m joint` | **OOM su GPU** (`ResourceExhaustedError ... device:GPU:0`, 17–18 GB) | 12,3 GB, 50 min (macOS 15; timeout 90 min su macOS 26) | patched: corr 1 con Linux |
+| `mri_segment_hypothalamic_subunits --cpu` | **crash** (la predizione è vuota → `TypeError` nel postprocessing), 10,6 GB | 6,4 GB | patched: identica a Linux |
+| `mri_sclimbic_seg` | 4,3 GB | 2,5 GB | entrambi identici a Linux |
+| `mri_easyreg` | **timeout 45 min** / exit 1 a 21 GB | 17 GB, 31–38 min | orig: **Dice 0**; patched: segmentazioni identiche a Linux |
+| `mri_segment_thalamic_nuclei_dti_cnn --cpu` | 13,0 GB | 12,9 GB | entrambi identici a Linux: **non affetto** in pratica |
+| `mri_exvivo_strip` | 6,8 GB | 6,8 GB | identici: **non affetto** (placement esplicito su CPU), confermato |
+| `mri_claustrum_seg`, `mris_register_josa` | *in corso* | | su Linux CPU claustrum va in OOM oltre 16 GB (limite del tool, non del fix); josa ok |
+
+Su Linux orig e patched danno output **identici** per tutti i tool TF (il fix lì non cambia niente).
+
+**Osservazione importante: su Metal non è solo un problema di memoria, gli output sono sbagliati.** synthseg (segmentazione vuota), synthsr, easyreg e hypothalamic su Metal producono risultati inutilizzabili o vanno in crash, in modo deterministico (stessi numeri su macOS 15 e 26). Caveat: i runner sono VM con GPU paravirtualizzata, quindi **va verificato su un Mac fisico** se anche lì Metal dà output errati; il consumo di memoria e l'OOM erano invece già stati osservati in locale. In ogni caso la conclusione per `recon-all` è netta:
+- `recon-all` 8.2.0 chiama `mri_synthseg ... --cpu` quando non c'è `-gpu`: su Apple Silicon oggi finisce su Metal;
+- `recon-all -synthsr` chiama `mri_synthsr` **senza** `--cpu` anche se `$UseGPU` è falso: su Mac usa sempre Metal (va aggiunto `if(! $UseGPU) set cmd = ($cmd --cpu)`, oltre al fix di TF).
+
+### B. PyTorch senza oneDNN: risultati
+
+| caso | Mac orig | Mac patched | Linux senza oneDNN orig → patched | output |
+|---|---|---|---|---|
+| `mri_synthstrip` | **ucciso a 30–32 GB** (11–14 min) | 4,4–4,8 GB, ~1 min | 15 GB e crash → 4,5 GB | maschere identiche a Linux |
+| `mris_estimate_wm` (topofit) | 25,6 GB, 5–6 min | 4,7 GB, <1 min | 15 GB, 11–12 min → 4,1 GB | Mac orig = patched **bit a bit**; vs Linux oneDNN ≤ 0,8 µm |
+| `dsurffe fit-cortex` (deepsurfer) | 25,6–25,9 GB, 6–7 min | 6,2 GB, 1 min | 15 GB → 5,2–6,6 GB | `.srf` bit-identici orig/patched; vs Linux ≤ 1,6 µm |
+| `mri_pglands_seg --center_crop` | *in corso* (sul Mac 8.2.0 fallisce senza `FREESURFER_HOME_FSPYTHON`, che di solito imposta `SetUpFreeSurfer.sh`) | | 3,2 GB → 2,7–3,2 GB (orig con oneDNN 0,6 GB) | identici |
+| `mri_WMHsynthseg` (volume intero) | **muore a 32 GB** in 2,5 min | completa in 40 min, ma ~31 GB (attivazioni della UNet a 64 feature, non vol2col) | — (16 GB di RAM non bastano) | *in corso* su crop 128³ |
+| `recon-any` (volume intero) | muore in 2,5 min | oltre 30 GB dopo 29 min | — | *in corso* su crop 128³ |
+| `mri_super_synth` (volume intero) | **ucciso a 30 GB** in 3 min | il primo fix si fermava sulla rete QC (`padding='same'` non gestito → buffer da 50,6 GB); corretto in `47e26b38eb` | — | *in corso* su crop 128³ |
+
+Su Linux con oneDNN orig e patched sono identici (il wrapper non si installa). Senza oneDNN `patched` e `orignomkldnn` sono bit-identici: lo slab non cambia i numeri; le uniche differenze (≤ 1,3 µm sui vertici) sono tra il kernel oneDNN e `slow_conv3d`.
+
+Note:
+- `cpu_conv3d.conv3d_slabs` ora gestisce anche `padding='same'` (anche con padding asimmetrico per kernel pari, kernel anisotropi, dilation, groups): l'autotest `.github/synthmorph-mem/cpu_conv3d_test.py` confronta 18 configurazioni con la conv non spezzata e sono tutte bit-identiche.
+- WMH-SynthSeg, recon-any e SuperSynth a 1 mm su volume intero restano pesanti anche col fix (attivazioni da 2–13 GB per tensore): il fix toglie il buffer vol2col (decine di GB) ma su un Mac da 8–16 GB serviranno comunque swap o crop.
+
+### Problemi dei pacchetti 8.2.0 emersi durante il test
+
+- Linux: 8.2.0 è distribuito solo come `.rpm`/`.deb`; `fs820_updates.sh` rifiuta sistemi che non riconosce (es. Ubuntu 26.04, oggi `ubuntu-latest` su GitHub) e chiede conferma file per file (`read -n 1`).
+- macOS: `mri_pglands_seg` richiede `FREESURFER_HOME_FSPYTHON`, impostata solo da `SetUpFreeSurfer.sh` (il wrapper `fspython` del Mac non la imposta).
+- `mri_claustrum_seg` è uno script `tcsh` (su Ubuntu va installato `tcsh`, come per `recon-all`).
+- `mris_register_josa` senza `-m` cerca il modello in `.`: va passato `-m $FREESURFER_HOME/models/mris_register_josa_20241121_lh.h5`.
