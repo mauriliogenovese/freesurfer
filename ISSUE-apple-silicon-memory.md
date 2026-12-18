@@ -34,3 +34,5 @@ If you agree, I can send a PR with:
 2. Hiding all TF GPUs when CPU is requested in `mri_synthmorph` and `mri_synthseg` (and possibly a shared helper for the other TF tools).
 
 Would you prefer tool-by-tool changes or a shared helper? And would you consider removing or disabling `tensorflow-metal` in the darwin_arm64 package?
+
+As things stand, the new deep-learning tools are practically unusable for Mac users: on a typical Apple Silicon laptop they either crash, get killed or swap for hours. Since a large share of the community works on Macs, fixing this would make a real difference to many people who currently cannot run these tools at all.
