@@ -1,3 +1,4 @@
-# Run id whose Linux tt-* artifacts are the reference for the cross-platform comparison
-# when the current run has no Linux job.
+# Run ids whose tt-* artifacts fill the variants the current run lacks (first listed wins).
+50251372242
+50246698906
 50243133085

@@ -227,7 +227,7 @@ EOF
 cases_torch_b() {
 cat <<EOF
 wmh_synthseg|torch||{H}/bin/mri_WMHsynthseg --i $S1 --o {O}/wmh.mgz --device cpu --threads $T
-recon_any|torch||{H}/bin/fspython {H}/python/packages/recon-any/inference.py --input_image $S1 --output_dir {O} --model_path $fs/models/recon-any --case_type both --cpu --threads $T
+recon_any|torch||mkdir -p {O}/transforms && {H}/bin/fspython {H}/python/packages/recon-any/inference.py --input_image $S1 --output_dir {O} --model_path $fs/models/recon-any --case_type both --cpu --threads $T
 super_synth|torch||{H}/bin/mri_super_synth --i $S1 --o {O} --mode invivo --device cpu --threads $T
 EOF
 }
@@ -261,7 +261,13 @@ group_mem_mb() {
               if(u=="K")n/=1024; else if(u=="G")n*=1024; else if(u=="B")n/=1048576; s+=n }
             END { printf "%d", s }'
     else
-        ps -A -o pgid=,rss= | awk -v g="$pg" '$1==g{s+=$2}END{printf "%d", s/1024}'
+        # RSS + swapped-out pages (the cgroup's memory.high pushes the excess to swap)
+        local p t=0 r w
+        for p in $(ps -A -o pid=,pgid= | awk -v g="$pg" '$2==g{print $1}'); do
+            read -r r w < <(awk '/^VmRSS:/{r=$2} /^VmSwap:/{w=$2} END{print r+0, w+0}' /proc/$p/status 2>/dev/null) || continue
+            t=$(( t + ${r:-0} + ${w:-0} ))
+        done
+        echo $(( t / 1024 ))
     fi
 }
 
