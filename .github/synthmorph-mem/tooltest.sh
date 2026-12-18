@@ -225,10 +225,12 @@ dsurffe_topofit|torch||{H}/bin/dsurffe fit-cortex --image $FSA/mri/brain.mgz --o
 EOF
 }
 cases_torch_b() {
+# 128^3 crop: at full size these need ~30 GB even with the fix (activations), more than a
+# 16 GB Linux runner survives; the crop still makes the unfixed vol2col buffer >10 GB
 cat <<EOF
-wmh_synthseg|torch||{H}/bin/mri_WMHsynthseg --i $S1 --o {O}/wmh.mgz --device cpu --threads $T
-recon_any|torch||mkdir -p {O}/transforms && {H}/bin/fspython {H}/python/packages/recon-any/inference.py --input_image $S1 --output_dir {O} --model_path $fs/models/recon-any --case_type both --cpu --threads $T
-super_synth|torch||{H}/bin/mri_super_synth --i $S1 --o {O} --mode invivo --device cpu --threads $T
+wmh_synthseg|torch||{H}/bin/mri_WMHsynthseg --i $in/T1_crop128.mgz --o {O}/wmh.mgz --device cpu --threads $T
+recon_any|torch||mkdir -p {O}/transforms && {H}/bin/fspython {H}/python/packages/recon-any/inference.py --input_image $in/T1_crop128.mgz --output_dir {O} --model_path $fs/models/recon-any --case_type both --cpu --threads $T
+super_synth|torch||{H}/bin/mri_super_synth --i $in/T1_crop128.mgz --o {O} --mode invivo --device cpu --threads $T
 EOF
 }
 
