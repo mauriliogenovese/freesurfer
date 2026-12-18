@@ -81,11 +81,21 @@ else
     echo "$names" | tee -a "$out/steps.log"
     file=$(echo "$names" | grep -E '\.tar\.gz$' | head -1)
     [ -z "$file" ] && [ "$os" = Darwin ] && file=$(echo "$names" | grep -E '\.pkg$' | head -1)
+    [ -z "$file" ] && [ "$os" = Linux ] && file=$(echo "$names" | grep -E '\.deb$' | head -1)
     [ -n "$file" ] || { log "no package matching '$pattern' in $base/"; exit 1; }
     url=$base/$file
     log "downloading $url"
 
-    if [[ $file == *.tar.gz ]]; then
+    if [[ $file == *.deb ]]; then
+        members=('*/SetUpFreeSurfer.sh' '*/FreeSurferEnv.sh' '*/FreeSurferColorLUT.txt'
+                 '*/bin/fspython' '*/bin/mri_synthmorph' '*/bin/mri_synthseg' '*/bin/mri_synthstrip'
+                 '*/python/*' '*/models/synthmorph*' '*/models/synthseg*' '*/models/synthstrip*' '*/average/mni305.cor.mgz'
+                 '*/subjects/fsaverage/mri/T1.mgz' '*/build-stamp.txt')
+        curl -fL --retry 5 --retry-delay 10 -o "$work/fs.deb" "$url" || { log "download failed"; exit 1; }
+        dpkg-deb --fsys-tarfile "$work/fs.deb" | tar -xf - -C "$work" --wildcards "${members[@]}" \
+            || log "tar exit code non-zero (missing members are tolerated)"
+        rm -f "$work/fs.deb"
+    elif [[ $file == *.tar.gz ]]; then
         members=('*/SetUpFreeSurfer.sh' '*/FreeSurferEnv.sh' '*/FreeSurferColorLUT.txt'
                  '*/bin/fspython' '*/bin/mri_synthmorph' '*/bin/mri_synthseg' '*/bin/mri_synthstrip'
                  '*/python/*' '*/models/synthmorph*' '*/models/synthseg*' '*/models/synthstrip*' '*/average/mni305.cor.mgz'
@@ -115,7 +125,7 @@ else
     done
     mkdir -p "$fsdir/models"
     cp -RP "$src"/models/synthmorph* "$src"/models/synthseg* "$src"/models/synthstrip* "$fsdir/models/"
-    rm -rf "$work/pkg" "$work/freesurfer"
+    rm -rf "$work/pkg" "$work/freesurfer" "$work/usr"
     log "subset ready"
 fi
 

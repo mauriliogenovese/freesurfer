@@ -11,7 +11,7 @@
   "variant": "inventory-linux-8.2.0",
   "runner": "ubuntu-latest",
   "label": "inventory-linux-8.2.0",
-  "pattern": "linux-(ubuntu22|rocky9)_x86_64.*tar.gz",
+  "pattern": "ubuntu24-8.2.0_amd64.deb",
   "fsarch": "linux_x86_64",
   "inventory": true,
   "fs_version": "8.2.0"
