@@ -1,0 +1,57 @@
+variant: env-mac-arm64-8.2.0
+base: https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.2.0 pattern: darwin_arm64
+uname: Darwin sjc20-cw714-e4287d87-aa9e-42e5-9815-782a9e5ed9ae-567E5B6C8F36.local 25.6.0 Darwin Kernel Version 25.6.0: Mon Oct 12 00:39:04 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_VMAPPLE arm64
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+cpu: Apple M1 (Virtual)
+hw.memsize: 7516192768
+hw.ncpu: 3
+hw.optional.arm64: 1
+rosetta (oahd running): yes
+ROSETTA_ADVERTISE_AVX=
+avx native:  avx2: 
+avx x86_64: 0 avx2: 0
+swap: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk2s5   320Gi   204Gi    95Gi    69%    1.9M  997M    0%   /System/Volumes/Data
+FREESURFER_HOME=/Users/runner/work/_temp/fs-darwin_arm64
+freesurfer-macOS-darwin_arm64-8.2.0-20260314-d932c45
+total 8624120
+-rwxr-xr-x  1 runner  staff    51455312 Dec 18 05:18 synthmorph.affine.2.h5
+-rwxr-xr-x  1 runner  staff  3508630424 Dec 18 05:18 synthmorph.deform.3.h5
+-rwxr-xr-x  1 runner  staff    51656152 Dec 18 05:18 synthmorph.rigid.1.h5
+-rwxr-xr-x  1 runner  staff    53079056 Dec 18 05:18 synthseg_1.0.h5
+-rwxr-xr-x  1 runner  staff    53079152 Dec 18 05:18 synthseg_2.0.h5
+-rwxr-xr-x  1 runner  staff         148 Dec 18 05:18 synthseg_denoiser_labels_2.0.npy
+-rwxr-xr-x  1 runner  staff    53090840 Dec 18 05:18 synthseg_parc_2.0.h5
+-rwxr-xr-x  1 runner  staff         404 Dec 18 05:18 synthseg_parcellation_labels.npy
+-rwxr-xr-x  1 runner  staff        8684 Dec 18 05:18 synthseg_parcellation_names.npy
+-rwxr-xr-x  1 runner  staff   159121352 Dec 18 05:18 synthseg_photo_both_1.0.h5
+-rwxr-xr-x  1 runner  staff   159114824 Dec 18 05:18 synthseg_photo_single_1.0.h5
+-rwxr-xr-x  1 runner  staff    49878004 Dec 18 05:18 synthseg_qc_2.0.h5
+-rwxr-xr-x  1 runner  staff         348 Dec 18 05:18 synthseg_qc_labels_2.0.npy
+-rwxr-xr-x  1 runner  staff         344 Dec 18 05:18 synthseg_qc_labels.npy
+-rwxr-xr-x  1 runner  staff        4528 Dec 18 05:18 synthseg_qc_names_2.0.npy
+-rwxr-xr-x  1 runner  staff        4448 Dec 18 05:18 synthseg_qc_names.npy
+-rwxr-xr-x  1 runner  staff   214606800 Dec 18 05:18 synthseg_robust_2.0.h5
+-rwxr-xr-x  1 runner  staff         348 Dec 18 05:18 synthseg_segmentation_labels_2.0.npy
+-rwxr-xr-x  1 runner  staff         376 Dec 18 05:18 synthseg_segmentation_labels_photo_both_1.0.npy
+-rwxr-xr-x  1 runner  staff         296 Dec 18 05:18 synthseg_segmentation_labels_photo_single_1.0.npy
+-rwxr-xr-x  1 runner  staff         344 Dec 18 05:18 synthseg_segmentation_labels.npy
+-rwxr-xr-x  1 runner  staff        7168 Dec 18 05:18 synthseg_segmentation_names_2.0.npy
+-rwxr-xr-x  1 runner  staff        4864 Dec 18 05:18 synthseg_segmentation_names_photo_both_1.0.npy
+-rwxr-xr-x  1 runner  staff        2816 Dec 18 05:18 synthseg_segmentation_names_photo_single_1.0.npy
+-rwxr-xr-x  1 runner  staff        7040 Dec 18 05:18 synthseg_segmentation_names.npy
+-rwxr-xr-x  1 runner  staff         348 Dec 18 05:18 synthseg_topological_classes_2.0.npy
+-rwxr-xr-x  1 runner  staff         376 Dec 18 05:18 synthseg_topological_classes_photo_both_1.0.npy
+-rwxr-xr-x  1 runner  staff         296 Dec 18 05:18 synthseg_topological_classes_photo_single_1.0.npy
+-rwxr-xr-x  1 runner  staff         344 Dec 18 05:18 synthseg_topological_classes.npy
+-rwxr-xr-x  1 runner  staff    30851709 Dec 18 05:18 synthstrip.1.pt
+-rwxr-xr-x  1 runner  staff    30851709 Dec 18 05:18 synthstrip.nocsf.1.pt
+7.4G	/Users/runner/work/_temp/fs-darwin_arm64
+3.3G	/Users/runner/work/_temp/fs-darwin_arm64/python
+4.1G	/Users/runner/work/_temp/fs-darwin_arm64/models
+/Users/runner/work/_temp/fs-darwin_arm64/python/bin/python3: Mach-O 64-bit executable arm64
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk2s5   320Gi   212Gi    87Gi    71%    2.0M  916M    0%   /System/Volumes/Data
