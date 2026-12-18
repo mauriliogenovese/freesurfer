@@ -1,0 +1,24 @@
+Command terminated by signal 9
+	Command being timed: "bash -c /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/fspython /home/runner/work/_temp/tt/freesurfer-8.2.0/python/packages/recon-any/inference.py --input_image /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz --output_dir /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/recon_any/orignomkldnn --model_path /home/runner/work/_temp/tt/freesurfer-8.2.0/models/recon-any --case_type both --cpu --threads 4"
+	User time (seconds): 41.68
+	System time (seconds): 120.95
+	Percent of CPU this job got: 9%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 29:37.56
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15301052
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 57949
+	Minor (reclaiming a frame) page faults: 24148063
+	Voluntary context switches: 88934
+	Involuntary context switches: 30875
+	Swaps: 0
+	File system inputs: 7196104
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

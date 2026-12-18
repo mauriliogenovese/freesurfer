@@ -1,0 +1,16 @@
+Running command:
+fspython /home/runner/work/_temp/tt/freesurfer-8.2.0/python/packages/SuperSynth//scripts/inference.py --i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz --o /home/runner/work/freesurfer/freesurfer/out/tt-torch_b-linux/outputs/super_synth/orignomkldnn --mode invivo --device cpu --threads 4 --model_file /home/runner/work/_temp/tt/freesurfer-8.2.0/models/SuperSynth_August_2025.pth --test_time_flipping
+  
+fspython local path #@# ======================================
+fspython PYTHONPATH /home/runner/work/_temp/tt/site/nomkldnn:/home/runner/work/_temp/tt/freesurfer-8.2.0/python/packages
+It seems like your input is an image file
+Preparing model and loading weights
+Preparing model and loading weights
+Working on image 1 of 1: /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz
+   Mode is: invivo
+   Reading, resampling, and padding input image
+   Pushing data through the CNN
+*** Something went wrong with this file, skipping to the next ***
+Error trace: [enforce fail at alloc_cpu.cpp:83] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 119587995648 bytes. Error code 12 (Cannot allocate memory)
+   All done, waiting for results of final image to get written do disk
+   Processing all cases took: 1.7031 seconds

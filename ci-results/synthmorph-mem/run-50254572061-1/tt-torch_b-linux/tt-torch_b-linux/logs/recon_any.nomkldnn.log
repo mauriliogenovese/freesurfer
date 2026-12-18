@@ -1,0 +1,10 @@
+fspython local path #@# ======================================
+fspython PYTHONPATH /home/runner/work/_temp/tt/site/nomkldnn:/home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages
+using CPU, hiding all CUDA_VISIBLE_DEVICES
+using 4 thread(s)
+Reading, resampling, and padding input image
+Preparing model and loading weights
+Pushing data through the CNN
+  First pass: without flipping
+  Second pass: with flipping
+Computing Talairach transform
