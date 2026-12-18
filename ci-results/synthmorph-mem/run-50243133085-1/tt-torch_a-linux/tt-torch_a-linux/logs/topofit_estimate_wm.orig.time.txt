@@ -1,0 +1,23 @@
+	Command being timed: "bash -c cp -R /home/runner/work/_temp/tt/inputs/sd /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/orig/sd && /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mris_estimate_wm -s fsavg -d /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/topofit_estimate_wm/orig/sd --hemi lh"
+	User time (seconds): 47.55
+	System time (seconds): 30.44
+	Percent of CPU this job got: 183%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:42.43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6199148
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 44
+	Minor (reclaiming a frame) page faults: 17046862
+	Voluntary context switches: 557
+	Involuntary context switches: 23752
+	Swaps: 0
+	File system inputs: 52232
+	File system outputs: 15184
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

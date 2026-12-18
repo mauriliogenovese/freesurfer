@@ -1,0 +1,48 @@
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_synthstrip", line 293, in <module>
+    sdt = model(inp).squeeze().cpu()
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_synthstrip", line 218, in forward
+    x = conv(x)
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_synthstrip", line 240, in forward
+    out = self.conv(x)
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1518, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1527, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/torch/nn/modules/conv.py", line 610, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+  File "/home/runner/work/_temp/tt/freesurfer-8.2.0/python/lib/python3.8/site-packages/torch/nn/modules/conv.py", line 605, in _conv_forward
+    return F.conv3d(
+RuntimeError: [enforce fail at alloc_cpu.cpp:83] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 65229815808 bytes. Error code 12 (Cannot allocate memory)
+Command exited with non-zero status 1
+	Command being timed: "bash -c /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_synthstrip -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -m /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/synthstrip/orignomkldnn/mask.mgz -t 4"
+	User time (seconds): 58.44
+	System time (seconds): 66.73
+	Percent of CPU this job got: 41%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:00.92
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15527188
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1315196
+	Minor (reclaiming a frame) page faults: 20522819
+	Voluntary context switches: 1322251
+	Involuntary context switches: 12120
+	Swaps: 0
+	File system inputs: 35493440
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
