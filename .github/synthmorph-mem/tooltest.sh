@@ -31,12 +31,13 @@ T=${TT_THREADS:-$ncpu}
 log() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$out/steps.log"; }
 
 # On a 16 GB Linux runner a tool at ~15 GB starves the runner agent ("lost communication").
-# Run everything below in a cgroup capped at TT_CGROUP_GB of RAM: beyond that it swaps.
+# Run everything below in a cgroup with memory.high = TT_CGROUP_GB: beyond that it is
+# throttled and swaps (memory.max calls the OOM killer when reclaim lags behind).
 if [ "$(uname)" = Linux ] && [ -n "${TT_CGROUP_GB:-}" ] && [ -f /sys/fs/cgroup/cgroup.controllers ]; then
     cg=/sys/fs/cgroup/tooltest
-    if sudo mkdir -p $cg && echo "${TT_CGROUP_GB}G" | sudo tee $cg/memory.max >/dev/null \
+    if sudo mkdir -p $cg && echo "${TT_CGROUP_GB}G" | sudo tee $cg/memory.high >/dev/null \
             && echo $$ | sudo tee $cg/cgroup.procs >/dev/null; then
-        log "cgroup $cg: memory.max $(cat $cg/memory.max), swap.max $(cat $cg/memory.swap.max 2>/dev/null)"
+        log "cgroup $cg: memory.high $(cat $cg/memory.high), swap.max $(cat $cg/memory.swap.max 2>/dev/null)"
     else
         log "cgroup setup failed, running without RAM cap"
     fi
