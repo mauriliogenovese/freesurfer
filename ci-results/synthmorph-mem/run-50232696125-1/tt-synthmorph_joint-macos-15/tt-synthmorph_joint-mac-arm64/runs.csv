@@ -1,0 +1,3 @@
+group,case,variant,exit,seconds,peak_mem_mb,killed,time_maxrss_mb,time_peak_footprint_mb,machine
+synthmorph_joint,synthmorph_joint,orig,1,274,16384,no,2730,17306,arm64
+synthmorph_joint,synthmorph_joint,patched,0,2982,12288,no,5231,12284,arm64

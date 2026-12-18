@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/mri_synthmorph", line 398, in <module>
+    registration.register(arg)
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/packages/synthmorph/registration.py", line 248, in register
+    pred = tuple(map(tf.squeeze, model(inputs)))
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 70, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/backend.py", line 3582, in concatenate
+    return tf.concat([to_dense(x) for x in tensors], axis)
+tensorflow.python.framework.errors_impl.ResourceExhaustedError: Exception encountered when calling layer 'concatenate_4' (type Concatenate).
+
+{{function_node __wrapped__ConcatV2_N_2_device_/job:localhost/replica:0/task:0/device:GPU:0}} OOM when allocating tensor with shape[1,128,128,128,512] and type float on /job:localhost/replica:0/task:0/device:GPU:0 by allocator Simple allocator [Op:ConcatV2] name: concat
+
+Call arguments received by layer 'concatenate_4' (type Concatenate):
+  • inputs=['tf.Tensor(shape=(1, 128, 128, 128, 256), dtype=float32)', 'tf.Tensor(shape=(1, 128, 128, 128, 256), dtype=float32)']
+      273.37 real       156.08 user        56.14 sys
+          2862628864  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             2127245  page reclaims
+               15174  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               95197  voluntary context switches
+              602019  involuntary context switches
+         18147258816  peak memory footprint
