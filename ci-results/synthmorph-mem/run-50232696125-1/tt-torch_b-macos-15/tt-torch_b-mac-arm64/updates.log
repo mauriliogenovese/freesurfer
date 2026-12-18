@@ -1,0 +1,274 @@
+Machine context is darwin_arm64
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    24  100    24    0     0    440      0 --:--:-- --:--:-- --:--:--   444
+ls: patch_data_2*.tgz: No such file or directory
+No existing patch_data_2*.tgz archive file found.
+Attempting to dowload archive file patch_data_20260625.tgz.
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 22.4M  100 22.4M    0     0  44.9M      0 --:--:-- --:--:-- --:--:-- 45.0M
+
+-------- Processing ./bin/mri_histo_atlas_segment_fireants --------
+checksum of downloaded file OK.
+Remarks for this update: Updated citations in mri_histo_atlas_segment_fireants
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/mri_histo_atlas_segment_fireants
+
+-------- Processing ./bin/recon-all --------
+checksum of downloaded file OK.
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/recon-all
+
+-------- Processing ./bin/mri_glmfit --------
+checksum of downloaded file OK.
+Remarks for this update: Re-added Logan KM
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/mri_glmfit
+
+-------- Processing ./bin/segmentHA_T2.sh --------
+checksum of downloaded file OK.
+Remarks for this update: Fix typos in segmentHA_T2.sh
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/segmentHA_T2.sh
+
+-------- Processing ./bin/SegmentAAN.sh --------
+checksum of downloaded file OK.
+Remarks for this update: Print right path of output in SegmentAAN.sh
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/SegmentAAN.sh
+
+-------- Processing ./bin/create_nnUNet_v1.7_env.sh --------
+checksum of downloaded file OK.
+Remarks for this update: Upgrade python version to 3.9 to allow nnUnet installation for mri_tumorsynth
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/create_nnUNet_v1.7_env.sh
+
+-------- Processing ./bin/mri_dualperm --------
+checksum of downloaded file OK.
+Remarks for this update: Added MaxDV to mri_dualperm command.
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/mri_dualperm
+
+-------- Processing ./bin/mri_tumorsynth --------
+checksum of downloaded file OK.
+Remarks for this update: Fixing the problems with i++ exit status that was incompatible with set -e
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/mri_tumorsynth
+
+-------- Processing ./bin/rca-surfreg --------
+checksum of downloaded file OK.
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./bin/rca-surfreg
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/layers.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/layers.py
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/layers.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/layers.cpython-38.pyc
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/models.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/models.cpython-38.pyc
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/utils.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/utils.cpython-38.pyc
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/__init__.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/__init__.cpython-38.pyc
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/utils.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/utils.py
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/models.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/models.py
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__init__.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__init__.py
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_tensors.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_tensors.py
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/layers.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/layers.py
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/layers.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/layers.cpython-38.pyc
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/utils.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/utils.cpython-38.pyc
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_tensors.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_tensors.cpython-38.pyc
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/__init__.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/__init__.cpython-38.pyc
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_volumes.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_volumes.cpython-38.pyc
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/utils.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/utils.py
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_volumes.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_volumes.py
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__init__.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__init__.py
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__pycache__/__init__.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__pycache__/__init__.cpython-38.pyc
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__init__.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__init__.py
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/predict.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/predict.cpython-38.pyc
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/evaluate.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/evaluate.cpython-38.pyc
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/__init__.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/__init__.cpython-38.pyc
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/predict.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/predict.py
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/evaluate.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/evaluate.py
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__init__.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__init__.py
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/INSTALLER --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/INSTALLER
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/METADATA --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/METADATA
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/WHEEL --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/WHEEL
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/top_level.txt --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/top_level.txt
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/RECORD --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/RECORD
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/REQUESTED --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/REQUESTED
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/LICENSE.txt --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/LICENSE.txt
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/direct_url.json --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/direct_url.json
+
+-------- Processing ./python/packages/SuperSynth/scripts/inference.py --------
+checksum of downloaded file OK.
+Remarks for this update: Reinstating logic that was unintentionally dropped during refactor
+
+Skipping replacing /Users/runner/work/_temp/tt/freesurfer-8.2.0/./python/packages/SuperSynth/scripts/inference.py
