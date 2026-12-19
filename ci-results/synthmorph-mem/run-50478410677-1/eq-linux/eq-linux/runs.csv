@@ -1,0 +1,9 @@
+tool,run,exit,seconds,peak_ram_mb,killed,probe
+synthstrip,onednn,0,13,5760,no,mri_synthstrip mkldnn_enabled=True cpu_conv3d_imported=True slab_wrapper=False;
+synthstrip,no-onednn,0,65,4463,no,mri_synthstrip mkldnn_enabled=False cpu_conv3d_imported=True slab_wrapper=True;
+pglands,onednn,0,4,966,no,mri_pglands_seg mkldnn_enabled=True cpu_conv3d_imported=True slab_wrapper=False;
+pglands,no-onednn,0,8,3231,no,mri_pglands_seg mkldnn_enabled=False cpu_conv3d_imported=True slab_wrapper=True;
+estimate_wm,onednn,0,34,6047,no,mris_estimate_wm mkldnn_enabled=True cpu_conv3d_imported=True slab_wrapper=False;
+estimate_wm,no-onednn,0,44,4970,no,mris_estimate_wm mkldnn_enabled=False cpu_conv3d_imported=True slab_wrapper=True;
+topofit,onednn,0,31,5725,no,dsurffe mkldnn_enabled=True cpu_conv3d_imported=True slab_wrapper=False;
+topofit,no-onednn,0,45,5540,no,dsurffe mkldnn_enabled=False cpu_conv3d_imported=True slab_wrapper=True;

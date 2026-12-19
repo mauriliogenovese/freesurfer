@@ -1,0 +1,13 @@
+tool,file,metric,value
+synthstrip,mask.mgz,identical,True
+synthstrip,stripped.mgz,identical,True
+pglands,pglands.mgz,identical,True
+estimate_wm,sd/fsavg/surf/lh.white.topofit,max_vertex_dist_mm,0.00100121
+estimate_wm,sd/fsavg/surf/lh.white.topofit,mean_vertex_dist_mm,1.25951e-05
+estimate_wm,sd/fsavg/surf/lh.white.topofit,identical,False
+topofit,cortex-ext-lh.srf,max_vertex_dist_mm,0.000509644
+topofit,cortex-ext-lh.srf,mean_vertex_dist_mm,3.80595e-05
+topofit,cortex-ext-lh.srf,identical,False
+topofit,cortex-int-lh.srf,max_vertex_dist_mm,0.000252491
+topofit,cortex-int-lh.srf,mean_vertex_dist_mm,3.41208e-05
+topofit,cortex-int-lh.srf,identical,False

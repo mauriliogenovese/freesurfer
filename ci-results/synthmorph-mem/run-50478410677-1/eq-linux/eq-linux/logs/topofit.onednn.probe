@@ -1,0 +1,1 @@
+dsurffe mkldnn_enabled=True cpu_conv3d_imported=True slab_wrapper=False

@@ -1,0 +1,4 @@
+fspython local path #@# ======================================
+fspython PYTHONPATH /home/runner/work/_temp/tt/equiv/site:/home/runner/work/_temp/tt/equiv/shadow/freesurfer/python/packages
+Performing pglands segmentation of /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz
+Segmentation complete! saving output as /home/runner/work/_temp/tt/equiv/outputs/pglands/no-onednn/pglands.mgz

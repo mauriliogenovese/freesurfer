@@ -1,0 +1,6 @@
+fspython local path #@# ======================================
+fspython PYTHONPATH /home/runner/work/_temp/tt/equiv/site:/home/runner/work/_temp/tt/equiv/shadow/freesurfer/python/packages
+Configuring model on the CPU
+Using subject volume norm.mgz
+/home/runner/work/_temp/tt/equiv/outputs/estimate_wm/onednn/sd/fsavg/mri/norm.mgz
+Wrote surface to: /home/runner/work/_temp/tt/equiv/outputs/estimate_wm/onednn/sd/fsavg/surf/lh.white.topofit

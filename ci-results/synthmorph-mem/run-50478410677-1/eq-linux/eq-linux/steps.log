@@ -1,0 +1,23 @@
+[10:55:52] FREESURFER_HOME=/home/runner/work/_temp/tt/freesurfer-8.2.0 (freesurfer-linux-ubuntu24_x86_64-8.2.0-20260314-d932c45); out=/home/runner/work/_temp/tt/equiv; threads=4; RAM limit 22 GB
+[10:55:52] fix not in the install: building a patched shadow tree in /home/runner/work/_temp/tt/equiv/shadow/freesurfer
+[10:55:54] torch 2.1.2+cpu, oneDNN available
+[10:55:54] run synthstrip/onednn: /home/runner/work/_temp/tt/equiv/shadow/freesurfer/bin/mri_synthstrip -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -o /home/runner/work/_temp/tt/equiv/outputs/synthstrip/onednn/stripped.mgz -m /home/runner/work/_temp/tt/equiv/outputs/synthstrip/onednn/mask.mgz -t 4
+[10:56:07]   exit 0, 13 s, peak 5760 MB, mri_synthstrip mkldnn_enabled=True cpu_conv3d_imported=True slab_wrapper=False;
+[10:56:07] run synthstrip/no-onednn: /home/runner/work/_temp/tt/equiv/shadow/freesurfer/bin/mri_synthstrip -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -o /home/runner/work/_temp/tt/equiv/outputs/synthstrip/no-onednn/stripped.mgz -m /home/runner/work/_temp/tt/equiv/outputs/synthstrip/no-onednn/mask.mgz -t 4
+[10:57:13]   exit 0, 65 s, peak 4463 MB, mri_synthstrip mkldnn_enabled=False cpu_conv3d_imported=True slab_wrapper=True;
+[10:57:14] synthstrip: 2/2 files identical
+[10:57:14] run pglands/onednn: /home/runner/work/_temp/tt/equiv/shadow/freesurfer/bin/mri_pglands_seg -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -o /home/runner/work/_temp/tt/equiv/outputs/pglands/onednn/pglands.mgz --center_crop
+[10:57:17]   exit 0, 4 s, peak 966 MB, mri_pglands_seg mkldnn_enabled=True cpu_conv3d_imported=True slab_wrapper=False;
+[10:57:17] run pglands/no-onednn: /home/runner/work/_temp/tt/equiv/shadow/freesurfer/bin/mri_pglands_seg -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -o /home/runner/work/_temp/tt/equiv/outputs/pglands/no-onednn/pglands.mgz --center_crop
+[10:57:25]   exit 0, 8 s, peak 3231 MB, mri_pglands_seg mkldnn_enabled=False cpu_conv3d_imported=True slab_wrapper=True;
+[10:57:26] pglands: 1/1 files identical
+[10:57:26] run estimate_wm/onednn: cp -R /home/runner/work/_temp/tt/equiv/inputs/sd /home/runner/work/_temp/tt/equiv/outputs/estimate_wm/onednn/sd && SUBJECTS_DIR=/home/runner/work/_temp/tt/equiv/outputs/estimate_wm/onednn/sd /home/runner/work/_temp/tt/equiv/shadow/freesurfer/bin/mris_estimate_wm -s fsavg -d /home/runner/work/_temp/tt/equiv/outputs/estimate_wm/onednn/sd --hemi lh
+[10:58:00]   exit 0, 34 s, peak 6047 MB, mris_estimate_wm mkldnn_enabled=True cpu_conv3d_imported=True slab_wrapper=False;
+[10:58:00] run estimate_wm/no-onednn: cp -R /home/runner/work/_temp/tt/equiv/inputs/sd /home/runner/work/_temp/tt/equiv/outputs/estimate_wm/no-onednn/sd && SUBJECTS_DIR=/home/runner/work/_temp/tt/equiv/outputs/estimate_wm/no-onednn/sd /home/runner/work/_temp/tt/equiv/shadow/freesurfer/bin/mris_estimate_wm -s fsavg -d /home/runner/work/_temp/tt/equiv/outputs/estimate_wm/no-onednn/sd --hemi lh
+[10:58:45]   exit 0, 44 s, peak 4970 MB, mris_estimate_wm mkldnn_enabled=False cpu_conv3d_imported=True slab_wrapper=True;
+[10:58:45] estimate_wm: 0/1 files identical; sd/fsavg/surf/lh.white.topofit: max vertex distance 1.0e-03 mm
+[10:58:45] run topofit/onednn: /home/runner/work/_temp/tt/equiv/shadow/freesurfer/bin/dsurffe fit-cortex --image /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/brain.mgz --outdir /home/runner/work/_temp/tt/equiv/outputs/topofit/onednn --io si --cpu --threads 4 --hemi lh
+[10:59:16]   exit 0, 31 s, peak 5725 MB, dsurffe mkldnn_enabled=True cpu_conv3d_imported=True slab_wrapper=False;
+[10:59:16] run topofit/no-onednn: /home/runner/work/_temp/tt/equiv/shadow/freesurfer/bin/dsurffe fit-cortex --image /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/mri/brain.mgz --outdir /home/runner/work/_temp/tt/equiv/outputs/topofit/no-onednn --io si --cpu --threads 4 --hemi lh
+[11:00:00]   exit 0, 45 s, peak 5540 MB, dsurffe mkldnn_enabled=False cpu_conv3d_imported=True slab_wrapper=True;
+[11:00:00] topofit: 0/2 files identical; cortex-ext-lh.srf: max vertex distance 5.1e-04 mm; cortex-int-lh.srf: max vertex distance 2.5e-04 mm
