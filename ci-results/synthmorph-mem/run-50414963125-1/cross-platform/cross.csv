@@ -1,0 +1,9 @@
+case,a,b,file,kind,metric,value
+pglands,linux:orig,macos-15b:orig,pglands.mgz,labels,frac_equal,1
+pglands,linux:orig,macos-15b:orig,pglands.mgz,labels,mean_dice,1
+pglands,linux:orig,macos-15b:orig,pglands.mgz,labels,min_dice,1
+pglands,linux:orig,macos-15b:orig,pglands.mgz,labels,n_labels,4
+pglands,linux:orig,macos-15b:patched,pglands.mgz,labels,frac_equal,1
+pglands,linux:orig,macos-15b:patched,pglands.mgz,labels,mean_dice,1
+pglands,linux:orig,macos-15b:patched,pglands.mgz,labels,min_dice,1
+pglands,linux:orig,macos-15b:patched,pglands.mgz,labels,n_labels,4
