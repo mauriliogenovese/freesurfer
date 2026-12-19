@@ -350,8 +350,9 @@ echo "case,a,b,file,kind,metric,value" >"$out/compare.csv"
     if [ -z "$variants" ]; then
         variants="orig patched"
         [ "$kind" = torch ] && [ "$os" = Linux ] && variants="orig patched nomkldnn orignomkldnn"
-        # torch_b: the unfixed slow_conv3d path wants tens of GB and swaps the runner to death
-        [ "$group" = torch_b ] && variants=${variants/ orignomkldnn/}
+        # the unfixed slow_conv3d path wants tens of GB and swaps the runner to death:
+        # skip it for torch_b and for targeted reruns (TT_CASES), it was measured in full runs
+        { [ "$group" = torch_b ] || [ -n "${TT_CASES:-}" ]; } && variants=${variants/ orignomkldnn/}
     fi
     for v in $variants; do run_one "$c" "$v" "$tmpl" </dev/null; done
     for v in $variants; do [ "$v" = orig ] || compare "$c" orig "$v"; done
