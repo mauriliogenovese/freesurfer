@@ -1,0 +1,4 @@
+group,case,variant,exit,seconds,peak_mem_mb,killed,time_maxrss_mb,time_peak_footprint_mb,machine
+torch_a,synthstrip,orig,0,19,5701,no,5771,NA,x86_64
+torch_a,synthstrip,patched,0,19,5311,no,5766,NA,x86_64
+torch_a,synthstrip,nomkldnn,0,75,4527,no,5051,NA,x86_64

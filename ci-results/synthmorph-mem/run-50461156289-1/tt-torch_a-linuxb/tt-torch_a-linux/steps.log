@@ -1,0 +1,48 @@
+[07:42:28] cgroup /sys/fs/cgroup/tooltest: memory.high 13958643712, swap.max max
+[07:42:28] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.2.0/freesurfer_ubuntu24-8.2.0_amd64.deb
+[07:44:32] installed freesurfer-linux-ubuntu24_x86_64-8.2.0-20260314-d932c45 at /home/runner/work/_temp/tt/freesurfer-8.2.0; 11G
+[07:44:36] updates (fs820_updates.sh): exit 0; 11 files processed
+-------- Processing ./python/packages/SuperSynth/scripts/inference.py --------
+Remarks for this update: Reinstating logic that was unintentionally dropped during refactor
+-------- Processing ./python/lib/python3.8/site-packages/samseg/gems/gemsbindings.cpython-38-x86_64-linux-gnu.so --------
+Remarks for this update: add gemsbindings.cpython python 3.8 library
+-------- Processing ./bin/mri_histo_atlas_segment_fireants --------
+Remarks for this update: Updated citations in mri_histo_atlas_segment_fireants
+-------- Processing ./bin/mri_dualperm --------
+Remarks for this update: Added MaxDV to mri_dualperm command.
+-------- Processing ./bin/segmentHA_T2.sh --------
+Remarks for this update: Fix typos in segmentHA_T2.sh
+-------- Processing ./bin/SegmentAAN.sh --------
+Remarks for this update: Print right path of output in SegmentAAN.sh
+-------- Processing ./bin/rca-surfreg --------
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+-------- Processing ./bin/recon-all --------
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+-------- Processing ./bin/mri_glmfit --------
+Remarks for this update: Re-added Logan KM
+-------- Processing ./bin/create_nnUNet_v1.7_env.sh --------
+Remarks for this update: Upgrade python version to 3.9 to allow nnUnet installation for mri_tumorsynth
+-------- Processing ./bin/mri_tumorsynth --------
+Remarks for this update: Fixing the problems with i++ exit status that was incompatible with set -e
+[07:44:45] tcsh: /usr/bin/tcsh
+[07:44:45] shadow tree ready; patched files: 17 (patch rc 0)
+[07:44:56] inputs: inputs ok
+[07:44:56] run synthstrip/orig: /home/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_synthstrip -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -m /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/synthstrip/orig/mask.mgz -t 4
+NeuroImage 206 (2022), 119474
+https://doi.org/10.1016/j.neuroimage.2022.119474
+
+Website: https://synthstrip.io
+
+[07:45:15] run synthstrip/patched: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_synthstrip -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -m /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/synthstrip/patched/mask.mgz -t 4
+NeuroImage 206 (2022), 119474
+https://doi.org/10.1016/j.neuroimage.2022.119474
+
+Website: https://synthstrip.io
+
+[07:45:34] run synthstrip/nomkldnn: /home/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_synthstrip -i /home/runner/work/_temp/tt/freesurfer-8.2.0/subjects/sample-001.mgz -m /home/runner/work/freesurfer/freesurfer/out/tt-torch_a-linux/outputs/synthstrip/nomkldnn/mask.mgz -t 4
+NeuroImage 206 (2022), 119474
+https://doi.org/10.1016/j.neuroimage.2022.119474
+
+Website: https://synthstrip.io
+
+[07:46:50] done

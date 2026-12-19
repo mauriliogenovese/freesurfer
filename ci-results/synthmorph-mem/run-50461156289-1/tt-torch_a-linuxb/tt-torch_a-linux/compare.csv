@@ -1,0 +1,9 @@
+case,a,b,file,kind,metric,value
+synthstrip,orig,patched,mask.mgz,labels,frac_equal,1
+synthstrip,orig,patched,mask.mgz,labels,mean_dice,1
+synthstrip,orig,patched,mask.mgz,labels,min_dice,1
+synthstrip,orig,patched,mask.mgz,labels,n_labels,1
+synthstrip,orig,nomkldnn,mask.mgz,labels,frac_equal,1
+synthstrip,orig,nomkldnn,mask.mgz,labels,mean_dice,1
+synthstrip,orig,nomkldnn,mask.mgz,labels,min_dice,1
+synthstrip,orig,nomkldnn,mask.mgz,labels,n_labels,1
