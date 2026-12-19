@@ -1,0 +1,5 @@
+case,a,b,file,kind,metric,value
+synthstrip,linux:orig,macos-15c:patched,mask.mgz,labels,frac_equal,1
+synthstrip,linux:orig,macos-15c:patched,mask.mgz,labels,mean_dice,1
+synthstrip,linux:orig,macos-15c:patched,mask.mgz,labels,min_dice,1
+synthstrip,linux:orig,macos-15c:patched,mask.mgz,labels,n_labels,1
