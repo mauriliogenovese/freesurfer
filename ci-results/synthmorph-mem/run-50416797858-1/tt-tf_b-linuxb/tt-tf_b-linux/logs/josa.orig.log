@@ -1,0 +1,11 @@
+prefix file /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/josa/orig/lh.sphere.reg.prefixed
+output file /home/runner/work/freesurfer/freesurfer/out/tt-tf_b-linux/outputs/josa/orig/lh.sphere.reg
+model file /home/runner/work/_temp/tt/freesurfer-8.2.0/models/mris_register_josa_20241121_lh.h5
+Using 4 thread(s)
+parameterizing cortical features ... done
+constructing the network ... LocalParamWithInput: Consider using neuron.layers.LocalParam()
+Model weights loaded
+done
+registering to the atlas ... done
+saving sphere.reg to disk ... done
+removing intersecting vertices ... done

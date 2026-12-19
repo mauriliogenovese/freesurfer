@@ -1,0 +1,4 @@
+case,a,b,file,kind,metric,value
+josa,orig,hidegpu,lh.sphere.reg,surface,max_dist_mm,0
+josa,orig,hidegpu,lh.sphere.reg,surface,mean_dist_mm,0
+josa,orig,hidegpu,lh.sphere.reg,surface,identical,True

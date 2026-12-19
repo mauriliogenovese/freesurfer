@@ -1,0 +1,3 @@
+group,case,variant,exit,seconds,peak_mem_mb,killed,time_maxrss_mb,time_peak_footprint_mb,machine
+tf_b,josa,orig,0,11,1067,no,1170,NA,x86_64
+tf_b,josa,hidegpu,0,11,1053,no,1174,NA,x86_64
