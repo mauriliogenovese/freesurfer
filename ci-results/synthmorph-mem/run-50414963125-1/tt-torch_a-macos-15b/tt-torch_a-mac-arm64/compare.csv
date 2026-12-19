@@ -1,0 +1,5 @@
+case,a,b,file,kind,metric,value
+pglands,orig,patched,pglands.mgz,labels,frac_equal,1
+pglands,orig,patched,pglands.mgz,labels,mean_dice,1
+pglands,orig,patched,pglands.mgz,labels,min_dice,1
+pglands,orig,patched,pglands.mgz,labels,n_labels,4

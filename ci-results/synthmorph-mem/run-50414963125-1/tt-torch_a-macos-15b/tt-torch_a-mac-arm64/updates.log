@@ -1,0 +1,406 @@
+Machine context is darwin_arm64
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    24  100    24    0     0    100      0 --:--:-- --:--:-- --:--:--   100
+ls: patch_data_2*.tgz: No such file or directory
+No existing patch_data_2*.tgz archive file found.
+Attempting to dowload archive file patch_data_20260625.tgz.
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  4 22.4M    4 1054k    0     0  1545k      0  0:00:14 --:--:--  0:00:14 1543k100 22.4M  100 22.4M    0     0  16.1M      0  0:00:01  0:00:01 --:--:-- 16.1M
+
+-------- Processing ./bin/mri_histo_atlas_segment_fireants --------
+checksum of downloaded file OK.
+Remarks for this update: Updated citations in mri_histo_atlas_segment_fireants
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./bin/mri_histo_atlas_segment_fireants | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./bin/mri_histo_atlas_segment_fireants
+Checksum OK after update.
+
+-------- Processing ./bin/recon-all --------
+checksum of downloaded file OK.
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./bin/recon-all | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./bin/recon-all
+Checksum OK after update.
+
+-------- Processing ./bin/mri_glmfit --------
+checksum of downloaded file OK.
+Remarks for this update: Re-added Logan KM
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./bin/mri_glmfit | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./bin/mri_glmfit
+Checksum OK after update.
+
+-------- Processing ./bin/segmentHA_T2.sh --------
+checksum of downloaded file OK.
+Remarks for this update: Fix typos in segmentHA_T2.sh
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./bin/segmentHA_T2.sh | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./bin/segmentHA_T2.sh
+Checksum OK after update.
+
+-------- Processing ./bin/SegmentAAN.sh --------
+checksum of downloaded file OK.
+Remarks for this update: Print right path of output in SegmentAAN.sh
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./bin/SegmentAAN.sh | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./bin/SegmentAAN.sh
+Checksum OK after update.
+
+-------- Processing ./bin/create_nnUNet_v1.7_env.sh --------
+checksum of downloaded file OK.
+Remarks for this update: Upgrade python version to 3.9 to allow nnUnet installation for mri_tumorsynth
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./bin/create_nnUNet_v1.7_env.sh | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./bin/create_nnUNet_v1.7_env.sh
+Checksum OK after update.
+
+-------- Processing ./bin/mri_dualperm --------
+checksum of downloaded file OK.
+Remarks for this update: Added MaxDV to mri_dualperm command.
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./bin/mri_dualperm | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./bin/mri_dualperm
+Checksum OK after update.
+
+-------- Processing ./bin/mri_tumorsynth --------
+checksum of downloaded file OK.
+Remarks for this update: Fixing the problems with i++ exit status that was incompatible with set -e
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./bin/mri_tumorsynth | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./bin/mri_tumorsynth
+Checksum OK after update.
+
+-------- Processing ./bin/rca-surfreg --------
+checksum of downloaded file OK.
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./bin/rca-surfreg | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./bin/rca-surfreg
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/layers.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/layers.py | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/layers.py
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/layers.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/layers.cpython-38.pyc | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/layers.cpython-38.pyc
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/models.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/models.cpython-38.pyc | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/models.cpython-38.pyc
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/utils.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/utils.cpython-38.pyc | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/utils.cpython-38.pyc
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/__init__.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/__init__.cpython-38.pyc | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/__init__.cpython-38.pyc
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/utils.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/utils.py | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/utils.py
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/models.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/models.py | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/models.py
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__init__.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__init__.py | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__init__.py
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_tensors.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_tensors.py | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_tensors.py
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/layers.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/layers.py | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/layers.py
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/layers.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/layers.cpython-38.pyc | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/layers.cpython-38.pyc
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/utils.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/utils.cpython-38.pyc | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/utils.cpython-38.pyc
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_tensors.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_tensors.cpython-38.pyc | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_tensors.cpython-38.pyc
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/__init__.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/__init__.cpython-38.pyc | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/__init__.cpython-38.pyc
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_volumes.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_volumes.cpython-38.pyc | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_volumes.cpython-38.pyc
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/utils.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/utils.py | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/utils.py
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_volumes.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_volumes.py | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_volumes.py
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__init__.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__init__.py | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__init__.py
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__pycache__/__init__.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__pycache__/__init__.cpython-38.pyc | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__pycache__/__init__.cpython-38.pyc
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__init__.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__init__.py | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__init__.py
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/predict.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/predict.cpython-38.pyc | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/predict.cpython-38.pyc
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/evaluate.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/evaluate.cpython-38.pyc | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/evaluate.cpython-38.pyc
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/__init__.cpython-38.pyc --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/__init__.cpython-38.pyc | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/__init__.cpython-38.pyc
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/predict.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/predict.py | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/predict.py
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/evaluate.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/evaluate.py | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/evaluate.py
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__init__.py --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__init__.py | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__init__.py
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/INSTALLER --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/INSTALLER | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/INSTALLER
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/METADATA --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/METADATA | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/METADATA
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/WHEEL --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/WHEEL | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/WHEEL
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/top_level.txt --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/top_level.txt | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/top_level.txt
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/RECORD --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/RECORD | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/RECORD
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/REQUESTED --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/REQUESTED | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/REQUESTED
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/LICENSE.txt --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/LICENSE.txt | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/LICENSE.txt
+Checksum OK after update.
+
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/direct_url.json --------
+checksum of downloaded file OK.
+Remarks for this update: Update python for SynthSeg
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/direct_url.json | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/direct_url.json
+Checksum OK after update.
+
+-------- Processing ./python/packages/SuperSynth/scripts/inference.py --------
+checksum of downloaded file OK.
+Remarks for this update: Reinstating logic that was unintentionally dropped during refactor
+
+/Users/runner/work/_temp/tt/upd/patch_data_20260625/darwin_arm64
+tar cpf - ./python/packages/SuperSynth/scripts/inference.py | (cd /Users/runner/work/_temp/tt/freesurfer-8.2.0 && tar xvpf -)
+x ./python/packages/SuperSynth/scripts/inference.py
+Checksum OK after update.
