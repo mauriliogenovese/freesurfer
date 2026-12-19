@@ -81,7 +81,10 @@ def main():
         from fspylegacy.cpu_conv3d import limit_cpu_conv3d_memory
         limit_cpu_conv3d_memory()
     except ImportError:
-        pass
+        import sys as _sys, torch as _torch
+        if not _torch.backends.mkldnn.is_available():
+            print('Warning: fspylegacy.cpu_conv3d not found: without oneDNN (e.g. macOS arm64), '
+                  'CPU 3D convolutions may need tens of GB of memory', file=_sys.stderr)
     from unet3d.model import UNet3D
     from utils import MRIread, MRIwrite, myzoom_torch, align_volume_to_ref
     import numpy as np

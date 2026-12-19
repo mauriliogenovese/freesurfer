@@ -1,6 +1,6 @@
 --- python/scripts/mri_synthstrip
 +++ python/scripts/mri_synthstrip
-@@ -43,6 +43,14 @@
+@@ -43,6 +43,17 @@
  # do not wait for third-party imports just to show usage
  import torch
  import torch.nn as nn
@@ -11,7 +11,10 @@
 +    from fspylegacy.cpu_conv3d import limit_cpu_conv3d_memory
 +    limit_cpu_conv3d_memory()
 +except ImportError:
-+    pass
++    import sys as _sys, torch as _torch
++    if not _torch.backends.mkldnn.is_available():
++        print('Warning: fspylegacy.cpu_conv3d not found: without oneDNN (e.g. macOS arm64), '
++              'CPU 3D convolutions may need tens of GB of memory', file=_sys.stderr)
  import numpy as np
  import surfa as sf
  
