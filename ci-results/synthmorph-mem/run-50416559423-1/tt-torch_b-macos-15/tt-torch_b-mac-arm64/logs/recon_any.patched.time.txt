@@ -1,0 +1,18 @@
+/Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages/recon-any/inference.py:20: DeprecationWarning: Please use `distance_transform_edt` from the `scipy.ndimage` namespace, the `scipy.ndimage.morphology` namespace is deprecated.
+  from scipy.ndimage.morphology import distance_transform_edt
+      154.57 real       215.84 user        64.50 sys
+          5268471808  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            13007182  page reclaims
+                7242  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                5800  voluntary context switches
+              425946  involuntary context switches
+             1475328  peak memory footprint

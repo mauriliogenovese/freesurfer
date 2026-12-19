@@ -1,0 +1,20 @@
+/Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages/SuperSynth//scripts/inference.py:47: DeprecationWarning: Please use `binary_dilation` from the `scipy.ndimage` namespace, the `scipy.ndimage.morphology` namespace is deprecated.
+  from scipy.ndimage.morphology import binary_dilation
+/Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/torch/amp/autocast_mode.py:250: UserWarning: User provided device_type of 'cuda', but CUDA is not available. Disabling
+  warnings.warn(
+      601.80 real      1016.85 user       276.01 sys
+          4691066880  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            67741758  page reclaims
+                5045  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                4529  voluntary context switches
+              748249  involuntary context switches
+             1524544  peak memory footprint

@@ -1,0 +1,7 @@
+group,case,variant,exit,seconds,peak_mem_mb,killed,time_maxrss_mb,time_peak_footprint_mb,machine
+torch_b,wmh_synthseg,orig,137,444,31744,mem,NA,NA,arm64
+torch_b,wmh_synthseg,patched,0,187,6881,no,5201,6895,arm64
+torch_b,recon_any,orig,137,411,30722,mem,NA,NA,arm64
+torch_b,recon_any,patched,0,155,203,no,5024,1,arm64
+torch_b,super_synth,orig,137,2702,24578,time,NA,NA,arm64
+torch_b,super_synth,patched,0,603,6198,no,4473,1,arm64

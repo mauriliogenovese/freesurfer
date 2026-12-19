@@ -1,0 +1,3 @@
+Running command:
+fspython /Users/runner/work/_temp/tt/freesurfer-8.2.0/python/packages/SuperSynth//scripts/inference.py --i /Users/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/super_synth/orig --mode invivo --device cpu --threads 3 --model_file /Users/runner/work/_temp/tt/freesurfer-8.2.0/models/SuperSynth_August_2025.pth --test_time_flipping
+  

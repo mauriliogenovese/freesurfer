@@ -1,0 +1,24 @@
+Running command:
+fspython /Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages/SuperSynth//scripts/inference.py --i /Users/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/super_synth/patched --mode invivo --device cpu --threads 3 --model_file /Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/models/SuperSynth_August_2025.pth --test_time_flipping
+  
+It seems like your input is an image file
+Preparing model and loading weights
+Preparing model and loading weights
+Working on image 1 of 1: /Users/runner/work/_temp/tt/inputs/T1_crop128.mgz
+   Mode is: invivo
+   Reading, resampling, and padding input image
+   Pushing data through the CNN
+   Pushing flipped data through the CNN
+   Postprocessing segmentation
+   Postprocessing cortical ribbon
+   Fitting atlas transforms
+   demons-like fit
+   Benjamins QC network
+   Writing to disk (asynchronously)
+   freeview /Users/runner/work/_temp/tt/inputs/T1_crop128.mgz /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/super_synth/patched/*.mgz & 
+   oocalc /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/super_synth/patched/volumes.csv &
+   oocalc /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/super_synth/patched/qc.csv &
+   cat /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/super_synth/patched/mni_affine.txt
+   Processing this case took: 587.1943 seconds
+   All done, waiting for results of final image to get written do disk
+   Processing all cases took: 589.2033 seconds

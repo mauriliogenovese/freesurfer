@@ -1,0 +1,132 @@
+[00:15:32] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.2.0/freesurfer-macOS-darwin_arm64-8.2.0.pkg
+[00:21:54] installed freesurfer-macOS-darwin_arm64-8.2.0-20260314-d932c45 at /Users/runner/work/_temp/tt/freesurfer-8.2.0;  15G
+[00:22:04] updates (fs820_updates.sh): exit 0; 44 files processed
+-------- Processing ./bin/mri_histo_atlas_segment_fireants --------
+Remarks for this update: Updated citations in mri_histo_atlas_segment_fireants
+-------- Processing ./bin/recon-all --------
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+-------- Processing ./bin/mri_glmfit --------
+Remarks for this update: Re-added Logan KM
+-------- Processing ./bin/segmentHA_T2.sh --------
+Remarks for this update: Fix typos in segmentHA_T2.sh
+-------- Processing ./bin/SegmentAAN.sh --------
+Remarks for this update: Print right path of output in SegmentAAN.sh
+-------- Processing ./bin/create_nnUNet_v1.7_env.sh --------
+Remarks for this update: Upgrade python version to 3.9 to allow nnUnet installation for mri_tumorsynth
+-------- Processing ./bin/mri_dualperm --------
+Remarks for this update: Added MaxDV to mri_dualperm command.
+-------- Processing ./bin/mri_tumorsynth --------
+Remarks for this update: Fixing the problems with i++ exit status that was incompatible with set -e
+-------- Processing ./bin/rca-surfreg --------
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/layers.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/layers.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/models.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/utils.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/__init__.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/utils.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/models.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__init__.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_tensors.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/layers.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/layers.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/utils.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_tensors.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/__init__.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_volumes.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/utils.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_volumes.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__init__.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__pycache__/__init__.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__init__.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/predict.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/evaluate.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/__init__.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/predict.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/evaluate.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__init__.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/INSTALLER --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/METADATA --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/WHEEL --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/top_level.txt --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/RECORD --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/REQUESTED --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/LICENSE.txt --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/direct_url.json --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/packages/SuperSynth/scripts/inference.py --------
+Remarks for this update: Reinstating logic that was unintentionally dropped during refactor
+[00:22:17] shadow tree ready; patched files:       17 (patch rc 0)
+[00:22:34] inputs: inputs ok
+[00:22:34] fetching https://ftp.nmr.mgh.harvard.edu/pub/dist/lcnpublic/dist/WMH-SynthSeg/WMH-SynthSeg_v10_231110.pth
+-rw-r--r--  1 runner  staff  790531383 Dec 19 00:22 /Users/runner/work/_temp/tt/freesurfer-8.2.0/models/WMH-SynthSeg_v10_231110.pth
+[00:22:49] fetching https://ftp.nmr.mgh.harvard.edu/pub/dist/lcnpublic/dist/recon-any_models/recon-any.tar.gz
+total 4722744
+drwxr-xr-x   5 runner  staff        160 Jun 13  2024 .
+drwxr-xr-x  62 runner  staff       1984 Dec 19 00:22 ..
+-rwxr-xr-x   1 runner  staff  790544721 Jun 13  2024 full.pth
+-rwxr-xr-x   1 runner  staff  790529937 Jun 13  2024 hemi_with_cerebellum_and_brainstem.pth
+-rwxr-xr-x   1 runner  staff  790527633 Jun 13  2024 hemi.pth
+[00:23:29] fetching https://ftp.nmr.mgh.harvard.edu/pub/dist/lcnpublic/dist/SuperSynth_Iglesias_2025/SuperSynth_August_2025.pth
+-rw-r--r--  1 runner  staff  1073445677 Dec 19 00:23 /Users/runner/work/_temp/tt/freesurfer-8.2.0/models/SuperSynth_August_2025.pth
+[00:23:49] run wmh_synthseg/orig: /Users/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_WMHsynthseg --i /Users/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/wmh_synthseg/orig/wmh.mgz --device cpu --threads 3
+[00:31:13] killing wmh_synthseg/orig (mem: 31744 MB after 444s)
+[00:31:13] run wmh_synthseg/patched: /Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_WMHsynthseg --i /Users/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/wmh_synthseg/patched/wmh.mgz --device cpu --threads 3
+If you use this method in a publication, please cite the following article:
+Quantifying white matter hyperintensity and brain volumes in heterogeneous clinical and low-field portable MRI
+Laso P, Cerri S, Sorby-Adams A, Guo J, Matteen F, Goebl P, Wu J, Li H, Young SI, Billot B, Puonti O, Rosen MS,
+Kirsch J, Strisciuglio N, Wolterink JM, Eshaghi A, Barkhof F, Kimberly WT, and Iglesias JE
+Under review.
+[00:34:21] run recon_any/orig: mkdir -p /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/recon_any/orig/transforms /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/recon_any/orig/../stats && /Users/runner/work/_temp/tt/freesurfer-8.2.0/bin/fspython /Users/runner/work/_temp/tt/freesurfer-8.2.0/python/packages/recon-any/inference.py --input_image /Users/runner/work/_temp/tt/inputs/T1_crop128.mgz --output_dir /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/recon_any/orig --model_path /Users/runner/work/_temp/tt/freesurfer-8.2.0/models/recon-any --case_type both --cpu --threads 3
+[00:41:12] killing recon_any/orig (mem: 30722 MB after 411s)
+[00:41:13] run recon_any/patched: mkdir -p /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/recon_any/patched/transforms /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/recon_any/patched/../stats && /Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/fspython /Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/packages/recon-any/inference.py --input_image /Users/runner/work/_temp/tt/inputs/T1_crop128.mgz --output_dir /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/recon_any/patched --model_path /Users/runner/work/_temp/tt/freesurfer-8.2.0/models/recon-any --case_type both --cpu --threads 3
+  First pass: without flipping
+  Second pass: with flipping
+Computing Talairach transform
+Writing to disk
+All done
+[00:43:49] run super_synth/orig: /Users/runner/work/_temp/tt/freesurfer-8.2.0/bin/mri_super_synth --i /Users/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/super_synth/orig --mode invivo --device cpu --threads 3
+[01:28:51] killing super_synth/orig (time: 24578 MB after 2702s)
+Running command:
+fspython /Users/runner/work/_temp/tt/freesurfer-8.2.0/python/packages/SuperSynth//scripts/inference.py --i /Users/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/super_synth/orig --mode invivo --device cpu --threads 3 --model_file /Users/runner/work/_temp/tt/freesurfer-8.2.0/models/SuperSynth_August_2025.pth --test_time_flipping
+  
+[01:28:51] run super_synth/patched: /Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/bin/mri_super_synth --i /Users/runner/work/_temp/tt/inputs/T1_crop128.mgz --o /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/super_synth/patched --mode invivo --device cpu --threads 3
+   oocalc /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/super_synth/patched/qc.csv &
+   cat /Users/runner/work/freesurfer/freesurfer/out/tt-torch_b-mac-arm64/outputs/super_synth/patched/mni_affine.txt
+   Processing this case took: 587.1943 seconds
+   All done, waiting for results of final image to get written do disk
+   Processing all cases took: 589.2033 seconds
+[01:38:55] done
