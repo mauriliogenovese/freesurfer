@@ -1,0 +1,7 @@
+/Users/runner/work/_temp/tt/freesurfer-8.2.0/python
+using CPU, hiding all CUDA_VISIBLE_DEVICES
+Reading image
+Reading SynthSeg segmentation / parcellation
+Resampling and padding image
+Building U-net
+Pushing image through U-net

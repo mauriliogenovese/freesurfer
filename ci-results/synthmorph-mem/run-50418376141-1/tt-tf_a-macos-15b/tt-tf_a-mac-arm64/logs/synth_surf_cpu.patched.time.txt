@@ -1,0 +1,18 @@
+/Users/runner/work/_temp/tt/shadow/freesurfer-8.2.0/python/scripts/mri_synth_surf.py:13: DeprecationWarning: Please use `distance_transform_edt` from the `scipy.ndimage` namespace, the `scipy.ndimage.morphology` namespace is deprecated.
+  from scipy.ndimage.morphology import distance_transform_edt
+      209.60 real       205.92 user        51.57 sys
+          5643419648  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             7057812  page reclaims
+               11130  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                5304  voluntary context switches
+              197376  involuntary context switches
+             1459008  peak memory footprint
