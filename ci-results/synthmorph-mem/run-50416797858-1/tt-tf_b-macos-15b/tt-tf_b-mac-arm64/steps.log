@@ -1,0 +1,106 @@
+[00:17:07] downloading https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/8.2.0/freesurfer-macOS-darwin_arm64-8.2.0.pkg
+[00:24:19] installed freesurfer-macOS-darwin_arm64-8.2.0-20260314-d932c45 at /Users/runner/work/_temp/tt/freesurfer-8.2.0;  15G
+[00:24:29] updates (fs820_updates.sh): exit 0; 44 files processed
+-------- Processing ./bin/mri_histo_atlas_segment_fireants --------
+Remarks for this update: Updated citations in mri_histo_atlas_segment_fireants
+-------- Processing ./bin/recon-all --------
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+-------- Processing ./bin/mri_glmfit --------
+Remarks for this update: Re-added Logan KM
+-------- Processing ./bin/segmentHA_T2.sh --------
+Remarks for this update: Fix typos in segmentHA_T2.sh
+-------- Processing ./bin/SegmentAAN.sh --------
+Remarks for this update: Print right path of output in SegmentAAN.sh
+-------- Processing ./bin/create_nnUNet_v1.7_env.sh --------
+Remarks for this update: Upgrade python version to 3.9 to allow nnUnet installation for mri_tumorsynth
+-------- Processing ./bin/mri_dualperm --------
+Remarks for this update: Added MaxDV to mri_dualperm command.
+-------- Processing ./bin/mri_tumorsynth --------
+Remarks for this update: Fixing the problems with i++ exit status that was incompatible with set -e
+-------- Processing ./bin/rca-surfreg --------
+Remarks for this update: recon-all rca-surfreg fixed bugs in expert options
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/layers.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/layers.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/models.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/utils.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__pycache__/__init__.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/utils.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/models.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/neuron/__init__.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_tensors.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/layers.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/layers.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/utils.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_tensors.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/__init__.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__pycache__/edit_volumes.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/utils.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/edit_volumes.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/lab2im/__init__.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__pycache__/__init__.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/ext/__init__.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/predict.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/evaluate.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__pycache__/__init__.cpython-38.pyc --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/predict.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/evaluate.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/__init__.py --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/INSTALLER --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/METADATA --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/WHEEL --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/top_level.txt --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/RECORD --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/REQUESTED --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/LICENSE.txt --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg-2.0.dist-info/direct_url.json --------
+Remarks for this update: Update python for SynthSeg
+-------- Processing ./python/packages/SuperSynth/scripts/inference.py --------
+Remarks for this update: Reinstating logic that was unintentionally dropped during refactor
+[00:24:37] shadow tree ready; patched files:       17 (patch rc 0)
+[00:24:52] inputs: inputs ok
+[00:24:53] run josa/orig: PATH=/Users/runner/work/_temp/tt/inputs/shim:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.3.0/bin:/opt/homebrew/opt/ruby@3.3/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools /Users/runner/work/_temp/tt/freesurfer-8.2.0/bin/mris_register_josa -h lh -m /Users/runner/work/_temp/tt/freesurfer-8.2.0/models/mris_register_josa_20241121_lh.h5 -S /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.sulc -C /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.curv -H /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.inflated.H -t /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.sphere -o /Users/runner/work/freesurfer/freesurfer/out/tt-tf_b-mac-arm64/outputs/josa/orig/lh.sphere.reg -T 3
+Model weights loaded
+done
+registering to the atlas ... done
+saving sphere.reg to disk ... done
+removing intersecting vertices ... done
+[00:25:32] run josa/hidegpu: PATH=/Users/runner/work/_temp/tt/inputs/shim:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.3.0/bin:/opt/homebrew/opt/ruby@3.3/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools /Users/runner/work/_temp/tt/freesurfer-8.2.0/bin/mris_register_josa -h lh -m /Users/runner/work/_temp/tt/freesurfer-8.2.0/models/mris_register_josa_20241121_lh.h5 -S /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.sulc -C /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.curv -H /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.inflated.H -t /Users/runner/work/_temp/tt/freesurfer-8.2.0/subjects/fsaverage/surf/lh.sphere -o /Users/runner/work/freesurfer/freesurfer/out/tt-tf_b-mac-arm64/outputs/josa/hidegpu/lh.sphere.reg -T 3
+Model weights loaded
+done
+registering to the atlas ... done
+saving sphere.reg to disk ... done
+removing intersecting vertices ... done
+[00:25:54] done

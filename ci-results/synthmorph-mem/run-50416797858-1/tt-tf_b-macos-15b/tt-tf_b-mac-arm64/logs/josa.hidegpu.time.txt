@@ -1,0 +1,17 @@
+UserWarning: The `indexing` argument to SpatialTransformer no longer exists. If you loaded a model, save it again to be able to load it in the future.
+       19.92 real        17.78 user         1.98 sys
+          1276018688  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              137089  page reclaims
+                  95  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3341  voluntary context switches
+               20028  involuntary context switches
+          1206033408  peak memory footprint
