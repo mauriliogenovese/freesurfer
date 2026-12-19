@@ -1,0 +1,27 @@
+--------------------------------------------------------------------------
+ERROR: FreeSurfer license file /Users/runner/work/_temp/tt/freesurfer-8.2.0/.license not found.
+  If you are outside the NMR-Martinos Center,
+  go to http://surfer.nmr.mgh.harvard.edu/registration.html to 
+  get a valid license file (it's free).
+  If you are inside the NMR-Martinos Center,
+  make sure to source the standard environment.
+  A path to an alternative license file can also be
+  specified with the FS_LICENSE environmental variable.
+--------------------------------------------------------------------------
+UserWarning: The `indexing` argument to SpatialTransformer no longer exists. If you loaded a model, save it again to be able to load it in the future.
+       31.48 real        24.50 user         4.69 sys
+          1266712576  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              135730  page reclaims
+                  19  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   6  voluntary context switches
+               30080  involuntary context switches
+          1171692480  peak memory footprint

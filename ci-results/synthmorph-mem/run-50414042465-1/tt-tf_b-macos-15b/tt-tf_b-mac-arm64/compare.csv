@@ -1,0 +1,3 @@
+case,a,b,file,kind,metric,value
+claustrum_direct,orig,hidegpu,-,none,no_outputs_in_a,1
+josa,orig,hidegpu,-,none,no_outputs_in_a,1

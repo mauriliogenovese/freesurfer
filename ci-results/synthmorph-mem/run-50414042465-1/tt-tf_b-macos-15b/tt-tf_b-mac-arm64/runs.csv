@@ -1,0 +1,5 @@
+group,case,variant,exit,seconds,peak_mem_mb,killed,time_maxrss_mb,time_peak_footprint_mb,machine
+tf_b,claustrum_direct,orig,1,249,7635,no,3191,1,arm64
+tf_b,claustrum_direct,hidegpu,1,209,7635,no,5052,2,arm64
+tf_b,josa,orig,0,36,1116,no,1175,1121,arm64
+tf_b,josa,hidegpu,0,31,1109,no,1208,1117,arm64

@@ -1,0 +1,141 @@
+2026-12-19 00:09:42.979828: I metal_plugin/src/device/metal_device.cc:1154] Metal device set to: Apple Paravirtual device
+2026-12-19 00:09:42.980168: I metal_plugin/src/device/metal_device.cc:296] systemMemory: 7.00 GB
+2026-12-19 00:09:42.980192: I metal_plugin/src/device/metal_device.cc:313] maxCacheSize: 2.33 GB
+2026-12-19 00:09:42.980336: I tensorflow/core/common_runtime/pluggable_device/pluggable_device_factory.cc:303] Could not identify NUMA node of platform GPU ID 0, defaulting to 0. Your kernel may not have been built with NUMA support.
+2026-12-19 00:09:42.980579: I tensorflow/core/common_runtime/pluggable_device/pluggable_device_factory.cc:269] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 0 MB memory) -> physical PluggableDevice (device: 0, name: METAL, pci bus id: <undefined>)
+2026-12-19 00:12:13.232852: I tensorflow/core/grappler/optimizers/custom_graph_optimizer_registry.cc:114] Plugin optimizer for device_type GPU is enabled.
+2026-12-19 00:12:53.866685: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 444209007140143412
+2026-12-19 00:12:53.870647: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 6470495786940662075
+2026-12-19 00:12:53.871788: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 12355358279288242885
+2026-12-19 00:12:53.871973: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 10885884557618414273
+2026-12-19 00:12:53.872372: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 8249652384402834627
+2026-12-19 00:12:53.872453: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 15927873401052317515
+2026-12-19 00:12:53.872569: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 11693185389079054359
+2026-12-19 00:12:53.872612: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 1045819959853255001
+2026-12-19 00:12:53.872680: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 15651028019761513537
+2026-12-19 00:12:53.872698: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 10652707061023475107
+2026-12-19 00:12:53.875056: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 10690051915007625997
+2026-12-19 00:12:53.875215: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 6666947712495668499
+2026-12-19 00:12:53.875755: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 9247131937581109097
+2026-12-19 00:12:53.875776: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 4832237812456411291
+2026-12-19 00:12:53.876165: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 8521144547142734647
+2026-12-19 00:12:53.876188: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 10649354976315216949
+2026-12-19 00:12:53.876251: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 17292159245735613991
+2026-12-19 00:12:53.876267: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 13422574741110869501
+2026-12-19 00:12:53.876320: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 10159064905442495009
+2026-12-19 00:12:53.876332: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 14254865966745181601
+2026-12-19 00:12:53.876411: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 3788463496868323049
+2026-12-19 00:12:53.876554: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 16949676664439496257
+2026-12-19 00:12:53.876574: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 2034191619390137185
+2026-12-19 00:12:53.876582: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 1614314718539408915
+2026-12-19 00:12:53.876662: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 2761180238147234301
+2026-12-19 00:12:53.876725: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 4934722415039556087
+2026-12-19 00:12:53.876736: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 17452397465886239593
+2026-12-19 00:12:53.876743: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 2103524916233448217
+2026-12-19 00:12:53.876756: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 9334386673568657045
+2026-12-19 00:12:53.876768: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 17549056885377067439
+2026-12-19 00:12:53.876807: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 11679886805885202519
+2026-12-19 00:12:53.876817: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 2188580705994535521
+2026-12-19 00:12:53.876824: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 11731368408260179619
+2026-12-19 00:12:53.876831: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 13933865226333435819
+2026-12-19 00:12:53.876837: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 12921403271227422955
+2026-12-19 00:12:53.876881: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 3474460314887912121
+2026-12-19 00:12:53.876889: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 9634206663268711851
+2026-12-19 00:12:53.879106: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 3811714528102941280
+2026-12-19 00:12:53.879331: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 13257848055669195352
+2026-12-19 00:12:53.879349: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 6776247379254642366
+2026-12-19 00:12:53.879422: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 7160741763793782440
+2026-12-19 00:12:53.879430: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 12130122666162522544
+2026-12-19 00:12:53.879952: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 3165877938098013876
+2026-12-19 00:12:53.880022: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 3859888397958942658
+2026-12-19 00:12:53.880032: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 8478784403204477112
+2026-12-19 00:12:53.880042: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 14009508130899398970
+2026-12-19 00:12:53.880067: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 11645721809562309918
+2026-12-19 00:12:53.880078: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 10114751543916206114
+2026-12-19 00:12:53.880135: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 2719034852089794568
+2026-12-19 00:12:53.880155: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 571416657659599698
+2026-12-19 00:12:53.880178: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 13231867145213877352
+2026-12-19 00:12:53.880185: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 11306448266983087574
+2026-12-19 00:12:53.880191: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 10498393578772366876
+2026-12-19 00:12:53.880197: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 2667087339013776634
+2026-12-19 00:12:53.880368: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 17317865124002342850
+2026-12-19 00:12:53.880402: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 4115869745979173832
+2026-12-19 00:12:53.880410: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 5434186142414908494
+2026-12-19 00:12:53.880422: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 12953820563897167194
+2026-12-19 00:12:53.880427: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 8631042002510624052
+2026-12-19 00:12:53.880470: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 15294200495052437528
+2026-12-19 00:12:53.880483: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 14389731685764316634
+2026-12-19 00:12:53.880489: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 4143691553139737020
+2026-12-19 00:12:53.880494: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 12432856947098960680
+2026-12-19 00:12:53.880501: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 10130834183591019726
+2026-12-19 00:12:53.880507: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 3965265250775517470
+2026-12-19 00:12:53.880512: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 5590947352301357682
+2026-12-19 00:12:53.880716: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 8570751444862914252
+2026-12-19 00:12:53.880730: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 6852981933246960170
+2026-12-19 00:12:53.880736: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 18124839116604102362
+2026-12-19 00:12:53.880742: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 9092955070406776774
+2026-12-19 00:12:53.880747: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 533899356394805026
+2026-12-19 00:12:53.880752: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 6170407415352416784
+2026-12-19 00:12:53.880757: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 7748197086038710430
+2026-12-19 00:12:53.880763: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 183539606032833750
+2026-12-19 00:12:53.880769: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 16443162426406428202
+2026-12-19 00:12:53.880788: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 12500974363965054872
+2026-12-19 00:12:53.880806: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 4958112464807910816
+2026-12-19 00:12:53.880812: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 12961960561617854918
+2026-12-19 00:12:53.880817: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 10299390832963444002
+2026-12-19 00:12:53.880822: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 16717389533133760322
+2026-12-19 00:12:53.880828: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 504545147719641126
+2026-12-19 00:12:53.880833: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 18326306162504951978
+2026-12-19 00:12:53.880838: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 8617635752786783020
+2026-12-19 00:12:53.880843: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 15328202951283010662
+2026-12-19 00:12:53.880848: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 11262165005553889092
+2026-12-19 00:12:53.880854: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 10713053173955883486
+2026-12-19 00:12:53.880859: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 18090437945066877264
+2026-12-19 00:12:53.880867: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 5115430724455199566
+2026-12-19 00:12:53.880873: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 12081697542036943604
+2026-12-19 00:12:53.880878: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 5100440936359065724
+2026-12-19 00:12:53.880884: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 10356031893661808880
+2026-12-19 00:12:53.880890: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 11908246630224985470
+2026-12-19 00:12:53.880897: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 680499836430057168
+2026-12-19 00:12:53.880909: I tensorflow/core/framework/local_rendezvous.cc:405] Local rendezvous recv item cancelled. Key hash: 17692996711491698610
+Traceback (most recent call last):
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/scripts/claustrum-seg.py", line 86, in <module>
+    predict(path_images,
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/SynthSeg/predict.py", line 197, in predict
+    post_patch = net.predict(image)
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/keras/src/utils/traceback_utils.py", line 70, in error_handler
+    raise e.with_traceback(filtered_tb) from None
+  File "/Users/runner/work/_temp/tt/freesurfer-8.2.0/python/miniconda3_apple_dist/py3_8_13/lib/python3.8/site-packages/tensorflow/python/eager/execute.py", line 53, in quick_execute
+    tensors = pywrap_tfe.TFE_Py_Execute(ctx._handle, device_name, op_name,
+tensorflow.python.framework.errors_impl.ResourceExhaustedError: Graph execution error:
+
+2 root error(s) found.
+  (0) RESOURCE_EXHAUSTED:  SameWorkerRecvDone unable to allocate output tensor. Key: /job:localhost/replica:0/task:0/device:CPU:0;79b0e51712291ebd;/job:localhost/replica:0/task:0/device:GPU:0;edge_79_model/unet_conv_downarm_0_0/Conv3D;0:0
+	 [[{{node model/unet_conv_downarm_0_0/Conv3D/_4}}]]
+Hint: If you want to see a list of allocated tensors when OOM happens, add report_tensor_allocations_upon_oom to RunOptions for current allocation info. This isn't available when running in Eager mode.
+
+	 [[model/unet_conv_uparm_5_0/BiasAdd/_86]]
+Hint: If you want to see a list of allocated tensors when OOM happens, add report_tensor_allocations_upon_oom to RunOptions for current allocation info. This isn't available when running in Eager mode.
+
+  (1) RESOURCE_EXHAUSTED:  SameWorkerRecvDone unable to allocate output tensor. Key: /job:localhost/replica:0/task:0/device:CPU:0;79b0e51712291ebd;/job:localhost/replica:0/task:0/device:GPU:0;edge_79_model/unet_conv_downarm_0_0/Conv3D;0:0
+	 [[{{node model/unet_conv_downarm_0_0/Conv3D/_4}}]]
+Hint: If you want to see a list of allocated tensors when OOM happens, add report_tensor_allocations_upon_oom to RunOptions for current allocation info. This isn't available when running in Eager mode.
+
+0 successful operations.
+0 derived errors ignored. [Op:__inference_predict_function_2912]
+      208.20 real        76.66 user        72.94 sys
+          5297864704  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             3419588  page reclaims
+                9155  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   4  signals received
+                6139  voluntary context switches
+              114597  involuntary context switches
+             2147200  peak memory footprint
