@@ -16,33 +16,40 @@
 #
 # Usage:
 #   export FREESURFER_HOME=/usr/local/freesurfer/8.x
-#   bash onednn_equivalence.sh [-o OUTDIR] [-t THREADS] [-m MAXMEM_GB] [TOOL ...]
+#   bash onednn_equivalence.sh [-r CHECKOUT] [-o OUTDIR] [-t THREADS] [-m MAXMEM_GB] [TOOL ...]
 #
 #   TOOL       any of: synthstrip pglands estimate_wm topofit wmh recon_any super_synth
 #              (default: all of them)
+#   -r DIR     git checkout of the branch with the fix, to patch an install without it
+#              (default: the checkout this script is in, if any)
 #   -o OUTDIR  work and output directory (default ./onednn-equivalence)
 #   -t THREADS threads per tool (default: all cores)
 #   -m GB      kill a run whose RAM goes above GB (default: 90% of the physical RAM)
 #
-# The FreeSurfer install must contain the fix (fspylegacy/cpu_conv3d.py and the
-# limit_cpu_conv3d_memory() call in the tools). For an official 8.2.0 install, run the
-# script from a checkout of the branch with the fix: it then builds a patched copy of
-# python/scripts and python/packages in OUTDIR (the install itself is not modified),
-# using patches82/*.patch next to this script.
+# The fix is fspylegacy/cpu_conv3d.py plus a limit_cpu_conv3d_memory() call in each tool.
+# A FreeSurfer built from the branch with the fix is used as it is. For an install
+# without it (e.g. the official 8.2.0), pass -r with a git checkout of that branch: the
+# script then builds a patched copy of python/scripts and python/packages in OUTDIR (the
+# install itself is not modified). It takes cpu_conv3d.py from the checkout and applies
+# the branch's changes to the seven tools (git diff from the commit that added
+# cpu_conv3d.py to HEAD), matching the context with indentation ignored and
+# re-indenting the added lines to fit the install's version of each file.
 #
 # Missing models (WMH-SynthSeg, recon-any, SuperSynth are not in the 8.2.0 packages)
 # are downloaded from ftp.nmr.mgh.harvard.edu into OUTDIR/models.
 #
-# RAM: WMH-SynthSeg, recon-any and SuperSynth need about 30 GB on a full volume in both
-# runs (network activations); without the fix the no-onednn run needs far more
-# (SuperSynth asks for ~120 GB). The other tools fit in 8 GB.
+# RAM (measured on a full volume, RSS + swap): WMH-SynthSeg and recon-any need about
+# 40 GB with oneDNN and 32 GB without, SuperSynth about 21 GB and 18 GB (network
+# activations); without the fix the no-onednn runs need far more (SuperSynth asks for
+# ~120 GB). The other tools fit in 8 GB.
 set -uo pipefail
 
 usage() { sed -n '2,/^set -uo/p' "$0" | sed '$d; s/^# \{0,1\}//'; exit "${1:-0}"; }
 
-out=./onednn-equivalence threads= maxmem_gb=
-while getopts "o:t:m:h" opt; do
+out=./onednn-equivalence threads= maxmem_gb= repo=
+while getopts "r:o:t:m:h" opt; do
     case $opt in
+        r) repo=$OPTARG ;;
         o) out=$OPTARG ;;
         t) threads=$OPTARG ;;
         m) maxmem_gb=$OPTARG ;;
@@ -80,13 +87,27 @@ has_fix() {  # has_fix <tree>
         grep -Rlq --include='*.py' --include='mri_*' --include='mris_*' --include=dsurffe \
             limit_cpu_conv3d_memory "$1/python/scripts" "$1/python/packages" 2>/dev/null
 }
-torch_patches="mri_synthstrip mri_pglands_seg mris_estimate_wm dsurffe WMHSynthSeg_inference recon-any_inference SuperSynth_inference"
+# tools changed by the fix: <path in the git checkout>:<path in the install>
+fix_files="mri_synthstrip/mri_synthstrip:python/scripts/mri_synthstrip
+mri_pglands_seg/mri_pglands_seg:python/scripts/mri_pglands_seg
+mris_estimate_wm/mris_estimate_wm:python/scripts/mris_estimate_wm
+scripts/dsurffe:python/scripts/dsurffe
+mri_WMHsynthseg/WMHSynthSeg/inference.py:python/packages/WMHSynthSeg/inference.py
+recon_any/recon-any/inference.py:python/packages/recon-any/inference.py
+mri_super_synth/SuperSynth/scripts/inference.py:python/packages/SuperSynth/scripts/inference.py"
 if ! has_fix "$fs"; then
-    [ -d "$here/patches82" ] && [ -f "$here/../../python/fspylegacy/cpu_conv3d.py" ] ||
-        die "the install has no fspylegacy/cpu_conv3d.py and there is no patches82/ next to this script"
+    if [ -z "$repo" ] && git -C "$here" rev-parse --show-toplevel >/dev/null 2>&1; then
+        repo=$(git -C "$here" rev-parse --show-toplevel)
+    fi
+    [ -n "$repo" ] && git -C "$repo" cat-file -e HEAD:python/fspylegacy/cpu_conv3d.py 2>/dev/null ||
+        die "the install has no fspylegacy/cpu_conv3d.py: pass -r with a git checkout of the branch with the fix"
+    repo=$(cd "$repo" && git rev-parse --show-toplevel)
+    base=$(git -C "$repo" log --diff-filter=A --format=%H HEAD -- python/fspylegacy/cpu_conv3d.py | tail -1)
+    git -C "$repo" rev-parse -q --verify "$base^" >/dev/null ||
+        die "cannot find the commit before the fix in $repo (shallow clone? run git fetch --unshallow)"
     H=$out/shadow/freesurfer
-    log "fix not in the install: building a patched shadow tree in $H"
-    rm -rf "$out/shadow"; mkdir -p "$H/python"
+    log "fix not in the install: building a patched shadow tree in $H from $repo ($(git -C "$repo" rev-parse --abbrev-ref HEAD) $(git -C "$repo" rev-parse --short HEAD), changes since ${base:0:10}^)"
+    rm -rf "$out/shadow"; mkdir -p "$H/python" "$out/shadow/diffs"
     for e in "$fs"/* "$fs"/.[!.]*; do
         [ -e "$e" ] || continue
         [ "$(basename "$e")" = python ] || ln -s "$e" "$H/"
@@ -99,11 +120,60 @@ if ! has_fix "$fs"; then
     done
     mkdir -p "$H/python/packages/fspylegacy"
     [ -f "$H/python/packages/fspylegacy/__init__.py" ] || : >"$H/python/packages/fspylegacy/__init__.py"
-    cp "$here/../../python/fspylegacy/cpu_conv3d.py" "$H/python/packages/fspylegacy/"
-    for p in $torch_patches; do
-        (cd "$H" && patch -p0 --forward -s <"$here/patches82/$p.patch") >>"$out/steps.log" 2>&1 ||
-            die "patch $p.patch does not apply (is this FreeSurfer 8.2.0?)"
-    done
+    git -C "$repo" show HEAD:python/fspylegacy/cpu_conv3d.py >"$H/python/packages/fspylegacy/cpu_conv3d.py"
+    # apply_diff.py <diff> <file>: applies a diff that only adds lines, finding each hunk's
+    # context with whitespace ignored and re-indenting the added lines like the nearest
+    # context line of the target (the 8.2.0 scripts are not indented like the branch's)
+    cat >"$out/shadow/apply_diff.py" <<'PY'
+import re, sys
+diff, path = sys.argv[1:3]
+hunks, body = [], False
+for line in open(diff).read().splitlines():
+    if line.startswith('@@'):
+        hunks.append([int(re.match(r'@@ -(\d+)', line).group(1)), []]); body = True
+    elif line.startswith('diff --git'):
+        body = False
+    elif body and line[:1] in (' ', '+', '-'):
+        hunks[-1][1].append(line)
+    elif body and line == '':
+        hunks[-1][1].append(' ')
+target = open(path).read().splitlines()
+ind = lambda s: len(s) - len(s.lstrip(' '))
+for start, lines in reversed(hunks):
+    if any(l[0] == '-' for l in lines):
+        sys.exit(f'{path}: the diff removes lines, cannot re-indent it')
+    old = [l[1:].strip() for l in lines if l[0] == ' ']
+    found = [i for i in range(len(target) - len(old) + 1)
+             if [t.strip() for t in target[i:i + len(old)]] == old]
+    if not found:
+        sys.exit(f'{path}: context of the hunk at line {start} not found')
+    pos = min(found, key=lambda i: abs(i + 1 - start))
+    new, k, delta = [], 0, None
+    for j, l in enumerate(lines):
+        if l[0] == ' ':
+            new.append(target[pos + k]); k += 1; continue
+        if delta is None:  # nearest non-blank context line: before the added block, else after
+            ctx = [(target[pos + i], c[1:]) for i, c in enumerate(x for x in lines if x[0] == ' ')]
+            before = [c for c in ctx[:k] if c[1].strip()]
+            after = [c for c in ctx[k:] if c[1].strip()]
+            t, d = (before[-1] if before else after[0])
+            delta = ind(t) - ind(d)
+        s = l[1:]
+        if s.strip():
+            if delta < 0 and ind(s) < -delta:
+                sys.exit(f'{path}: cannot re-indent {s!r}')
+            s = ' ' * delta + s if delta >= 0 else s[-delta:]
+        new.append(s)
+    target[pos:pos + len(old)] = new
+open(path, 'w').write('\n'.join(target) + '\n')
+PY
+    while IFS=: read -r src dst; do
+        d=$out/shadow/diffs/$(basename "$(dirname "$src")")_$(basename "$src").diff
+        git -C "$repo" diff "$base^" HEAD -- "$src" >"$d"
+        [ -s "$d" ] || die "$src: no changes in $repo since ${base:0:10}^"
+        FREESURFER_HOME=$fs "$fs/bin/fspython" -I "$out/shadow/apply_diff.py" "$d" "$H/$dst" >>"$out/steps.log" 2>&1 ||
+            die "the changes to $src do not apply to $dst (see steps.log)"
+    done <<<"$fix_files"
     has_fix "$H" || die "patched tree still has no fix"
 fi
 py=$H/bin/fspython
