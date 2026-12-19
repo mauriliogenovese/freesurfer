@@ -218,8 +218,7 @@
   "label": "slabtest-linux-x86_64",
   "pattern": "linux-(ubuntu22|rocky9)_x86_64.*tar.gz",
   "fsarch": "linux_x86_64",
-  "cases": "none",
-  "slabtest": true
+  "cases": "none"
  },
  {
   "variant": "slabtest-mac-arm64",
@@ -228,8 +227,7 @@
   "label": "slabtest-mac-arm64",
   "pattern": "darwin_arm64",
   "fsarch": "darwin_arm64",
-  "cases": "none",
-  "slabtest": true
+  "cases": "none"
  },
  {
   "variant": "slabtest-mac-arm64-macos-26",
@@ -238,8 +236,7 @@
   "label": "slabtest-mac-arm64-macos-26",
   "pattern": "darwin_arm64",
   "fsarch": "darwin_arm64",
-  "cases": "none",
-  "slabtest": true
+  "cases": "none"
  },
  {
   "variant": "probe-mac-arm64",
@@ -574,5 +571,30 @@
   "timeout": 60,
   "maxmem_gb": "22",
   "cases": "josa"
+ },
+ {
+  "variant": "tt-torch_a-macos-15c",
+  "runner": "macos-15",
+  "label": "tt-torch_a-mac-arm64",
+  "pattern": "darwin_arm64-8.2.0.pkg",
+  "fsarch": "darwin_arm64",
+  "fs_version": "8.2.0",
+  "tooltest": "torch_a",
+  "timeout": 90,
+  "maxmem_gb": "30",
+  "run_timeout": "2700",
+  "cases": "synthstrip"
+ },
+ {
+  "variant": "tt-torch_a-linuxb",
+  "runner": "ubuntu-24.04",
+  "label": "tt-torch_a-linux",
+  "pattern": "ubuntu24-8.2.0_amd64.deb",
+  "fsarch": "linux_x86_64",
+  "fs_version": "8.2.0",
+  "tooltest": "torch_a",
+  "timeout": 90,
+  "maxmem_gb": "22",
+  "cases": "synthstrip"
  }
 ]

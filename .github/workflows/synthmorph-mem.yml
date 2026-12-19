@@ -141,10 +141,6 @@ jobs:
           PROBE_NEW_TORCH: ${{ matrix.new_torch && '1' || '0' }}
         run: bash .github/synthmorph-mem/probe.sh "$RUNNER_TEMP/fs-${{ matrix.fsarch }}" "out/${{ matrix.label }}-probe"
 
-      - name: Slab conv test (mri_synthstrip)
-        if: matrix.slabtest && !cancelled()
-        run: bash .github/synthmorph-mem/slab_test.sh "$RUNNER_TEMP/fs-${{ matrix.fsarch }}" "out/${{ matrix.label }}-slab"
-
       - name: Summary
         if: always()
         run: |
