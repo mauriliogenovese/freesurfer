@@ -1,0 +1,121 @@
+"""Bound the memory of PyTorch 3D convolutions on CPUs without oneDNN.
+
+PyTorch builds without oneDNN (mkldnn), such as the macOS arm64 wheels, compute CPU 3D
+convolutions with `slow_conv3d`, which first unfolds the whole input into a vol2col
+buffer of kd*kh*kw x in_channels/groups x output voxels x 4 bytes: about 29 GB for a
+3x3x3 convolution with 16 channels at 256^3, and tens of GB for the 64-channel UNets
+of several FreeSurfer tools. Computing the convolution in slabs along the depth axis,
+each with the input rows its receptive field needs, gives the same values while
+capping that buffer at about `max_bytes`.
+
+Call `limit_cpu_conv3d_memory()` once, before building or running the model. It
+replaces `torch.nn.functional.conv3d` (also used by `torch.nn.Conv3d`) and
+`torch.conv3d` with a wrapper that only changes the computation for CPU inputs when
+oneDNN is unavailable or disabled, and only when the buffer would exceed `max_bytes`.
+Everywhere else (GPUs, x86 builds with oneDNN) the original function runs unchanged.
+"""
+
+import torch
+import torch.nn.functional as F
+
+_original_conv3d = None
+_max_bytes = 2**30
+
+
+def _triple(v):
+    if isinstance(v, (tuple, list)):
+        return tuple(int(i) for i in v) if len(v) == 3 else tuple(int(v[0]) for _ in range(3))
+    return (int(v),) * 3
+
+
+def _onednn_active():
+    return torch.backends.mkldnn.is_available() and torch.backends.mkldnn.enabled
+
+
+def conv3d_slabs(input, weight, bias=None, stride=1, padding=0, dilation=1, groups=1,
+                 max_bytes=None, conv=None):
+    """Same as `torch.nn.functional.conv3d`, computed in depth slabs when the input is
+    on a CPU without oneDNN and the vol2col buffer would exceed `max_bytes`."""
+    conv = conv or _original_conv3d or torch.conv3d
+    max_bytes = _max_bytes if max_bytes is None else max_bytes
+    args = (input, weight, bias, stride, padding, dilation, groups)
+
+    if (not isinstance(input, torch.Tensor) or input.dim() != 5 or input.device.type != 'cpu'
+            or input.is_mkldnn or _onednn_active()):
+        return conv(*args)
+    n, c, d, h, w = input.shape
+    k = tuple(weight.shape[2:])
+    st = _triple(stride)
+    dil = _triple(dilation)
+    # (before, after) zero padding per spatial axis
+    if isinstance(padding, str):
+        if padding == 'valid':
+            pads = ((0, 0),) * 3
+        elif padding == 'same' and st == (1, 1, 1):
+            # as PyTorch: the extra row of an odd total goes after
+            tot = [dl * (kk - 1) for dl, kk in zip(dil, k)]
+            pads = tuple((t // 2, t - t // 2) for t in tot)
+        else:
+            return conv(*args)
+    else:
+        pads = tuple((p, p) for p in _triple(padding))
+
+    (kd, kh, kw), (sd, sh, sw), (dd, dh, dw) = k, st, dil
+    (pd0, pd1), (ph0, ph1), (pw0, pw1) = pads
+    od = (d + pd0 + pd1 - dd * (kd - 1) - 1) // sd + 1
+    oh = (h + ph0 + ph1 - dh * (kh - 1) - 1) // sh + 1
+    ow = (w + pw0 + pw1 - dw * (kw - 1) - 1) // sw + 1
+    if od <= 1 or oh <= 0 or ow <= 0:
+        return conv(*args)
+
+    # vol2col bytes for one output depth plane of one sample
+    plane = kd * kh * kw * (c // groups) * oh * ow * input.element_size()
+    if plane * od <= max_bytes:
+        return conv(*args)
+    step = max(1, int(max_bytes // plane))
+
+    # in-plane padding: symmetric goes to the convolution, asymmetric is added to each slab
+    sym = ph0 == ph1 and pw0 == pw1
+    hw_pad = (ph0, pw0) if sym else (0, 0)
+    grad = torch.is_grad_enabled() and any(
+        t is not None and t.requires_grad for t in (input, weight, bias))
+    out = None
+    pieces = []
+    for o0 in range(0, od, step):
+        o1 = min(o0 + step, od)
+        # input rows needed by output planes o0..o1-1, zero padding outside the volume
+        i0 = o0 * sd - pd0
+        i1 = (o1 - 1) * sd - pd0 + dd * (kd - 1) + 1
+        lo = min(max(i0, 0), d)
+        hi = max(min(i1, d), lo)
+        xs = input[:, :, lo:hi]
+        p = (0, 0, 0, 0) if sym else (pw0, pw1, ph0, ph1)
+        if lo - i0 or i1 - hi or any(p):
+            xs = F.pad(xs, p + (lo - i0, i1 - hi))
+        ys = conv(xs, weight, bias, (sd, sh, sw), (0,) + hw_pad, (dd, dh, dw), groups)
+        if grad:
+            pieces.append(ys)
+            continue
+        if out is None:
+            out = ys.new_empty((ys.shape[0], ys.shape[1], od, ys.shape[3], ys.shape[4]))
+        out[:, :, o0:o1] = ys
+    return torch.cat(pieces, dim=2) if grad else out
+
+
+def _wrapper(input, weight, bias=None, stride=1, padding=0, dilation=1, groups=1):
+    return conv3d_slabs(input, weight, bias, stride, padding, dilation, groups)
+
+
+def limit_cpu_conv3d_memory(max_bytes=2**30):
+    """Route `torch.nn.functional.conv3d` and `torch.conv3d` through `conv3d_slabs` when
+    PyTorch has no oneDNN (e.g. macOS arm64). Returns True if the wrapper is installed."""
+    global _original_conv3d, _max_bytes
+    _max_bytes = max_bytes
+    if _original_conv3d is not None:
+        return True
+    if _onednn_active():
+        return False
+    _original_conv3d = torch.conv3d
+    F.conv3d = _wrapper
+    torch.conv3d = _wrapper
+    return True
