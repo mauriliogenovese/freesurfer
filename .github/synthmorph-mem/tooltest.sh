@@ -98,6 +98,16 @@ apply_updates() {
 # FreeSurfer's csh scripts (mri_claustrum_seg, recon-all) need tcsh, not on GitHub's Ubuntu images
 command -v tcsh >/dev/null || { sudo apt-get install -y -qq tcsh >/dev/null 2>&1 || true; log "tcsh: $(command -v tcsh)"; }
 
+# group "equiv": onednn_equivalence.sh on the installed package (it builds its own patched
+# tree); work files stay out of $out, only tables and logs are kept
+if [ "$group" = equiv ]; then
+    FREESURFER_HOME=$fs bash "$here/onednn_equivalence.sh" -o "$work/equiv" -m "$maxmem_gb" ${TT_CASES:-}
+    rc=$?
+    cp -r "$work/equiv/"{table.md,runs.csv,compare_details.csv,steps.log,logs} "$out/" 2>/dev/null
+    cp "$work/equiv/table.md" "$out/summary.txt" 2>/dev/null
+    exit $rc
+fi
+
 # ------------------------------------------------------------------ shadow tree
 shadow=$work/shadow/freesurfer-8.2.0
 make_shadow() {

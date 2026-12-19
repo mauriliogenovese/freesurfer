@@ -596,5 +596,17 @@
   "timeout": 90,
   "maxmem_gb": "22",
   "cases": "synthstrip"
+ },
+ {
+  "variant": "eq-linux",
+  "runner": "ubuntu-24.04",
+  "label": "eq-linux",
+  "pattern": "ubuntu24-8.2.0_amd64.deb",
+  "fsarch": "linux_x86_64",
+  "fs_version": "8.2.0",
+  "tooltest": "equiv",
+  "timeout": 150,
+  "maxmem_gb": "22",
+  "cases": "synthstrip pglands estimate_wm topofit"
  }
 ]

@@ -1,2 +1,3 @@
 # Variants run on push (one per line; see matrix.json). workflow_dispatch can override.
 # "compare" alone reruns only the cross-platform comparison of the runs in ref_run.txt.
+eq-linux
