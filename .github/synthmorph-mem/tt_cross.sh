@@ -6,12 +6,13 @@ set -uo pipefail
 art=$1; out=$2; mkdir -p "$out"
 here=$(cd "$(dirname "$0")" && pwd)
 echo "case,a,b,file,kind,metric,value" >"$out/cross.csv"
-for lin in "$art"/tt-*-linux; do
+for lin in "$art"/tt-*-linux "$art"/tt-*-linuxb; do
     [ -d "$lin" ] || continue
-    g=$(basename "$lin"); g=${g#tt-}; g=${g%-linux}
+    g=$(basename "$lin"); g=${g#tt-}; g=${g%-linux*}
     for refcase in "$lin"/*/outputs/*/orig; do
         [ -d "$refcase" ] || continue
         c=$(basename "$(dirname "$refcase")")
+        [ -n "$(ls -A "$refcase")" ] || continue   # no reference output (e.g. a later rerun has it)
         for mac in "$art"/tt-"$g"-macos-*; do
             [ -d "$mac" ] || continue
             r=${mac##*-macos-}

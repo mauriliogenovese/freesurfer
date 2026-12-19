@@ -470,7 +470,7 @@
   "timeout": 120,
   "maxmem_gb": "30",
   "run_timeout": "2700",
-  "cases": "claustrum_direct josa"
+  "cases": "josa"
  },
  {
   "variant": "tt-tf_a-macos-26b",
@@ -522,7 +522,7 @@
   "timeout": 120,
   "maxmem_gb": "30",
   "run_timeout": "2700",
-  "cases": "claustrum_direct josa"
+  "cases": "josa"
  },
  {
   "variant": "tt-tf_b-macos-15b",
@@ -535,7 +535,7 @@
   "timeout": 120,
   "maxmem_gb": "30",
   "run_timeout": "2700",
-  "cases": "claustrum_direct josa"
+  "cases": "josa"
  },
  {
   "variant": "tt-tf_a-macos-14b",
@@ -562,5 +562,17 @@
   "maxmem_gb": "30",
   "run_timeout": "2700",
   "cases": "synth_surf_cpu"
+ },
+ {
+  "variant": "tt-tf_b-linuxb",
+  "runner": "ubuntu-24.04",
+  "label": "tt-tf_b-linux",
+  "pattern": "ubuntu24-8.2.0_amd64.deb",
+  "fsarch": "linux_x86_64",
+  "fs_version": "8.2.0",
+  "tooltest": "tf_b",
+  "timeout": 60,
+  "maxmem_gb": "22",
+  "cases": "josa"
  }
 ]

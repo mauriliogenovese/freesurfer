@@ -190,6 +190,10 @@ LCN=https://ftp.nmr.mgh.harvard.edu/pub/dist/lcnpublic/dist
 # ------------------------------------------------------------------ cases
 # Each case: "<id>|<kind>|<variants>|<command with {H} = FREESURFER_HOME, {O} = output dir>"
 # kind: tf or torch (sets the default variants); variants override when not empty.
+# mris_register_josa ends with mris_remove_intersection, which needs a FreeSurfer license
+# (not in CI): this stand-in keeps the network output (sphere.reg before that cleanup)
+mkdir -p "$in/shim" && printf '#!/bin/sh\ncp "$1" "$2"\n' >"$in/shim/mris_remove_intersection" && chmod +x "$in/shim/mris_remove_intersection"
+
 cases_tf_a() {
 cat <<EOF
 synthseg_cpu|tf||{H}/bin/mri_synthseg --i $S1 --o {O}/seg.mgz --cpu --threads $T
@@ -208,7 +212,7 @@ thalamic_dti_cpu|tf||{H}/bin/mri_segment_thalamic_nuclei_dti_cnn --t1 $FSA/mri/T
 sclimbic|tf||{H}/bin/mri_sclimbic_seg --i $S1 --o {O}/sclimbic.mgz --conform --threads $T
 easyreg|tf||{H}/bin/mri_easyreg --ref $S1 --flo $S2 --ref_seg {O}/ref_seg.mgz --flo_seg {O}/flo_seg.mgz --flo_reg {O}/flo_reg.mgz --threads $T
 claustrum_direct|tf|orig hidegpu|{H}/bin/mri_claustrum_seg --threads $T --direct $in/T1_crop128.mgz {O}/claustrum.mgz
-josa|tf|orig hidegpu|{H}/bin/mris_register_josa -h lh -m {H}/models/mris_register_josa_20241121_lh.h5 -S $FSA/surf/lh.sulc -C $FSA/surf/lh.curv -H $FSA/surf/lh.inflated.H -t $FSA/surf/lh.sphere -o {O}/lh.sphere.reg -T $T
+josa|tf|orig hidegpu|PATH=$in/shim:$PATH {H}/bin/mris_register_josa -h lh -m {H}/models/mris_register_josa_20241121_lh.h5 -S $FSA/surf/lh.sulc -C $FSA/surf/lh.curv -H $FSA/surf/lh.inflated.H -t $FSA/surf/lh.sphere -o {O}/lh.sphere.reg -T $T
 exvivo_strip|tf|orig hidegpu|{H}/bin/mri_exvivo_strip -i $FSA/mri/orig.mgz -o {O}/strip.mgz --hemi lh
 EOF
 }
