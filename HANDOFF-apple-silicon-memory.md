@@ -161,7 +161,7 @@ Misure in `ci-results/synthmorph-mem/README.md` (sezioni "mri_synthstrip" e "Con
 
 ## Verifica per tool su FreeSurfer 8.2.0 (CI, dicembre 2026)
 
-**Stato:** fix applicati sul branch (commit `f42dfebd43`, `12b48e2826`, poi `47e26b38eb` per `padding='same'`) e verificati tool per tool sul **pacchetto ufficiale 8.2.0** con gli aggiornamenti post-release `fs820_updates.sh` applicati. Restano da completare in CI solo le voci segnate *in corso* (i runner macOS arm64 di GitHub sono spesso saturi: i job vengono annullati con "not acquired").
+**Stato:** fix applicati sul branch (commit `f42dfebd43`, `12b48e2826`, poi `47e26b38eb` per `padding='same'`) e verificati tool per tool sul **pacchetto ufficiale 8.2.0**, su Linux e su macOS arm64. **Le misure sono complete.** Gli aggiornamenti post-release `fs820_updates.sh` sono applicati in tutte le run Linux e nelle run Mac finali (19 dicembre: pglands, josa, synth_surf, torch_b sul crop); la prima serie Mac (macOS 15/26) è senza aggiornamenti, che comunque non toccano gli script dei tool testati.
 
 ### Come è fatto il test
 
@@ -182,7 +182,7 @@ Footprint di picco su macOS arm64 (macOS 15 / 26), "orig" = tool installato (fin
 | `mri_synthsr --cpu` | 12,4 GB | 7,4 GB | orig: **corr 0,03** (immagine inutilizzabile); patched: corr 1, max diff 1/255 |
 | `mri_synthsr` senza `--cpu` (come lo chiama `recon-all -synthsr`) | 12,4 GB | — | orig: **corr 0,03** |
 | `mri_synthsr_hyperfine --cpu` | 12,5 GB | 7,6 GB | orig: corr 0,86; patched: corr 1 (diff 5e-4) |
-| `mri_synth_surf.py --cpu` | 7,3–9,4 GB | 9,9 GB | patched: `synthsurf.mgz` = Linux (diff 2e-3); *in corso* il caso completo (prima falliva per una cartella `transforms/` mancante nel test) |
+| `mri_synth_surf.py --cpu` | **OOM su GPU** (`OOM ... [1,256,256,256,72] ... device:GPU:0`), 8,8 GB | 9,3 GB, 3,5 min | patched: segmentazioni identiche a Linux, immagini con diff ≤ 0,002 |
 | `mri_synthmorph -m affine` | 9,0 GB | 4,6 GB | entrambi corr 1 con Linux (CPU Mac: max diff 18 su bordi, interpolazione) |
 | `mri_synthmorph -m joint` | **OOM su GPU** (`ResourceExhaustedError ... device:GPU:0`, 17–18 GB) | 12,3 GB, 50 min (macOS 15; timeout 90 min su macOS 26) | patched: corr 1 con Linux |
 | `mri_segment_hypothalamic_subunits --cpu` | **crash** (la predizione è vuota → `TypeError` nel postprocessing), 10,6 GB | 6,4 GB | patched: identica a Linux |
@@ -190,7 +190,8 @@ Footprint di picco su macOS arm64 (macOS 15 / 26), "orig" = tool installato (fin
 | `mri_easyreg` | **timeout 45 min** / exit 1 a 21 GB | 17 GB, 31–38 min | orig: **Dice 0**; patched: segmentazioni identiche a Linux |
 | `mri_segment_thalamic_nuclei_dti_cnn --cpu` | 13,0 GB | 12,9 GB | entrambi identici a Linux: **non affetto** in pratica |
 | `mri_exvivo_strip` | 6,8 GB | 6,8 GB | identici: **non affetto** (placement esplicito su CPU), confermato |
-| `mri_claustrum_seg`, `mris_register_josa` | *in corso* | | su Linux CPU claustrum va in OOM oltre 16 GB (limite del tool, non del fix); josa ok |
+| `mri_claustrum_seg` (nessuna opzione CPU) | OOM (Metal e CPU) sul runner da 7 GB | — | su Linux CPU OOM oltre 16 GB: limite del tool, non del fix; non misurabile sui runner |
+| `mris_register_josa` | 1,1 GB | 1,1 GB | orig = GPU nascosta = Linux (≤ 0,08 µm): **non affetto**. Nel test `mris_remove_intersection` (richiede la licenza FS) è sostituito da una copia |
 
 Su Linux orig e patched danno output **identici** per tutti i tool TF (il fix lì non cambia niente).
 
@@ -205,12 +206,15 @@ Su Linux orig e patched danno output **identici** per tutti i tool TF (il fix l�
 | `mri_synthstrip` | **ucciso a 30–32 GB** (11–14 min) | 4,4–4,8 GB, ~1 min | 15 GB e crash → 4,5 GB | maschere identiche a Linux |
 | `mris_estimate_wm` (topofit) | 25,6 GB, 5–6 min | 4,7 GB, <1 min | 15 GB, 11–12 min → 4,1 GB | Mac orig = patched **bit a bit**; vs Linux oneDNN ≤ 0,8 µm |
 | `dsurffe fit-cortex` (deepsurfer) | 25,6–25,9 GB, 6–7 min | 6,2 GB, 1 min | 15 GB → 5,2–6,6 GB | `.srf` bit-identici orig/patched; vs Linux ≤ 1,6 µm |
-| `mri_pglands_seg --center_crop` | *in corso* (sul Mac 8.2.0 fallisce senza `FREESURFER_HOME_FSPYTHON`, che di solito imposta `SetUpFreeSurfer.sh`) | | 3,2 GB → 2,7–3,2 GB (orig con oneDNN 0,6 GB) | identici |
+| `mri_pglands_seg --center_crop` | 2,97 GB | 2,88 GB | 3,2 GB → 2,7–3,2 GB (orig con oneDNN 0,6 GB) | identici: **non affetto** (crop 96³, buffer sotto soglia). Sul Mac 8.2.0 serve `FREESURFER_HOME_FSPYTHON` (`SetUpFreeSurfer.sh`) |
 | Linux senza oneDNN, volume intero (run 50254572061) | — | — | WMH: orig ucciso → patched completa; SuperSynth: orig chiede **119,6 GB** (`DefaultCPUAllocator: can't allocate memory`) → patched completa; recon-any: orig ucciso → patched completa | patched vs oneDNN: WMH identico, SuperSynth Dice ≥ 0,99997, immagini ±1 livello di grigio |
 | Linux, crop 128³ (run 50281279561) | — | — | orig = patched bit a bit per WMH, recon-any, SuperSynth; senza oneDNN SuperSynth supera la rete QC (fix `'same'`) | recon-any senza oneDNN: diff 1,4e-4 |
-| `mri_WMHsynthseg` (volume intero) | **muore a 32 GB** in 2,5 min | completa in 40 min, ma ~31 GB (attivazioni della UNet a 64 feature, non vol2col) | — (16 GB di RAM non bastano) | *in corso* su crop 128³ |
-| `recon-any` (volume intero) | muore in 2,5 min | oltre 30 GB dopo 29 min | — | *in corso* su crop 128³ |
-| `mri_super_synth` (volume intero) | **ucciso a 30 GB** in 3 min | il primo fix si fermava sulla rete QC (`padding='same'` non gestito → buffer da 50,6 GB); corretto in `47e26b38eb` | — | *in corso* su crop 128³ |
+| `mri_WMHsynthseg` (volume intero) | **muore a 32 GB** in 2,5 min | completa in 40 min, ma ~31 GB (attivazioni della UNet a 64 feature, non vol2col) | — (16 GB di RAM non bastano) | vedi crop |
+| `mri_WMHsynthseg`, crop 128³ | **ucciso a 31,7 GB** | 6,9 GB, 3 min | orig = patched (con oneDNN) | Mac patched = Linux: **identico** |
+| `recon-any` (volume intero) | muore in 2,5 min | oltre 30 GB dopo 29 min | — | vedi crop |
+| `recon-any`, crop 128³ | **ucciso a 30,7 GB** | ~5 GB, 2,5 min | orig = patched | Mac patched = Linux: segmentazioni identiche, immagini diff 3e-4 |
+| `mri_super_synth` (volume intero) | **ucciso a 30 GB** in 3 min | il primo fix si fermava sulla rete QC (`padding='same'` non gestito → buffer da 50,6 GB); corretto in `47e26b38eb` | — | vedi crop |
+| `mri_super_synth`, crop 128³ | **timeout 45 min** a 24,6 GB | 6,2 GB, 10 min | orig = patched | Mac patched = Linux: segmentazione identica, immagini ±1 livello di grigio, Dice ≥ 0,99995 |
 
 Su Linux con oneDNN orig e patched sono identici (il wrapper non si installa). Senza oneDNN `patched` e `orignomkldnn` sono bit-identici: lo slab non cambia i numeri; le uniche differenze (≤ 1,3 µm sui vertici) sono tra il kernel oneDNN e `slow_conv3d`.
 
@@ -224,3 +228,4 @@ Note:
 - macOS: `mri_pglands_seg` richiede `FREESURFER_HOME_FSPYTHON`, impostata solo da `SetUpFreeSurfer.sh` (il wrapper `fspython` del Mac non la imposta).
 - `mri_claustrum_seg` è uno script `tcsh` (su Ubuntu va installato `tcsh`, come per `recon-all`).
 - `mris_register_josa` senza `-m` cerca il modello in `.`: va passato `-m $FREESURFER_HOME/models/mris_register_josa_20241121_lh.h5`.
+- Note sul banco di prova: su macOS `yes y | ...` non termina mai se SIGPIPE è ignorato (il `yes` BSD ignora l'errore di scrittura) e bloccava i job dopo `fs820_updates.sh`: ora le risposte sono finite. L'immagine `macos-14` non è più supportata; i job arm64 vengono spesso annullati con "not acquired" per mancanza di runner, conviene lanciarne uno o due per volta.
