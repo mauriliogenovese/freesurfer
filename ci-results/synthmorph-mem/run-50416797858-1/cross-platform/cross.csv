@@ -1,0 +1,7 @@
+case,a,b,file,kind,metric,value
+josa,linux:orig,macos-15b:hidegpu,lh.sphere.reg,surface,max_dist_mm,7.67693e-05
+josa,linux:orig,macos-15b:hidegpu,lh.sphere.reg,surface,mean_dist_mm,3.4246e-06
+josa,linux:orig,macos-15b:hidegpu,lh.sphere.reg,surface,identical,False
+josa,linux:orig,macos-15b:orig,lh.sphere.reg,surface,max_dist_mm,7.67693e-05
+josa,linux:orig,macos-15b:orig,lh.sphere.reg,surface,mean_dist_mm,3.4246e-06
+josa,linux:orig,macos-15b:orig,lh.sphere.reg,surface,identical,False
