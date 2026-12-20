@@ -23,8 +23,12 @@ _max_bytes = 2**30
 
 
 def _triple(v):
+    """(v, v, v) for an int or a sequence of 1, the sequence for 3, None otherwise (as
+    PyTorch, which raises for any other length)."""
     if isinstance(v, (tuple, list)):
-        return tuple(int(i) for i in v) if len(v) == 3 else tuple(int(v[0]) for _ in range(3))
+        if len(v) == 3:
+            return tuple(int(i) for i in v)
+        return (int(v[0]),) * 3 if len(v) == 1 else None
     return (int(v),) * 3
 
 
@@ -47,6 +51,9 @@ def conv3d_slabs(input, weight, bias=None, stride=1, padding=0, dilation=1, grou
     k = tuple(weight.shape[2:])
     st = _triple(stride)
     dil = _triple(dilation)
+    pad = None if isinstance(padding, str) else _triple(padding)
+    if st is None or dil is None or (pad is None and not isinstance(padding, str)):
+        return conv(*args)  # raises PyTorch's error
     # (before, after) zero padding per spatial axis
     if isinstance(padding, str):
         if padding == 'valid':
@@ -58,7 +65,7 @@ def conv3d_slabs(input, weight, bias=None, stride=1, padding=0, dilation=1, grou
         else:
             return conv(*args)
     else:
-        pads = tuple((p, p) for p in _triple(padding))
+        pads = tuple((p, p) for p in pad)
 
     (kd, kh, kw), (sd, sh, sw), (dd, dh, dw) = k, st, dil
     (pd0, pd1), (ph0, ph1), (pw0, pw1) = pads
