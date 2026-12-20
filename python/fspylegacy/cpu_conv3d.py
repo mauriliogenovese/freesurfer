@@ -19,7 +19,8 @@ import torch
 import torch.nn.functional as F
 
 _original_conv3d = None
-_max_bytes = 2**30
+_DEFAULT_MAX_BYTES = 2**30
+_max_bytes = _DEFAULT_MAX_BYTES
 
 
 def _triple(v):
@@ -121,11 +122,12 @@ def _wrapper(input, weight, bias=None, stride=1, padding=0, dilation=1, groups=1
     return conv3d_slabs(input, weight, bias, stride, padding, dilation, groups)
 
 
-def limit_cpu_conv3d_memory(max_bytes=2**30):
+def limit_cpu_conv3d_memory(max_bytes=None):
     """Route `torch.nn.functional.conv3d` and `torch.conv3d` through `conv3d_slabs` when
-    PyTorch has no oneDNN (e.g. macOS arm64). Returns True if the wrapper is installed."""
+    PyTorch has no oneDNN (e.g. macOS arm64), capping their buffer at about `max_bytes`
+    (None: 1 GiB). Returns True if the wrapper is installed."""
     global _original_conv3d, _max_bytes
-    _max_bytes = max_bytes
+    _max_bytes = _DEFAULT_MAX_BYTES if max_bytes is None else max_bytes
     if _original_conv3d is not None:
         return True
     if _onednn_active():
