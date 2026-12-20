@@ -18,7 +18,10 @@ Everywhere else (GPUs, x86 builds with oneDNN) the original function runs unchan
 import torch
 import torch.nn.functional as F
 
-_original_conv3d = None
+# The installed wrapper keeps the function it replaced in this attribute, so a reload of
+# this module, or another copy of it, finds the real conv3d instead of the wrapper.
+_ORIGINAL_ATTR = '_cpu_conv3d_original'
+_original_conv3d = getattr(torch.conv3d, _ORIGINAL_ATTR, None)
 _DEFAULT_MAX_BYTES = 2**30
 _max_bytes = _DEFAULT_MAX_BYTES
 
@@ -132,7 +135,8 @@ def limit_cpu_conv3d_memory(max_bytes=None):
         return True
     if _onednn_active():
         return False
-    _original_conv3d = torch.conv3d
+    _original_conv3d = getattr(torch.conv3d, _ORIGINAL_ATTR, torch.conv3d)
+    setattr(_wrapper, _ORIGINAL_ATTR, _original_conv3d)
     _register_scripted_as_builtin()
     F.conv3d = _wrapper
     torch.conv3d = _wrapper
