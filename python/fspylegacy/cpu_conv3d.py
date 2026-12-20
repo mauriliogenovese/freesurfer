@@ -120,6 +120,18 @@ def limit_cpu_conv3d_memory(max_bytes=2**30):
     if _onednn_active():
         return False
     _original_conv3d = torch.conv3d
+    _register_scripted_as_builtin()
     F.conv3d = _wrapper
     torch.conv3d = _wrapper
     return True
+
+
+def _register_scripted_as_builtin():
+    """Make TorchScript compile calls to the wrapper as the builtin aten::conv3d, as it
+    does the function the wrapper replaces: a scripted model then runs the native
+    convolution (without slabs) instead of failing to compile the wrapper."""
+    try:
+        from torch.jit._builtins import _register_builtin
+    except ImportError:  # PyTorch without TorchScript
+        return
+    _register_builtin(_wrapper, 'aten::conv3d')
