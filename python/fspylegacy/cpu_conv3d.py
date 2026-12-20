@@ -2,7 +2,7 @@
 
 PyTorch builds without oneDNN (mkldnn), such as the macOS arm64 wheels, compute CPU 3D
 convolutions with `slow_conv3d`, which first unfolds the whole input into a vol2col
-buffer of kd*kh*kw x in_channels/groups x output voxels x 4 bytes: about 29 GB for a
+buffer of batch x kd*kh*kw x in_channels x output voxels x 4 bytes: about 29 GB for a
 3x3x3 convolution with 16 channels at 256^3, and tens of GB for the 64-channel UNets
 of several FreeSurfer tools. Computing the convolution in slabs along the depth axis,
 each with the input rows its receptive field needs, gives the same values while
@@ -68,8 +68,9 @@ def conv3d_slabs(input, weight, bias=None, stride=1, padding=0, dilation=1, grou
     if od <= 1 or oh <= 0 or ow <= 0:
         return conv(*args)
 
-    # vol2col bytes for one output depth plane of one sample
-    plane = kd * kh * kw * (c // groups) * oh * ow * input.element_size()
+    # vol2col bytes for one output depth plane: slow_conv3d unfolds the whole batch and
+    # all input channels at once, whatever the groups
+    plane = n * kd * kh * kw * c * oh * ow * input.element_size()
     if plane * od <= max_bytes:
         return conv(*args)
     step = max(1, int(max_bytes // plane))
