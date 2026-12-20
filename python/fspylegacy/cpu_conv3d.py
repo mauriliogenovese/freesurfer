@@ -86,12 +86,15 @@ def conv3d_slabs(input, weight, bias=None, stride=1, padding=0, dilation=1, grou
         # input rows needed by output planes o0..o1-1, zero padding outside the volume
         i0 = o0 * sd - pd0
         i1 = (o1 - 1) * sd - pd0 + dd * (kd - 1) + 1
+        # the window [i0, i1) can lie partly or wholly in the padding before 0 or after d
         lo = min(max(i0, 0), d)
         hi = max(min(i1, d), lo)
+        before = min(max(-i0, 0), i1 - i0)
+        after = min(max(i1 - d, 0), i1 - i0)
         xs = input[:, :, lo:hi]
         p = (0, 0, 0, 0) if sym else (pw0, pw1, ph0, ph1)
-        if lo - i0 or i1 - hi or any(p):
-            xs = F.pad(xs, p + (lo - i0, i1 - hi))
+        if before or after or any(p):
+            xs = F.pad(xs, p + (before, after))
         ys = conv(xs, weight, bias, (sd, sh, sw), (0,) + hw_pad, (dd, dh, dw), groups)
         if grad:
             pieces.append(ys)
