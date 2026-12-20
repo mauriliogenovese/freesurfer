@@ -62,6 +62,10 @@ def conv3d_slabs(input, weight, bias=None, stride=1, padding=0, dilation=1, grou
 
     (kd, kh, kw), (sd, sh, sw), (dd, dh, dw) = k, st, dil
     (pd0, pd1), (ph0, ph1), (pw0, pw1) = pads
+    # slow_conv3d unfolds nothing for this case: it is a plain matrix product
+    if (k == (1, 1, 1) and st == (1, 1, 1) and dil == (1, 1, 1) and groups == 1
+            and pads == ((0, 0),) * 3):
+        return conv(*args)
     od = (d + pd0 + pd1 - dd * (kd - 1) - 1) // sd + 1
     oh = (h + ph0 + ph1 - dh * (kh - 1) - 1) // sh + 1
     ow = (w + pw0 + pw1 - dw * (kw - 1) - 1) // sw + 1
